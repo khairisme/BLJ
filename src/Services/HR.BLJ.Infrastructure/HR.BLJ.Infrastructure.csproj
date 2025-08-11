@@ -18,7 +18,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\HR.BLJ.Core\HR.BLJ.Core.csproj" />
-    <ProjectReference Include="..\HR.BLJ.Shared\HR.BLJ.Shared.csproj" />
   </ItemGroup>
 
 </Project>

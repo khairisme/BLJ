@@ -1,6 +1,6 @@
 using HR.BLJ.Application;
 using HR.BLJ.Infrastructure;
-using HR.Shared;
+//using HR.Shared;
 using HR.BLJ.API.Configuration;
 using Shared.Messaging.Extensions;
 using HR.BLJ.API.Models;
@@ -24,7 +24,7 @@ var baseUrl = builder.Configuration["ApiSettings:PdpApiBaseUrl"];
 
 
 
-builder.Services.AddSharedApplication();
+//builder.Services.AddSharedApplication();
 
 // Register the default implementation (used by regular EmployeesController)
 builder.Services.AddInfrastructure(builder.Configuration);

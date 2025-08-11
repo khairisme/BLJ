@@ -23,7 +23,7 @@ public interface IRepository<T> where T : class
     /// <summary>
     /// Get entity by id
     /// </summary>
-    Task<T?> GetByIdAsync(Guid id);
+    
 
     Task<T?> GetByIdAsync(int id);
 

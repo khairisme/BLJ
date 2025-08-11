@@ -22,7 +22,6 @@
     <ProjectReference Include="..\HR.BLJ.Infrastructure\HR.BLJ.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Shared\Shared.Contracts\Shared.Contracts.csproj" />
     <ProjectReference Include="..\..\Shared\Shared.Messaging\Shared.Messaging.csproj" />
-    <ProjectReference Include="..\HR.BLJ.Shared\HR.BLJ.Shared.csproj" />
   </ItemGroup>
 
 </Project>

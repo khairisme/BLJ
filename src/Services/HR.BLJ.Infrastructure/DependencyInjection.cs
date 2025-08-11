@@ -30,8 +30,7 @@ public static class DependencyInjection
         // Register database connection
         services.AddSingleton<IDatabaseConnection, DatabaseConnection>();
         
-        // Register unit of work
-        services.AddScoped<IUnitOfWork, UnitOfWork>();
+       
 
         // Repository and UnitOfWork registrations are sufficient for the infrastructure layer
         return services;
@@ -45,7 +44,7 @@ public static class DependencyInjection
         // Register DbContext
         services.AddDbContext<HRDbContext>(options =>
             options.UseSqlServer(
-                configuration.GetConnectionString("DefaultConnection"),
+                configuration.GetConnectionString("BLJConnection"),
                 b => b.MigrationsAssembly(typeof(HRDbContext).Assembly.FullName)));
         
         // Register repositories

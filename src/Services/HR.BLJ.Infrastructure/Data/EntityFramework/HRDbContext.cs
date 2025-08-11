@@ -14,36 +14,50 @@ public class HRDbContext : DbContext
     }
 
     // DbSet properties for each entity
-   
-
+    // DbSets for easy access
+    public DbSet<BahagianPeperiksaan> BahagianPeperiksaan { get; set; }
+    public DbSet<CadangPembelajaran> CadangPembelajaran { get; set; }
+    public DbSet<DokumenSokongan> DokumenSokongan { get; set; }
+    public DbSet<JadualPembelajaran> JadualPembelajaran { get; set; }
+    public DbSet<KompetensiPembelajaran> KompetensiPembelajaran { get; set; }
+    public DbSet<Peperiksaan> Peperiksaan { get; set; }
+    public DbSet<PeraturanBisnes> PeraturanBisnes { get; set; }
+    public DbSet<PermohonanPembelajaran> PermohonanPembelajaran { get; set; }
+    public DbSet<ProgramPembelajaran> ProgramPembelajaran { get; set; }
+    public DbSet<RekodPembelajaran> RekodPembelajaran { get; set; }
+    public DbSet<RekodPeperiksaan> RekodPeperiksaan { get; set; }
+    public DbSet<RujKategoriDokumenSokongan> RujKategoriDokumenSokongan { get; set; }
+    public DbSet<RujKategoriPeperiksaan> RujKategoriPeperiksaan { get; set; }
+    public DbSet<RujKeputusanPeperiksaan> RujKeputusanPeperiksaan { get; set; }
+    public DbSet<RujStatusPermohonan> RujStatusPermohonan { get; set; }
+    public DbSet<SarananPembelajaran> SarananPembelajaran { get; set; }
+    public DbSet<StatusPeperiksaan> StatusPeperiksaan { get; set; }
+    public DbSet<StatusPermohonanPembelajaran> StatusPermohonanPembelajaran { get; set; }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
-        // Configure entity relationships and constraints
-   
+        // Ensure all tables map correctly
+        modelBuilder.Entity<BahagianPeperiksaan>().ToTable("BLJ_BahagianPeperiksaan");
+        modelBuilder.Entity<CadangPembelajaran>().ToTable("BLJ_CadangPembelajaran");
+        modelBuilder.Entity<DokumenSokongan>().ToTable("BLJ_DokumenSokongan");
+        modelBuilder.Entity<JadualPembelajaran>().ToTable("BLJ_JadualPembelajaran");
+        modelBuilder.Entity<KompetensiPembelajaran>().ToTable("BLJ_KompetensiPembelajaran");
+        modelBuilder.Entity<Peperiksaan>().ToTable("BLJ_Peperiksaan");
+        modelBuilder.Entity<PeraturanBisnes>().ToTable("BLJ_PeraturanBisnes");
+        modelBuilder.Entity<PermohonanPembelajaran>().ToTable("BLJ_PermohonanPembelajaran");
+        modelBuilder.Entity<ProgramPembelajaran>().ToTable("BLJ_ProgramPembelajaran");
+        modelBuilder.Entity<RekodPembelajaran>().ToTable("BLJ_RekodPembelajaran");
+        modelBuilder.Entity<RekodPeperiksaan>().ToTable("BLJ_RekodPeperiksaan");
+        modelBuilder.Entity<RujKategoriDokumenSokongan>().ToTable("BLJ_RujKategoriDokumenSokongan");
+        modelBuilder.Entity<RujKategoriPeperiksaan>().ToTable("BLJ_RujKategoriPeperiksaan");
+        modelBuilder.Entity<RujKeputusanPeperiksaan>().ToTable("BLJ_RujKeputusanPeperiksaan");
+        modelBuilder.Entity<RujStatusPermohonan>().ToTable("BLJ_RujStatusPermohonan");
+        modelBuilder.Entity<SarananPembelajaran>().ToTable("BLJ_SarananPembelajaran");
+        modelBuilder.Entity<StatusPeperiksaan>().ToTable("BLJ_StatusPeperiksaan");
+        modelBuilder.Entity<StatusPermohonanPembelajaran>().ToTable("BLJ_StatusPermohonanPembelajaran");
+
     }
 
-    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
-    {
-        // Set audit properties before saving changes
-        foreach (var entry in ChangeTracker.Entries<BaseEntity>())
-        {
-            switch (entry.State)
-            {
-                case EntityState.Added:
-                    entry.Entity.CreatedAt = DateTime.UtcNow;
-                    if (string.IsNullOrEmpty(entry.Entity.CreatedBy))
-                        entry.Entity.CreatedBy = "System";
-                    break;
-                case EntityState.Modified:
-                    entry.Entity.ModifiedAt = DateTime.UtcNow;
-                    if (string.IsNullOrEmpty(entry.Entity.ModifiedBy))
-                        entry.Entity.ModifiedBy = "System";
-                    break;
-            }
-        }
-
-        return base.SaveChangesAsync(cancellationToken);
-    }
+    
 }
