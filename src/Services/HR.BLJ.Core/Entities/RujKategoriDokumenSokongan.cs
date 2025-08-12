@@ -7,8 +7,7 @@ namespace HR.BLJ.Core.Entities
     [Table("BLJ_RujKategoriDokumenSokongan")]
     public class RujKategoriDokumenSokongan : BaseEntity
     {
-        [Key]
-        public int Id { get; set; }
+      
 
         [Required]
         [StringLength(10)]

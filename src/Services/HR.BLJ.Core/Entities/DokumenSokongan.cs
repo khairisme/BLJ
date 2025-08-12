@@ -7,8 +7,7 @@ namespace HR.BLJ.Core.Entities
     [Table("BLJ_DokumenSokongan")]
     public class DokumenSokongan : BaseEntity
     {
-        [Key]
-        public int Id { get; set; }
+       
 
         [Required]
         public int IdPermohonanPembelajaran { get; set; }

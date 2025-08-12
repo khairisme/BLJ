@@ -7,8 +7,7 @@ namespace HR.BLJ.Core.Entities
     [Table("BLJ_RekodPeperiksaan")]
     public class RekodPeperiksaan : BaseEntity
     {
-        [Key]
-        public int Id { get; set; }
+       
 
         [Required]
         public int IdPeperiksaan { get; set; }

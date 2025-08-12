@@ -7,9 +7,7 @@ namespace HR.BLJ.Core.Entities
     [Table("BLJ_ProgramPembelajaran")]
     public class ProgramPembelajaran : BaseEntity
     {
-        [Key]
-        public int Id { get; set; }
-
+        
         [Required]
         [StringLength(50)]
         public string Kod { get; set; }

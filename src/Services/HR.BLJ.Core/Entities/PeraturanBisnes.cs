@@ -7,8 +7,7 @@ namespace HR.BLJ.Core.Entities
     [Table("BLJ_PeraturanBisnes")]
     public class PeraturanBisnes : BaseEntity
     {
-        [Key]
-        public int Id { get; set; }
+       
 
         [Required]
         [StringLength(50)]

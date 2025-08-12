@@ -7,8 +7,7 @@ namespace HR.BLJ.Core.Entities
     [Table("BLJ_PermohonanPembelajaran")]
     public class PermohonanPembelajaran : BaseEntity
     {
-        [Key]
-        public int Id { get; set; }
+        
 
         [Required]
         public int IdProgramPembelajaran { get; set; }
