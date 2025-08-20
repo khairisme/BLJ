@@ -25,6 +25,7 @@ public static class DependencyInjection
         // Add remaining services
         services.AddScoped<IJadualPembelajaranService, JadualPembelajaranService>();
         services.AddScoped<IAgendaPembelajaranService, AgendaPembelajaranService>();
+        services.AddScoped<IRujPembelajaranService, RujPembelajaranService>();
 
         return services;
     }
