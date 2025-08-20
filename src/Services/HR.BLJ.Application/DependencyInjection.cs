@@ -24,7 +24,8 @@ public static class DependencyInjection
         services.AddScoped<JwtService>();
         // Add remaining services
         services.AddScoped<IJadualPembelajaranService, JadualPembelajaranService>();
-        
+        services.AddScoped<IAgendaPembelajaranService, AgendaPembelajaranService>();
+
         return services;
     }
 }

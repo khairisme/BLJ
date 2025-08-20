@@ -15,6 +15,7 @@ public class HRDbContext : DbContext
 
     // DbSet properties for each entity
     // DbSets for easy access
+    public DbSet<AgendaPembelajaran> AgendaPembelajarans { get; set; }
     public DbSet<BahagianPeperiksaan> BahagianPeperiksaan { get; set; }
     public DbSet<CadangPembelajaran> CadangPembelajaran { get; set; }
     public DbSet<DokumenSokongan> DokumenSokongan { get; set; }
@@ -38,6 +39,7 @@ public class HRDbContext : DbContext
         base.OnModelCreating(modelBuilder);
 
         // Ensure all tables map correctly
+        modelBuilder.Entity<AgendaPembelajaran>().ToTable("BLJ_AgendaPembelajaran");
         modelBuilder.Entity<BahagianPeperiksaan>().ToTable("BLJ_BahagianPeperiksaan");
         modelBuilder.Entity<CadangPembelajaran>().ToTable("BLJ_CadangPembelajaran");
         modelBuilder.Entity<DokumenSokongan>().ToTable("BLJ_DokumenSokongan");
