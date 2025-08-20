@@ -8,9 +8,32 @@ using HR.BLJ.API.Services;
 using HR.BLJ.API.Middleware;
 
 using HR.BLJ.API;
+using Microsoft.AspNetCore.Mvc;
 
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.Configure<ApiBehaviorOptions>(options =>
+{
+    options.InvalidModelStateResponseFactory = context =>
+    {
+        var errors = context.ModelState
+            .Where(x => x.Value?.Errors.Count > 0)
+            .Select(x => new
+            {
+                Field = x.Key,
+                Errors = x.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+            }).ToArray();
+
+        var response = new
+        {
+            Message = "Validation failed. Please correct the input and try again.",
+            Errors = errors
+        };
+
+        return new BadRequestObjectResult(response);
+    };
+});
 
 
 builder.Services.Configure<JwtDto>(builder.Configuration.GetSection("JwtSettings"));

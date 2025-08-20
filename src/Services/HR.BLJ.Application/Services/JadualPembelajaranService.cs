@@ -79,5 +79,39 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
+
+        public async Task<int> CreateAsync(JadualPembelajaranCreateRequestDto request)
+        {
+            _logger.LogInformation("CreateAsync: Creating new JadualPembelajaran record");
+            await _unitOfWork.BeginTransactionAsync();
+            try
+            {
+                var entity = new JadualPembelajaran
+                {
+                    IdProgramPembelajaran = request.IdProgramPembelajaran,
+                    IdRekodPembelajaran = request.IdRekodPembelajaran,
+                    TarikhBukaPermohonan = request.TarikhBukaPermohonan,
+                    TarikhTutupPermohonan = request.TarikhTutupPermohonan,
+                    TarikhMulaPembelajaran = request.TarikhMulaPembelajaran,
+                    TarikhTamatPembelajaran = request.TarikhTamatPembelajaran,
+                    JumlahJam = request.JumlahJam,
+                    LokasiProgram = request.LokasiProgram
+                };
+
+                await _unitOfWork.Repository<JadualPembelajaran>().AddAsync(entity);
+                await _unitOfWork.SaveChangesAsync();
+                await _unitOfWork.CommitAsync();
+
+                _logger.LogInformation("CreateAsync: JadualPembelajaran created successfully with Id {Id}", entity.Id);
+
+                return entity.Id;
+            }
+            catch (Exception ex)
+            {
+                await _unitOfWork.RollbackAsync();
+                _logger.LogError(ex, "CreateAsync: Failed to create JadualPembelajaran record");
+                throw; 
+            }
+        }
     }
 }
