@@ -9,20 +9,26 @@ namespace HR.BLJ.Core.Entities
     {
         [Required]
         public int IdProgramPembelajaran { get; set; }
-        [Required]
-        public int Siri { get; set; }
 
         [Required]
-        public DateTime TarikhMula { get; set; }
+        public int IdRekodPembelajaran { get; set; }
 
         [Required]
-        public DateTime TarikhTamat { get; set; }
+        public DateTime TarikhBukaPermohonan { get; set; }
 
         [Required]
-        [StringLength(100)]
-        public string Tempat { get; set; }
+        public DateTime TarikhTutupPermohonan { get; set; }
+
         [Required]
-        public int JumlahHari { get; set; }
+        public DateTime TarikhMulaPembelajaran { get; set; }
+
+        [Required]
+        public DateTime TarikhTamatPembelajaran { get; set; }
+
+        public TimeSpan? JumlahJam { get; set; }
+
+        [StringLength(1000)]
+        public string? LokasiProgram { get; set; }
 
     }
 }

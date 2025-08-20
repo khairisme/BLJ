@@ -12,6 +12,7 @@ using HR.BLJ.API;
 
 var builder = WebApplication.CreateBuilder(args);
 
+
 builder.Services.Configure<JwtDto>(builder.Configuration.GetSection("JwtSettings"));
 // Add services to the container.
 builder.Services.AddControllers();
