@@ -23,7 +23,7 @@ namespace HR.BLJ.API.Controllers
         /// Retrieves the list of all unique available "tahun" (years).
         /// </summary>
         /// <remarks>
-        /// This endpoint returns reference data for "tahun" under the "jadual-pembelajaran/rujukan" route.
+        /// Returns A list of available years (tahun)
         /// </remarks>
         /// <returns>A list of available years (tahun)</returns>
         /// <response code="200">Returns the list of tahun successfully</response>
@@ -39,7 +39,7 @@ namespace HR.BLJ.API.Controllers
                 var response = new
                 {
                     success = true,
-                    message = "Tahun list retrieved successfully.",
+                    message = "Success",
                     items = data
                 };
 
@@ -51,14 +51,53 @@ namespace HR.BLJ.API.Controllers
                 var errorResponse = new
                 {
                     success = false,
-                    message = "An error occurred while retrieving tahun.",
+                    message = "Error",
                     items = new List<int>()
                 };
 
                 return StatusCode(500, errorResponse);
             }
         }
-       
 
+
+        /// <summary>
+        /// Retrieves the list of all JadualPembelajaran
+        /// </summary>
+        /// <remarks>
+        /// Returns list of  JadualPembelajaran
+        /// </remarks>
+        /// <returns>Returns list of  JadualPembelajaran</returns>
+        /// <response code="200">Returns the list of tahun successfully</response>
+        /// <response code="500">If there was a server error while retrieving the data</response>
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            _logger.LogInformation("Getting JadualPembelajaran list");
+
+            try
+            {
+                var data = await _jadualPembelajaranService.GetAllAsync();
+                var response = new
+                {
+                    success = true,
+                    message = "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error",
+                    items = new List<JadualPembelajaranResponseDto>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
     }
 }

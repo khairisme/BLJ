@@ -10,6 +10,8 @@ namespace HR.BLJ.Application.Interfaces
     public interface IJadualPembelajaranService
     {
         Task<List<int>> GetTahunAsync();
+        Task<List<JadualPembelajaranResponseDto>> GetAllAsync();
         
+
     }
 }

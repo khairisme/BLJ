@@ -34,8 +34,8 @@ namespace HR.BLJ.Application.Services
 
                 var result = data
             .Select(x => x.TarikhMulaPembelajaran.Year)
-            .Distinct()                     
-            .OrderByDescending(y => y)  
+            .Distinct()
+            .OrderByDescending(y => y)
             .ToList();
 
                 _logger.LogInformation("GetTahunAsync: Successfully processed {Count} tahun records", result.Count);
@@ -43,7 +43,39 @@ namespace HR.BLJ.Application.Services
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "GetTahunAsync: Failed to retrieve tahun data");
+                _logger.LogError(ex, "GetTahunAsync: Failed to retrieve  data");
+                throw;
+            }
+        }
+
+        public async Task<List<JadualPembelajaranResponseDto>> GetAllAsync()
+        {
+            _logger.LogInformation("GetAllAsync: Called in service");
+            try
+            {
+                var data = await _unitOfWork.Repository<JadualPembelajaran>().GetAllAsync();
+
+                _logger.LogInformation("GetAllAsync: Retrieved {Count} records from database", data.Count());
+                var result = data.Select(x => new JadualPembelajaranResponseDto 
+                { 
+                    Id = x.Id,
+                    IdProgramPembelajaran=x.IdProgramPembelajaran,
+                    IdRekodPembelajaran=x.IdRekodPembelajaran,
+                    TarikhBukaPermohonan=x.TarikhBukaPermohonan,
+                    TarikhTutupPermohonan=x.TarikhTutupPermohonan,
+                    TarikhMulaPembelajaran=x.TarikhMulaPembelajaran,
+                    TarikhTamatPembelajaran=x.TarikhTamatPembelajaran,
+                    JumlahJam=x.JumlahJam,
+                    LokasiProgram=x.LokasiProgram
+                }
+                )
+                    .ToList();
+                _logger.LogInformation("GetAllAsync: Successfully processed {Count} JadualPembelajaran records", result.Count);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetAllAsync: Failed to retrieve  data");
                 throw;
             }
         }

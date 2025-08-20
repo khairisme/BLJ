@@ -11,12 +11,13 @@ namespace HR.BLJ.Application.DTOs
     {
         public int Id { get; set; }
         public int IdProgramPembelajaran { get; set; }
-        public int Siri { get; set; }
-        public DateTime TarikhMula { get; set; }
-        public DateTime TarikhTamat { get; set; }
-        public string Tempat { get; set; }
-        public int JumlahHari { get; set; }
-        public int Tahun { get; set; }
+        public int IdRekodPembelajaran { get; set; }
+        public DateTime TarikhBukaPermohonan { get; set; }
+        public DateTime TarikhTutupPermohonan { get; set; }
+        public DateTime TarikhMulaPembelajaran { get; set; }
+        public DateTime TarikhTamatPembelajaran { get; set; }
+        public TimeSpan? JumlahJam { get; set; }
+        public string? LokasiProgram { get; set; }
 
     }
 }
