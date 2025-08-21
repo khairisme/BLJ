@@ -27,8 +27,8 @@ namespace HR.BLJ.API.Controllers
         /// Returns A list of available years (tahun)
         /// </remarks>
         /// <returns>A list of available years (tahun)</returns>
-        /// <response code="200">Returns the list of tahun successfully</response>
-        /// <response code="500">If there was a server error while retrieving the data</response>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("tahun")]
         public async Task<IActionResult> GetTahun()
         {
