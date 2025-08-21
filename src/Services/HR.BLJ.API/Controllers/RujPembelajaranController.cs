@@ -9,7 +9,7 @@ namespace HR.BLJ.API.Controllers
 {
     //[Authorize]
     [ApiController]
-    [Route("api/BLJ/v1/ruj-pembelajaran")]
+    [Route("api/blj/v1/ruj-pembelajaran")]
     public class RujPembelajaranController : ControllerBase
     {
         private readonly IRujPembelajaranService _rujPembelajaranService;

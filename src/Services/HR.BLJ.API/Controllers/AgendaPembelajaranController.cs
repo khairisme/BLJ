@@ -9,7 +9,7 @@ namespace HR.BLJ.API.Controllers
 {
     //[Authorize]
     [ApiController]
-    [Route("api/BLJ/v1/agenda-pembelajaran")]
+    [Route("api/blj/v1/agenda-pembelajaran")]
     public class AgendaPembelajaranController : ControllerBase
     {
         private readonly IAgendaPembelajaranService _agendaPembelajaranService;

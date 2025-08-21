@@ -8,7 +8,7 @@ namespace HR.BLJ.API.Controllers
 {
     //[Authorize]
     [ApiController]
-    [Route("api/BLJ/v1/jadual-pembelajaran")]
+    [Route("api/blj/v1/jadual-pembelajaran")]
     public class JadualPembelajaranController : ControllerBase
     {
         private readonly IJadualPembelajaranService _jadualPembelajaranService;
