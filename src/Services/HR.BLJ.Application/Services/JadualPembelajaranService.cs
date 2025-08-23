@@ -3,12 +3,14 @@ using HR.BLJ.Application.Interfaces;
 using HR.BLJ.Core.Entities;
 using HR.BLJ.Core.Interfaces;
 using HR.BLJ.Infrastructure.Data.EntityFramework;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace HR.BLJ.Application.Services
 {
@@ -48,34 +50,42 @@ namespace HR.BLJ.Application.Services
             }
         }
 
-        public async Task<List<JadualPembelajaranResponseDto>> GetAllAsync()
+        public async Task<List<JadualPembelajaranResponseDto>> GetByProgramPembelajaranIdAsync(int idProgramPembelajaran)
         {
-            _logger.LogInformation("GetAllAsync: Called in service");
+            _logger.LogInformation("GetByProgramPembelajaranIdAsync: Called for IdProgramPembelajaran={Id}", idProgramPembelajaran);
+
             try
             {
-                var data = await _unitOfWork.Repository<JadualPembelajaran>().GetAllAsync();
+                var data = await _dbContext.JadualPembelajaran
+                    .Where(x => x.IdProgramPembelajaran == idProgramPembelajaran)
+                    .Select(x => new JadualPembelajaranResponseDto
+                    {
+                        Id = x.Id,
+                        IdProgramPembelajaran = x.IdProgramPembelajaran,
+                        IdRekodPembelajaran = x.IdRekodPembelajaran,
+                        TarikhBukaPermohonan = x.TarikhBukaPermohonan,
+                        TarikhTutupPermohonan = x.TarikhTutupPermohonan,
+                        TarikhMulaPembelajaran = x.TarikhMulaPembelajaran,
+                        TarikhTamatPembelajaran = x.TarikhTamatPembelajaran,
+                        JumlahJam = x.JumlahJam,
+                        LokasiProgram = x.LokasiProgram
+                    })
+                    .ToListAsync();
+                var result = data
+           .Select((item, index) =>
+           {
+               item.Bil = index + 1;
+               return item;
+           })
+           .ToList();
 
-                _logger.LogInformation("GetAllAsync: Retrieved {Count} records from database", data.Count());
-                var result = data.Select(x => new JadualPembelajaranResponseDto 
-                { 
-                    Id = x.Id,
-                    IdProgramPembelajaran=x.IdProgramPembelajaran,
-                    IdRekodPembelajaran=x.IdRekodPembelajaran,
-                    TarikhBukaPermohonan=x.TarikhBukaPermohonan,
-                    TarikhTutupPermohonan=x.TarikhTutupPermohonan,
-                    TarikhMulaPembelajaran=x.TarikhMulaPembelajaran,
-                    TarikhTamatPembelajaran=x.TarikhTamatPembelajaran,
-                    JumlahJam=x.JumlahJam,
-                    LokasiProgram=x.LokasiProgram
-                }
-                )
-                    .ToList();
-                _logger.LogInformation("GetAllAsync: Successfully processed {Count} JadualPembelajaran records", result.Count);
+                _logger.LogInformation("GetByProgramPembelajaranIdAsync: Retrieved {Count} records from database", result.Count);
+
                 return result;
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "GetAllAsync: Failed to retrieve  data");
+                _logger.LogError(ex, "GetByProgramPembelajaranIdAsync: Failed for IdProgramPembelajaran={Id}", idProgramPembelajaran);
                 throw;
             }
         }
@@ -113,5 +123,77 @@ namespace HR.BLJ.Application.Services
                 throw; 
             }
         }
+
+        public async Task<JadualPembelajaranResponseDto> GetByIdAsync(int idJadual)
+        {
+            _logger.LogInformation("GetByIdAsync: Called for IdJadual={Id}", idJadual);
+
+            try
+            {
+                var result = await _dbContext.JadualPembelajaran
+                    .Where(x => x.Id == idJadual)
+                    .Select(x => new JadualPembelajaranResponseDto
+                    {
+                        Id = x.Id,
+                        IdProgramPembelajaran = x.IdProgramPembelajaran,
+                        IdRekodPembelajaran = x.IdRekodPembelajaran,
+                        TarikhBukaPermohonan = x.TarikhBukaPermohonan,
+                        TarikhTutupPermohonan = x.TarikhTutupPermohonan,
+                        TarikhMulaPembelajaran = x.TarikhMulaPembelajaran,
+                        TarikhTamatPembelajaran = x.TarikhTamatPembelajaran,
+                        JumlahJam = x.JumlahJam,
+                        LokasiProgram = x.LokasiProgram
+                    })
+                    .FirstOrDefaultAsync();
+
+                if (result == null)
+                {
+                    _logger.LogWarning("GetByIdAsync: No record found for IdJadual={Id}", idJadual);
+                }
+                else
+                {
+                    result.Bil = 1;
+                    _logger.LogInformation("GetByIdAsync: Successfully retrieved record for IdJadual={Id}", idJadual);
+                }
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetByIdAsync: Failed for IdJadual={Id}", idJadual);
+                throw;
+            }
+        }
+
+        public async Task<bool> HardDeleteAsync(int idJadual)
+        {
+            try
+            {
+                _logger.LogInformation("HardDeleteAsync: Attempting to delete record with IdJadual={Id}", idJadual);
+                var entity = await _dbContext.JadualPembelajaran
+                    .FirstOrDefaultAsync(x => x.Id == idJadual);
+
+                if (entity == null)
+                {
+                    _logger.LogWarning("HardDeleteAsync: No record found for IdJadual={Id}", idJadual);
+                    return false;
+                }
+
+                _dbContext.JadualPembelajaran.Remove(entity);
+                await _dbContext.SaveChangesAsync();
+
+                _logger.LogInformation("HardDeleteAsync: Successfully deleted record with IdJadual={Id}", idJadual);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "HardDeleteAsync: Error occurred while deleting record with IdJadual={Id}", idJadual);
+                throw; 
+            }
+        }
+
+       
+
+
     }
 }

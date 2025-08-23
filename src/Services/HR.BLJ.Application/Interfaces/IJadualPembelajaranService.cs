@@ -11,8 +11,11 @@ namespace HR.BLJ.Application.Interfaces
     public interface IJadualPembelajaranService
     {
         Task<List<int>> GetTahunAsync();
-        Task<List<JadualPembelajaranResponseDto>> GetAllAsync();
+        Task<List<JadualPembelajaranResponseDto>> GetByProgramPembelajaranIdAsync(int idProgramPembelajaran);
         Task<int> CreateAsync(JadualPembelajaranCreateRequestDto request);
+        Task<JadualPembelajaranResponseDto> GetByIdAsync(int idJadual);
+        Task<bool> HardDeleteAsync(int idJadual);
+       
 
     }
 }

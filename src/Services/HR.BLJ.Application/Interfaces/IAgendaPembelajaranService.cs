@@ -10,8 +10,10 @@ namespace HR.BLJ.Application.Interfaces
 {
     public interface IAgendaPembelajaranService
     {
-        Task<List<AgendaPembelajaranResponseDto>> GetAllAsync();
+        Task<List<AgendaPembelajaranResponseDto>> GetByIdJadualAsync(int idJadual);
         Task<int> CreateAsync(AgendaPembelajaranCreateRequestDto request);
+        Task<AgendaPembelajaranResponseDto> GetByIdAsync(int idAgenda);
+        Task<bool> HardDeleteAsync(int idAgenda);
 
     }
 }

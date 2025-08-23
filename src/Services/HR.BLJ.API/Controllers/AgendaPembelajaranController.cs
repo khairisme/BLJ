@@ -24,26 +24,30 @@ namespace HR.BLJ.API.Controllers
 
 
         /// <summary>
-        /// Retrieves the list of all AgendaPembelajaran
+        /// Retrieves the list of AgendaPembelajaran by IdJadual
         /// </summary>
         /// <remarks>
-        /// Returns list of AgendaPembelajaran
+        /// Returns list of AgendaPembelajaran for a given IdJadual
         /// </remarks>
+        /// <param name="idJadual">The Id of the Jadual Pembelajaran</param>
         /// <returns>Returns list of AgendaPembelajaran</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet]
-        public async Task<IActionResult> GetAll()
+        [HttpGet("{idJadual:int}")]
+        public async Task<IActionResult> GetByIdJadual(int idJadual)
         {
-            _logger.LogInformation("Getting AgendaPembelajaran list");
+            _logger.LogInformation("Getting AgendaPembelajaran list for IdJadual={Id}", idJadual);
 
             try
             {
-                var data = await _agendaPembelajaranService.GetAllAsync();
+                var data = await _agendaPembelajaranService.GetByIdJadualAsync(idJadual);
+
                 var response = new
                 {
                     success = true,
-                    message = "Success",
+                    message = (data == null || data.Count == 0)
+               ? "No data available"
+               : "Success",
                     items = data
                 };
 
@@ -51,17 +55,19 @@ namespace HR.BLJ.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error retrieving AgendaPembelajaran data");
+                _logger.LogError(ex, "Error retrieving AgendaPembelajaran data for IdJadual={Id}", idJadual);
+
                 var errorResponse = new
                 {
                     success = false,
-                    message = "Error",
+                    message = "Error retrieving data",
                     items = new List<AgendaPembelajaranResponseDto>()
                 };
 
                 return StatusCode(500, errorResponse);
             }
         }
+
 
 
         /// <summary>
@@ -108,5 +114,98 @@ namespace HR.BLJ.API.Controllers
             }
         }
 
+       
+        /// <summary>
+        /// Get Agenda Pembelajaran by Id
+        /// </summary>
+        /// <param name="idAgenda">The Id of Agenda Pembelajaran</param>
+        /// <returns>Agenda Pembelajaran details</returns>
+        [HttpGet("{idAgenda}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> GetById(int idAgenda)
+        {
+            _logger.LogInformation("GetById: Called for IdAgenda={Id}", idAgenda);
+
+            try
+            {
+                var result = await _agendaPembelajaranService.GetByIdAsync(idAgenda);
+
+                if (result == null)
+                {
+                    return NotFound(new
+                    {
+                        success = false,
+                        message = $"No record found for IdAgenda={idAgenda}",
+                        item = new AgendaPembelajaranResponseDto()
+                    });
+                }
+
+                return Ok(new
+                {
+                    success = true,
+                    message = "Success",
+                    item = result
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetById: Failed for IdAgenda={Id}", idAgenda);
+                return StatusCode(500, new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    item = (AgendaPembelajaranResponseDto?)null
+                });
+            }
+        }
+
+
+        /// <summary>
+        /// Permanently delete a Agenda Pembelajaran by Id
+        /// </summary>
+        /// <param name="idAgenda">The Id of Agenda Pembelajaran to delete</param>
+        /// <returns>Status of the delete operation</returns>
+        [HttpDelete("hard/{idAgenda:int}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> HardDelete(int idAgenda)
+        {
+            _logger.LogInformation("HardDelete: Called for IdAgenda={Id}", idAgenda);
+
+            try
+            {
+                var deleted = await _agendaPembelajaranService.HardDeleteAsync(idAgenda);
+
+                if (!deleted)
+                {
+                    _logger.LogWarning("HardDelete: No record found for IdAgenda={Id}", idAgenda);
+                    return NotFound(new
+                    {
+                        success = false,
+                        message = $"No record found with IdAgenda={idAgenda}"
+                    });
+                }
+
+                _logger.LogInformation("HardDelete: Successfully deleted record with IdAgenda={Id}", idAgenda);
+
+                return Ok(new
+                {
+                    success = true,
+                    message = $"Record with IdAgenda={idAgenda} deleted successfully"
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "HardDelete: Failed to delete record with IdAgenda={Id}", idAgenda);
+                return StatusCode(500, new
+                {
+                    success = false,
+                    message = "Error occurred while deleting the record"
+                });
+            }
+        }
     }
 }

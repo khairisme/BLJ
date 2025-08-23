@@ -18,6 +18,7 @@ namespace HR.BLJ.Application.DTOs
         public DateTime TarikhTamatPembelajaran { get; set; }
         public TimeSpan? JumlahJam { get; set; }
         public string? LokasiProgram { get; set; }
+        public int Bil { get; set; }
 
     }
     public class JadualPembelajaranCreateRequestDto
@@ -52,4 +53,6 @@ namespace HR.BLJ.Application.DTOs
 
 
     }
+
+   
 }

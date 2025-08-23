@@ -15,7 +15,7 @@ public class HRDbContext : DbContext
 
     // DbSet properties for each entity
     // DbSets for easy access
-    public DbSet<AgendaPembelajaran> AgendaPembelajarans { get; set; }
+    public DbSet<AgendaPembelajaran> AgendaPembelajaran { get; set; }
     public DbSet<BahagianPeperiksaan> BahagianPeperiksaan { get; set; }
     public DbSet<CadangPembelajaran> CadangPembelajaran { get; set; }
     public DbSet<DokumenSokongan> DokumenSokongan { get; set; }

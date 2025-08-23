@@ -40,7 +40,9 @@ namespace HR.BLJ.API.Controllers
                 var response = new
                 {
                     success = true,
-                    message = "Success",
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
                     items = data
                 };
 
@@ -52,7 +54,7 @@ namespace HR.BLJ.API.Controllers
                 var errorResponse = new
                 {
                     success = false,
-                    message = "Error",
+                    message = "Error retrieving data",
                     items = new List<int>()
                 };
 
@@ -62,26 +64,31 @@ namespace HR.BLJ.API.Controllers
 
 
         /// <summary>
-        /// Retrieves the list of all JadualPembelajaran
+        /// Retrieves the list of JadualPembelajaran records for a given ProgramPembelajaran Id.
         /// </summary>
         /// <remarks>
-        /// Returns list of  JadualPembelajaran
+        /// Returns all records from the BLJ_JadualPembelajaran table 
+        /// that are linked to the specified ProgramPembelajaran Id.
         /// </remarks>
-        /// <returns>Returns list of  JadualPembelajaran</returns>
-        [ProducesResponseType(StatusCodes.Status200OK)]    
+        /// <param name="idProgramPembelajaran">The Id of the ProgramPembelajaran to filter JadualPembelajaran records by.</param>
+        /// <returns>A list of JadualPembelajaran records.</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet]
-        public async Task<IActionResult> GetAll()
+        [HttpGet("{idProgramPembelajaran:int}")]
+        public async Task<IActionResult> GetByProgramId(int idProgramPembelajaran)
         {
-            _logger.LogInformation("Getting JadualPembelajaran list");
+            _logger.LogInformation("Getting JadualPembelajaran list from BLJ_JadualPembelajaran for ProgramPembelajaran Id: {Id}", idProgramPembelajaran);
 
             try
             {
-                var data = await _jadualPembelajaranService.GetAllAsync();
+                var data = await _jadualPembelajaranService.GetByProgramPembelajaranIdAsync(idProgramPembelajaran);
+
                 var response = new
                 {
                     success = true,
-                    message = "Success",
+                    message = (data == null || data.Count == 0)
+                 ? "No data available"
+                 : "Success",
                     items = data
                 };
 
@@ -89,17 +96,18 @@ namespace HR.BLJ.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error retrieving data");
+                _logger.LogError(ex, "Error retrieving JadualPembelajaran for ProgramPembelajaran Id: {Id}", idProgramPembelajaran);
                 var errorResponse = new
                 {
                     success = false,
-                    message = "Error",
+                    message = "Error retrieving data",
                     items = new List<JadualPembelajaranResponseDto>()
                 };
 
                 return StatusCode(500, errorResponse);
             }
         }
+
 
         /// <summary>
         /// Create a new Jadual Pembelajaran record
@@ -129,15 +137,109 @@ namespace HR.BLJ.API.Controllers
                 return StatusCode(StatusCodes.Status201Created, new
                 {
                     success = true,
-                    message = "success",
+                    message = "Success",
                     id = result
                 });
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Create JadualPembelajaran: Failed to create record");
-                return StatusCode(500, new { success = false, message = "Error",id= 0});
+                return StatusCode(500, new { success = false, message = "Error", id = 0 });
             }
         }
+
+
+        /// <summary>
+        /// Get Jadual Pembelajaran by Id
+        /// </summary>
+        /// <param name="idJadual">The Id of Jadual Pembelajaran</param>
+        /// <returns>Jadual Pembelajaran details</returns>
+        [HttpGet("{idJadual}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> GetById(int idJadual)
+        {
+            _logger.LogInformation("GetById: Called for IdJadual={Id}", idJadual);
+
+            try
+            {
+                var result = await _jadualPembelajaranService.GetByIdAsync(idJadual);
+
+                if (result == null)
+                {
+                    return NotFound(new
+                    {
+                        success = false,
+                        message = $"No record found for IdJadual={idJadual}",
+                        items = new JadualPembelajaranResponseDto()
+                    });
+                }
+
+                return Ok(new
+                {
+                    success = true,
+                    message = "Success",
+                    item = result
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetById: Failed for IdJadual={Id}", idJadual);
+                return StatusCode(500, new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new JadualPembelajaranResponseDto()
+                });
+            }
+        }
+
+        /// <summary>
+        /// Permanently delete a Jadual Pembelajaran by Id
+        /// </summary>
+        /// <param name="idJadual">The Id of Jadual Pembelajaran to delete</param>
+        /// <returns>Status of the delete operation</returns>
+        [HttpDelete("hard/{idJadual:int}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> HardDelete(int idJadual)
+        {
+            _logger.LogInformation("HardDelete: Called for IdJadual={Id}", idJadual);
+
+            try
+            {
+                var deleted = await _jadualPembelajaranService.HardDeleteAsync(idJadual);
+
+                if (!deleted)
+                {
+                    _logger.LogWarning("HardDelete: No record found for IdJadual={Id}", idJadual);
+                    return NotFound(new
+                    {
+                        success = false,
+                        message = $"No record found with IdJadual={idJadual}"
+                    });
+                }
+
+                _logger.LogInformation("HardDelete: Successfully deleted record with IdJadual={Id}", idJadual);
+
+                return Ok(new
+                {
+                    success = true,
+                    message = $"Record with IdJadual={idJadual} deleted successfully"
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "HardDelete: Failed to delete record with IdJadual={Id}", idJadual);
+                return StatusCode(500, new
+                {
+                    success = false,
+                    message = "Error occurred while deleting the record"
+                });
+            }
+        }
+
     }
 }

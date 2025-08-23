@@ -41,7 +41,9 @@ namespace HR.BLJ.API.Controllers
                 var response = new
                 {
                     success = true,
-                    message = "Success",
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
                     items = data
                 };
 
@@ -53,16 +55,13 @@ namespace HR.BLJ.API.Controllers
                 var errorResponse = new
                 {
                     success = false,
-                    message = "Error",
+                    message = "Error retrieving data",
                     items = new List<RujPembelajaranResponseDto>()
                 };
 
                 return StatusCode(500, errorResponse);
             }
         }
-
-
-      
 
     }
 }

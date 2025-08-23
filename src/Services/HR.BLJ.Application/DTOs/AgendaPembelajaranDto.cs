@@ -17,6 +17,7 @@ namespace HR.BLJ.Application.DTOs
         public TimeSpan? MasaTamat { get; set; }
         public decimal? Jam { get; set; }
         public string? AktivitiYangDilakukan { get; set; }
+        public int Bil { get; set; }
 
     }
     public class AgendaPembelajaranCreateRequestDto
