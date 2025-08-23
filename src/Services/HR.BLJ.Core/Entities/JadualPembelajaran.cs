@@ -8,18 +8,27 @@ namespace HR.BLJ.Core.Entities
     public class JadualPembelajaran : BaseEntity
     {
        
-
-        [Required]
         public int IdProgramPembelajaran { get; set; }
 
-        [Required]
-        public DateTime TarikhMula { get; set; }
+     
+        public int IdRekodPembelajaran { get; set; }
 
-        [Required]
-        public DateTime TarikhTamat { get; set; }
+       
+        public DateTime TarikhBukaPermohonan { get; set; }
 
-        [StringLength(200)]
-        public string Lokasi { get; set; }
+       
+        public DateTime TarikhTutupPermohonan { get; set; }
+
+       
+        public DateTime TarikhMulaPembelajaran { get; set; }
+
+       
+        public DateTime TarikhTamatPembelajaran { get; set; }
+
+        public TimeSpan? JumlahJam { get; set; }
+
+       
+        public string? LokasiProgram { get; set; }
 
     }
 }

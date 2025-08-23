@@ -15,6 +15,7 @@ public class HRDbContext : DbContext
 
     // DbSet properties for each entity
     // DbSets for easy access
+    public DbSet<AgendaPembelajaran> AgendaPembelajaran { get; set; }
     public DbSet<BahagianPeperiksaan> BahagianPeperiksaan { get; set; }
     public DbSet<CadangPembelajaran> CadangPembelajaran { get; set; }
     public DbSet<DokumenSokongan> DokumenSokongan { get; set; }
@@ -27,6 +28,7 @@ public class HRDbContext : DbContext
     public DbSet<RekodPembelajaran> RekodPembelajaran { get; set; }
     public DbSet<RekodPeperiksaan> RekodPeperiksaan { get; set; }
     public DbSet<RujKategoriDokumenSokongan> RujKategoriDokumenSokongan { get; set; }
+    public DbSet<RujPembelajaran> RujPembelajaran { get; set; }
     public DbSet<RujKategoriPeperiksaan> RujKategoriPeperiksaan { get; set; }
     public DbSet<RujKeputusanPeperiksaan> RujKeputusanPeperiksaan { get; set; }
     public DbSet<RujStatusPermohonan> RujStatusPermohonan { get; set; }
@@ -38,6 +40,7 @@ public class HRDbContext : DbContext
         base.OnModelCreating(modelBuilder);
 
         // Ensure all tables map correctly
+        modelBuilder.Entity<AgendaPembelajaran>().ToTable("BLJ_AgendaPembelajaran");
         modelBuilder.Entity<BahagianPeperiksaan>().ToTable("BLJ_BahagianPeperiksaan");
         modelBuilder.Entity<CadangPembelajaran>().ToTable("BLJ_CadangPembelajaran");
         modelBuilder.Entity<DokumenSokongan>().ToTable("BLJ_DokumenSokongan");
@@ -50,6 +53,12 @@ public class HRDbContext : DbContext
         modelBuilder.Entity<RekodPembelajaran>().ToTable("BLJ_RekodPembelajaran");
         modelBuilder.Entity<RekodPeperiksaan>().ToTable("BLJ_RekodPeperiksaan");
         modelBuilder.Entity<RujKategoriDokumenSokongan>().ToTable("BLJ_RujKategoriDokumenSokongan");
+        modelBuilder.Entity<RujPembelajaran>(entity =>
+        {
+            entity.ToTable("BLJ_RujPembelajaran");
+            entity.HasKey(e => e.Kod); 
+            entity.Ignore(e => e.Id); 
+        });
         modelBuilder.Entity<RujKategoriPeperiksaan>().ToTable("BLJ_RujKategoriPeperiksaan");
         modelBuilder.Entity<RujKeputusanPeperiksaan>().ToTable("BLJ_RujKeputusanPeperiksaan");
         modelBuilder.Entity<RujStatusPermohonan>().ToTable("BLJ_RujStatusPermohonan");
