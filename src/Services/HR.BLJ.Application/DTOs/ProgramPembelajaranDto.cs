@@ -9,6 +9,7 @@ namespace HR.BLJ.Application.DTOs
 {
     public class ProgramPembelajaranResponseDto
     {
+        public int Id { get; set; }
         public string KodProgramPembelajaran { get; set; }
         public string KodRujPembelajaran { get; set; }
         public string NamaPembelajaran { get; set; }
@@ -29,5 +30,49 @@ namespace HR.BLJ.Application.DTOs
         public int? IdSasaranPembelajaran { get; set; }
 
     }
-   
+
+    public class SenaraiRekodPembelajaranRequestDto
+    {
+        public string? Program { get; set; }
+        public int? Tahun { get; set; }
+        public string? Agensi { get; set; }
+        public string? Pengkelasan { get; set; }
+        public string? Kategori { get; set; }
+        public string? Jenis { get; set; }
+        public string? Status { get; set; }
+        public string? Kod { get; set; }
+        public string? Nama { get; set; }
+
+        // Pagination
+        public int PageNumber { get; set; } = 1;   // default first page
+        public int PageSize { get; set; } = 10;    // default 10 per page
+    }
+
+    public class PagedResult<T>
+    {
+        public int TotalCount { get; set; }
+        public int PageNumber { get; set; }
+        public int PageSize { get; set; }
+        public List<T> Items { get; set; } = new List<T>();
+    }
+    public class SenaraiRekodPembelajaranResponseDto
+    {
+        public int Bil { get; set; }
+        public int Id { get; set; }
+        public int Tahun { get; set; }
+        public string AgensiPenganjur { get; set; }
+        public string PengkelasanPembelajaran { get; set; }
+        public string KategoriPembelajaran { get; set; }
+        public string JenisKlusterPembelajaran { get; set; }
+        public string NamaPembelajaran { get; set; }
+        public DateTime TarikhMula { get; set; }
+        public DateTime TarikhTamat { get; set; }
+        public TimeSpan JumlahJam { get; set; }
+        public string StatusRekod { get; set; }
+    }
+
+
+    
+
+
 }

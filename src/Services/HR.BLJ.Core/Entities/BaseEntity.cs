@@ -8,6 +8,9 @@ namespace HR.BLJ.Core.Entities
     {
         [Key]
         public int Id { get; set; }
+
+
+        public bool StatusAktif { get; set; }
         [Required]
         public Guid IdCipta { get; set; }
 

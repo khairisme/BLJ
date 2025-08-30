@@ -4,6 +4,8 @@ using HR.BLJ.Application.Interfaces;
 using Swashbuckle.AspNetCore.Annotations;
 using HR.BLJ.Application.DTOs;
 using HR.BLJ.Core.Entities;
+using HR.BLJ.Application.Services;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace HR.BLJ.API.Controllers
 {
     //[Authorize]
@@ -63,7 +65,442 @@ namespace HR.BLJ.API.Controllers
         }
 
 
+        /// <summary>
+        /// Retrieves the list of all available "kod Pembelajaran" (kod, name).
+        /// </summary>
+        /// <remarks>
+        /// Returns a list of available kod Pembelajara (kod, name).
+        /// </remarks>
+        /// <returns>A list of available kod Pembelajara (kod, name).</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("kodPembelajaran")]
+        public async Task<IActionResult> GetkodPembelajaran()
+        {
+            _logger.LogInformation("Getting kodPembelajaran list");
+
+            try
+            {
+                var data = await _programPembelajaranService.GetRujPengkelasanPembelajaranAsync();
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<string>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
 
 
+        /// <summary>
+        /// Retrieves the list of all available "kategori Pembelajaran" (RujKategoriProgramPembelajaranResponseDto).
+        /// </summary>
+        /// <remarks>
+        /// Returns a list of available kategori Pembelajaran (RujKategoriProgramPembelajaranResponseDto).
+        /// </remarks>
+        /// <returns>A list of available kategori Pembelajaran (RujKategoriProgramPembelajaranResponseDto).</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("kategoriPembelajaran")]
+        public async Task<IActionResult> GetKategoriPembelajaran()
+        {
+            _logger.LogInformation("Getting KategoriPembelajara list");
+
+            try
+            {
+                var data = await _programPembelajaranService.GetRujKategoriProgramPembelajaranAsync();
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<string>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+
+
+        /// <summary>
+        /// Retrieves the list of all available "sub Kategori Pembelajaran" (kod, name).
+        /// </summary>
+        /// <remarks>
+        /// Returns a list of available sub Kategori  Pembelajaran (kod, name).
+        /// </remarks>
+        /// <param name="kod">The kod of the Kategori Pembelajaran to filter sub categories.</param>
+        /// <returns>A list of available sub Kategori  Pembelajaran (kod, name).</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("subKategoriPembelajaran/{kod}")]
+        public async Task<IActionResult> GetSubKategoriPembelajaran(string kod)
+        {
+            _logger.LogInformation("Getting KategoriPembelajara list");
+
+            try
+            {
+                var data = await _programPembelajaranService.GetRujSubKategoriProgramPembelajaranAsync(kod);
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<string>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+
+
+
+
+        /// <summary>
+        /// Retrieves the list of all available "bidang Pengkhususan" (BidangPengkhususanResponseDto).
+        /// </summary>
+        /// <remarks>
+        /// Returns a list of available bidang Pengkhususan (BidangPengkhususanResponseDto).
+        /// </remarks>
+        /// <returns>A list of available bidang Pengkhususan (BidangPengkhususanResponseDto).</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("bidangPengkhususan")]
+        public async Task<IActionResult> GetBidangPengkhususan()
+        {
+            _logger.LogInformation("Getting BidangPengkhususan list");
+
+            try
+            {
+                var data = await _programPembelajaranService.GetBidangPengkhususanAsync();
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<string>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+
+
+
+        /// <summary>
+        /// Retrieves the list of all available "sub Bidang Pengkhususan" (kod, name).
+        /// </summary>
+        /// <remarks>
+        /// Returns a list of available sub Bidang Pengkhususan (kod, name).
+        /// </remarks>
+        /// <param name="kod">The kod of the Bidang Pengkhususan to filter sub categories.</param>
+        /// <returns>A list of available sub Bidang Pengkhususan (kod, name).</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("subBidangPengkhususa/{kod}")]
+        public async Task<IActionResult> GetSubBidangPengkhususan(string kod)
+        {
+            _logger.LogInformation("Getting SubBidangPengkhususan list");
+
+            try
+            {
+                var data = await _programPembelajaranService.GetSubBidangPengkhususanAsync(kod);
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<string>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+
+
+        /// <summary>
+        /// Retrieves the list of all available "unit Organisasi" (UnitOrganisasResponseiDTO).
+        /// </summary>
+        /// <remarks>
+        /// Returns a list of available unit Organisasi (UnitOrganisasResponseiDTO).
+        /// </remarks>
+        /// <param name="agensi">The agensi to filter unit organisasi.</param>
+        /// <returns>A list of available unit Organisasi (UnitOrganisasResponseiDTO).</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("unitOrganisasi/{agensi}")]
+        public async Task<IActionResult> GetUnitOrganisasi(string agensi)
+        {
+            _logger.LogInformation("Getting SubBidangPengkhususan list");
+
+            try
+            {
+                var data = await _programPembelajaranService.GetUnitOrganisasiAsync(agensi);
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count() == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<string>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+
+
+        /// <summary>
+        /// Retrieves the list of all available "rujStatus" (kod, name).
+        /// </summary>
+        /// <remarks>
+        /// Returns a list of available rujStatus (kod, name).
+        /// </remarks>
+        /// <returns>A list of available rujStatus (kod, name).</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("rujStatus")]
+        public async Task<IActionResult> GetRujStatus()
+        {
+            _logger.LogInformation("Getting rujStatus list");
+
+            try
+            {
+                var data = await _programPembelajaranService.GetRujStatusAsync();
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<string>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+
+
+        /// <summary>
+        /// Search Program Pembelajaran
+        /// </summary>
+        /// <remarks>
+        /// Search Program Pembelajaran
+        /// </remarks>
+        /// <param name="request">Search parameters</param>
+        /// <returns>Created record details</returns>
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> Search([FromBody] SenaraiRekodPembelajaranRequestDto request)
+        {
+            _logger.LogInformation("Search ProgramPembelajaran: Called");
+
+            try
+            {
+                var data = await _programPembelajaranService.SearchAsync(request);
+
+               _logger.LogInformation("Search ProgramPembelajaran: Success");
+
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.TotalCount == 0)
+                    ? "No data available"
+                 : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Search ProgramPembelajarann: Failed to search record");
+                return StatusCode(500, new { success = false, message = "Error", id = 0 });
+            }
+        }
+
+        /// <summary>
+        /// Retrieves the list of ProgramPembelajaran records for a given  Id.
+        /// </summary>
+        /// <remarks>
+        /// Returns all records from the BLJ_ProgramPembelajaran table 
+        /// that are linked to the specified  Id.
+        /// </remarks>
+        /// <param name="id">The Id  to filter ProgramPembelajaran records by.</param>
+        /// <returns>A list of ProgramPembelajaran records.</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            _logger.LogInformation("Getting ProgramPembelajaran list from BLJ_ProgramPembelajaran for  Id: {Id}", id);
+
+            try
+            {
+                var data = await _programPembelajaranService.SearchByIdAsync(id);
+
+                var response = new
+                {
+                    success = true,
+                    message = (data == null )
+                 ? "No data available"
+                 : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving ProgramPembelajaran for  Id: {Id}", id);
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new ProgramPembelajaranResponseDto()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+
+        /// <summary>
+        /// Permanently delete a Program Pembelajaran by Id
+        /// </summary>
+        /// <param name="id">The Id of Program Pembelajaran to delete</param>
+        /// <returns>Status of the delete operation</returns>
+        [HttpDelete("soft/{id:int}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> SoftDelete(int id)
+        {
+            _logger.LogInformation("SoftDelete: Called for Id={Id}", id);
+
+            try
+            {
+                var deleted = await _programPembelajaranService.SoftDeleteAsync(id);
+
+                if (!deleted)
+                {
+                    _logger.LogWarning("HardDelete: No record found for Id={Id}", id);
+                    return NotFound(new
+                    {
+                        success = false,
+                        message = $"No record found with Id={id}"
+                    });
+                }
+
+                _logger.LogInformation("SoftDelete: Successfully deleted record with Id={Id}", id);
+
+                return Ok(new
+                {
+                    success = true,
+                    message = $"Record with id={id} deleted successfully"
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "SoftDelete: Failed to delete record with Id={Id}", id);
+                return StatusCode(500, new
+                {
+                    success = false,
+                    message = "Error occurred while deleting the record"
+                });
+            }
+        }
     }
 }

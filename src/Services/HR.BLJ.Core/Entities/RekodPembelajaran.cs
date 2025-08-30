@@ -7,25 +7,20 @@ namespace HR.BLJ.Core.Entities
     [Table("BLJ_RekodPembelajaran")]
     public class RekodPembelajaran : BaseEntity
     {
-        
+
+
 
         [Required]
         public int IdProgramPembelajaran { get; set; }
-
         [Required]
-        public Guid IdPeserta { get; set; }
-
+        public string KodRujStatus { get; set; } = string.Empty;
         [Required]
-        public DateTime TarikhMula { get; set; }
-
+        public int IdJadualPembelajaran { get; set; }
         [Required]
-        public DateTime TarikhTamat { get; set; }
-
-        [StringLength(100)]
-        public string Status { get; set; }
-
-        [StringLength(500)]
-        public string Catatan { get; set; }
+        public Guid IdPemilikKompetensi { get; set; }
+        [Required]
+        public bool Kehadiran { get; set; }
+        
 
     }
 }

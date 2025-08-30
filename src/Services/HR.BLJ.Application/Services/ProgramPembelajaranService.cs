@@ -3,6 +3,8 @@ using HR.BLJ.Application.Interfaces;
 using HR.BLJ.Core.Entities;
 using HR.BLJ.Core.Interfaces;
 using HR.BLJ.Infrastructure.Data.EntityFramework;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
@@ -49,6 +51,594 @@ namespace HR.BLJ.Application.Services
             }
         }
 
+        public async Task<List<ExternalResponseDto>> GetRujPengkelasanPembelajaranAsync()
+        {
 
+            _logger.LogInformation("GetRujPengkelasanPembelajaranAsync: Called in service");
+
+            try
+            {
+                //  Placeholder for external API call
+                // using (var client = new HttpClient())
+                // {
+                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
+                //     response.EnsureSuccessStatusCode();
+                //     var json = await response.Content.ReadAsStringAsync();
+                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
+                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
+                //     return data;
+                // }
+
+                //  For now return hardcoded static data
+
+                var result = new List<ExternalResponseDto>
+                {
+                    new ExternalResponseDto { Kod = "K1", Nama = "Test" },
+                    new ExternalResponseDto { Kod = "K2", Nama = "Test2" }
+                };
+
+                // Simulate async return
+                await Task.Yield(); // or Task.Delay(1) if you want
+                _logger.LogInformation("GetRujPengkelasanPembelajaranAsync: Successfully processed {Count} nama records", result.Count);
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetRujPengkelasanPembelajaranAsync: Failed to retrieve data");
+                throw;
+            }
+
+        }
+
+        public async Task<List<ExternalResponseDto>> GetRujKlusterProgramPembelajaranAsync()
+        {
+
+
+            _logger.LogInformation("GetRujKlusterProgramPembelajaranAsync: Called in service");
+
+            try
+            {
+                //  Placeholder for external API call
+                // using (var client = new HttpClient())
+                // {
+                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
+                //     response.EnsureSuccessStatusCode();
+                //     var json = await response.Content.ReadAsStringAsync();
+                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
+                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
+                //     return data;
+                // }
+
+                //  For now return hardcoded static data
+
+                var result = new List<ExternalResponseDto>
+                {
+                    new ExternalResponseDto { Kod = "01", Nama = "Umum" },
+                    new ExternalResponseDto { Kod = "02", Nama = "Mandatori" },
+                    new ExternalResponseDto { Kod = "03", Nama = "Program Transformasi Minda" }
+                };
+
+                // Simulate async return
+                await Task.Yield(); // or Task.Delay(1) if you want
+                _logger.LogInformation("GetRujKlusterProgramPembelajaranAsync: Successfully processed {Count} nama records", result.Count);
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetRujKlusterProgramPembelajaranAsync: Failed to retrieve data");
+                throw;
+            }
+
+        }
+
+
+
+        public async Task<List<RujKategoriProgramPembelajaranResponseDto>> GetRujKategoriProgramPembelajaranAsync()
+        {
+
+
+            _logger.LogInformation("GetRujKategoriProgramPembelajaranAsync: Called in service");
+
+            try
+            {
+                //  Placeholder for external API call
+                // using (var client = new HttpClient())
+                // {
+                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
+                //     response.EnsureSuccessStatusCode();
+                //     var json = await response.Content.ReadAsStringAsync();
+                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
+                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
+                //     return data;
+                // }
+
+                //  For now return hardcoded static data
+
+                var result = _data;
+
+                // Simulate async return
+                await Task.Yield(); // or Task.Delay(1) if you want
+                _logger.LogInformation("GetRujKategoriProgramPembelajaranAsync: Successfully processed {Count} KodKategoriProgramPembelajaranInduk records", result.Count);
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetRujKategoriProgramPembelajaranAsync: Failed to retrieve data");
+                throw;
+            }
+
+        }
+
+
+        private static readonly List<RujKategoriProgramPembelajaranResponseDto> _data = new()
+        {
+            new() { Kod = "01", Nama = "Kursus", KodKategoriProgramPembelajaranInduk = "01" },
+            new() { Kod = "02", Nama = "Seminar", KodKategoriProgramPembelajaranInduk = "01" },
+            new() { Kod = "03", Nama = "Konvensyen", KodKategoriProgramPembelajaranInduk = "01" },
+            new() { Kod = "04", Nama = "Bengkel/ Workshop", KodKategoriProgramPembelajaranInduk = "01" },
+            new() { Kod = "05", Nama = "Forum", KodKategoriProgramPembelajaranInduk = "01" },
+            new() { Kod = "06", Nama = "Simposium", KodKategoriProgramPembelajaranInduk = "01" },
+            new() { Kod = "07", Nama = "Kolokium", KodKategoriProgramPembelajaranInduk = "01" },
+            new() { Kod = "08", Nama = "Lawatan Rasmi/ Korporat/ Sambil Belajar", KodKategoriProgramPembelajaranInduk = "01" },
+            new() { Kod = "09", Nama = "Klinik Kaunseling", KodKategoriProgramPembelajaranInduk = "01" },
+            new() { Kod = "10", Nama = "Sesi Pembelajaran", KodKategoriProgramPembelajaranInduk = "10" },
+            new() { Kod = "11", Nama = "Sesi Pembelajaran PTK", KodKategoriProgramPembelajaranInduk = "10" },
+            new() { Kod = "12", Nama = "Sesi Pembelajaran di peringkat Kementerian/ Jabatan, Bahagian, Cawangan dan Seksyen", KodKategoriProgramPembelajaranInduk = "10" },
+            new() { Kod = "13", Nama = "Sesi Perkongsian Ilmu di peringkat Kementerian/ Jabatan, Bahagian, Cawangan dan Seksyen", KodKategoriProgramPembelajaranInduk = "10" },
+            new() { Kod = "14", Nama = "Program “Executive Talk” anjuran INTAN atau program yang seumpananya", KodKategoriProgramPembelajaranInduk = "10" },
+            new() { Kod = "15", Nama = "Perhimpunan Bulanan Kementerian/ Jabatan, Bahagian, Bahagian dan Cawangan", KodKategoriProgramPembelajaranInduk = "10" },
+            new() { Kod = "16", Nama = "Program Penerapan Nilai-nilai Murni dan Ceramah-ceramah khas pada bulan Ramadhan", KodKategoriProgramPembelajaranInduk = "10" },
+            new() { Kod = "17", Nama = "Program Sambutan/ Program Khas Sambutan Bulan-bulan Islam/ Perayaan yang mengandungi Ucapan/ Ceramah/ Forum", KodKategoriProgramPembelajaranInduk = "10" },
+            new() { Kod = "18", Nama = "Pertemuan Mentor dan Menti", KodKategoriProgramPembelajaranInduk = "10" },
+            new() { Kod = "19", Nama = "Sesi Perbincangan/ Perkongsian Idea Pengurusan Tertinggi/ Tetamu Jemputan Khas/ Pembentangan Kertas Kerja di Seminar, Konvensyen, Simposium, Persidangan", KodKategoriProgramPembelajaranInduk = "10" },
+            new() { Kod = "20", Nama = "Sesi Kaunseling Persidangan", KodKategoriProgramPembelajaranInduk = "10" },
+            new() { Kod = "21", Nama = "Menyampaikan ceramah di dalam Kursus/ Bengkel (Modul yang pertama kali dibentangkan atas tajuk yang sama saja diambil kira)", KodKategoriProgramPembelajaranInduk = "10" },
+            new() { Kod = "22", Nama = "Pembelajaran Kendiri", KodKategoriProgramPembelajaranInduk = "22" },
+            new() { Kod = "23", Nama = "Penggunaan portal e-Pembelajaran Sektor Awam (EPSA) – www.epsa.intan.my", KodKategoriProgramPembelajaranInduk = "22" },
+            new() { Kod = "24", Nama = "Penggunaan Pangkalan Reposotori Ilmu Sumber Manusia (PRISMA-HRMIS)", KodKategoriProgramPembelajaranInduk = "22" },
+            new() { Kod = "25", Nama = "Pembacaan buku-buku ilmiah dalam Bahasa Malaysia dan Bahasa Inggeris (Buku biasa/ bentuk fizikal atau e-book)", KodKategoriProgramPembelajaranInduk = "22" }
+        };
+        public async Task<List<ExternalResponseDto>> GetRujSubKategoriProgramPembelajaranAsync(string kod)
+        {
+
+
+            _logger.LogInformation("GetRujSubKategoriProgramPembelajaranAsync: Called in service");
+
+            try
+            {
+                //  Placeholder for external API call
+                // using (var client = new HttpClient())
+                // {
+                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
+                //     response.EnsureSuccessStatusCode();
+                //     var json = await response.Content.ReadAsStringAsync();
+                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
+                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
+                //     return data;
+                // }
+
+                //  For now return hardcoded static data
+
+                var result = string.IsNullOrEmpty(kod)
+                             ? _data.Select(x => new ExternalResponseDto { Kod = x.Kod, Nama = x.Nama }).ToList()
+                             : _data.Where(x => x.KodKategoriProgramPembelajaranInduk == kod)
+                                    .Select(x => new ExternalResponseDto { Kod = x.Kod, Nama = x.Nama })
+                                    .ToList();
+
+                await Task.Yield(); // or Task.Delay(1) if you want
+                _logger.LogInformation("GetRujSubKategoriProgramPembelajaranAsync: Successfully processed {Count} nama records", result.Count);
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetRujSubKategoriProgramPembelajaranAsync: Failed to retrieve data");
+                throw;
+            }
+
+        }
+
+
+        private static readonly List<BidangPengkhususanResponseDto> _bidangPengkhususanData = new()
+        {
+            new() { Kod = "BP01", Nama = "Bidang A", KodInduk = "01" },
+            new() { Kod = "BP02", Nama = "Bidang B", KodInduk = "01" },
+            new() { Kod = "BP03", Nama = "Bidang C", KodInduk = "02" },
+            // 👉 Add more rows as per your table PDP_BidangPengkhususan
+        };
+
+        public async Task<List<BidangPengkhususanResponseDto>> GetBidangPengkhususanAsync()
+        {
+
+
+            _logger.LogInformation("GetBidangPengkhususanAsync: Called in service");
+
+            try
+            {
+                //  Placeholder for external API call
+                // using (var client = new HttpClient())
+                // {
+                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
+                //     response.EnsureSuccessStatusCode();
+                //     var json = await response.Content.ReadAsStringAsync();
+                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
+                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
+                //     return data;
+                // }
+
+                //  For now return hardcoded static data
+
+                var result = _bidangPengkhususanData;
+
+                // Simulate async return
+                await Task.Yield(); // or Task.Delay(1) if you want
+                _logger.LogInformation("GetBidangPengkhususanAsync: Successfully processed {Count} KodInduk records", result.Count);
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetBidangPengkhususanAsync: Failed to retrieve data");
+                throw;
+            }
+
+        }
+
+        public async Task<List<ExternalResponseDto>> GetSubBidangPengkhususanAsync(string kod)
+        {
+
+
+            _logger.LogInformation("GetSubBidangPengkhususanAsync: Called in service");
+
+            try
+            {
+                //  Placeholder for external API call
+                // using (var client = new HttpClient())
+                // {
+                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
+                //     response.EnsureSuccessStatusCode();
+                //     var json = await response.Content.ReadAsStringAsync();
+                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
+                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
+                //     return data;
+                // }
+
+                //  For now return hardcoded static data
+
+                var result = string.IsNullOrEmpty(kod)
+                             ? _bidangPengkhususanData.Select(x => new ExternalResponseDto { Kod = x.Kod, Nama = x.Nama }).ToList()
+                             : _bidangPengkhususanData.Where(x => x.KodInduk == kod)
+                                    .Select(x => new ExternalResponseDto { Kod = x.Kod, Nama = x.Nama })
+                                    .ToList();
+
+                await Task.Yield(); // or Task.Delay(1) if you want
+                _logger.LogInformation("GetSubBidangPengkhususanAsync: Successfully processed {Count} nama records", result.Count);
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetSubBidangPengkhususanAsync: Failed to retrieve data");
+                throw;
+            }
+
+        }
+
+
+        private readonly List<UnitOrganisasResponseiDTO> _unitOrganisasdataDto = new()
+    {
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0000", Kod = "PAP00-000-000-000-000-000-000-0000", Nama = "KERAJAAN MALAYSIA" },
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0000", Kod = "PAP000-000-0000000", Nama = "KERAJAAN MALAYSIA" },
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0001", Kod = "PAP101-000-0000000", Nama = "JABATAN PERDANA MENTERI" },
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0002", Kod = "PAP101-112-0000000", Nama = "JABATAN PERKHIDMATAN AWAM" },
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0003", Kod = "BBN04-210-501-001-001-000-000-0000", Nama = "BAHAGIAN AUDIT DALAM" },
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0006", Kod = "BBN04-210-501-001-006-000-000-0000", Nama = "PEJABAT TIMBALAN KETUA PEGAWAI EKSEKUTIF (PENGURUSAN & KEUSAHAWANAN)" },
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0006", Kod = "PAP101-112-0000001", Nama = "PEJABAT KETUA PENGARAH" },
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0006", Kod = "PAP101-112-0000002", Nama = "PEJABAT TIMBALAN KETUA PENGARAH" },
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0003", Kod = "PAP101-112-0000003", Nama = "BAHAGIAN PERJAWATAN DAN ORGANISASI" },
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0003", Kod = "PAP101-112-0000004", Nama = "BAHAGIAN DIGITAL DAN TEKNOLOGI MAKLUMAT" },
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0003", Kod = "PAP101-112-0000005", Nama = "BAHAGIAN KHIDMAT PENGURUSAN" },
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0006", Kod = "PAP101-112-0000006", Nama = "PEJABAT PENGARAH" },
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0005", Kod = "PAP101-112-0000007", Nama = "CAWANGAN PERJAWATAN" },
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0001", Kod = "PAP123-000-0000000", Nama = "KEMENTERIAN KESIHATAN MALAYSIA" },
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0001", Kod = "PAP136-000-0000000", Nama = "KEMENTERIAN PENGANGKUTAN" },
+        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0019", Kod = "PAP101-112-0000012", Nama = "SEKTOR DASAR SKIM PERKHIDMATAN" }
+    };
+
+        public async Task<IEnumerable<UnitOrganisasResponseiDTO>> GetUnitOrganisasiAsync(string kodKategori)
+        {
+            //_logger.LogInformation("GetUnitOrganisasiAsync: filtering for KodRujKategoriUnitOrganisasi = {KodKategori}", kodKategori);
+
+            //return await Task.FromResult(
+            //    string.IsNullOrEmpty(kodKategori)
+            //        ? _unitOrganisasdataDto
+            //        : _unitOrganisasdataDto.Where(x => x.KodRujKategoriUnitOrganisasi == kodKategori).ToList()
+            //);
+
+
+            _logger.LogInformation("GetUnitOrganisasiAsync: Called in service");
+
+            try
+            {
+                //  Placeholder for external API call
+                // using (var client = new HttpClient())
+                // {
+                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
+                //     response.EnsureSuccessStatusCode();
+                //     var json = await response.Content.ReadAsStringAsync();
+                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
+                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
+                //     return data;
+                // }
+
+                //  For now return hardcoded static data
+
+
+                var result = Task.FromResult(
+                    string.IsNullOrEmpty(kodKategori)
+                        ? _unitOrganisasdataDto
+                        : _unitOrganisasdataDto.Where(x => x.KodRujKategoriUnitOrganisasi == kodKategori).ToList()
+                );
+
+                await Task.Yield(); // or Task.Delay(1) if you want
+                _logger.LogInformation("GetUnitOrganisasiAsync: Successfully processed {Count} nama records", result.Result.Count);
+
+                return result.Result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetUnitOrganisasiAsync: Failed to retrieve data");
+                throw;
+            }
+        }
+
+        public async Task<List<ExternalResponseDto>> GetRujStatusAsync()
+        {
+
+            _logger.LogInformation("GetRujStatusAsync: Called in service");
+
+            try
+            {
+                //  Placeholder for external API call
+                // using (var client = new HttpClient())
+                // {
+                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
+                //     response.EnsureSuccessStatusCode();
+                //     var json = await response.Content.ReadAsStringAsync();
+                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
+                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
+                //     return data;
+                // }
+
+                //  For now return hardcoded static data
+
+                var result = new List<ExternalResponseDto>
+                {
+                    new ExternalResponseDto { Kod = "01", Nama = "Draf" },
+                    new ExternalResponseDto { Kod = "02", Nama = "Baharu" },
+                    new ExternalResponseDto {  Kod = "03", Nama = "Permohonan Lengkap" },
+                    new ExternalResponseDto { Kod = "04", Nama = "Perlu Dikemas Kini Semula"},
+                    new ExternalResponseDto {  Kod = "05", Nama = "Disahkan" },
+                    new ExternalResponseDto { Kod = "06", Nama = "Tidak Disahkan" },
+                    new ExternalResponseDto { Kod = "07", Nama = "Diluluskan" },
+                   new ExternalResponseDto {Kod = "08", Nama = "Tidak Diluluskan"  },
+                };
+
+                // Simulate async return
+                await Task.Yield(); // or Task.Delay(1) if you want
+                _logger.LogInformation("GetRujStatusAsync: Successfully processed {Count} nama records", result.Count);
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetRujStatusAsync: Failed to retrieve data");
+                throw;
+            }
+
+        }
+
+
+        public async Task<PagedResult<SenaraiRekodPembelajaranResponseDto>> SearchAsync(SenaraiRekodPembelajaranRequestDto search)
+        {
+            _logger.LogInformation("SearchAsync: Called in service");
+
+            try
+            {
+                var query = from p in _dbContext.ProgramPembelajaran
+                            join Jadual in _dbContext.JadualPembelajaran
+                                on p.Id equals Jadual.IdProgramPembelajaran
+                            join Rekod in _dbContext.RekodPembelajaran
+                                on p.Id equals Rekod.IdProgramPembelajaran
+                            join Pembelajara in _dbContext.RujPembelajaran
+                                on p.KodRujPembelajaran equals Pembelajara.Kod
+                            select new
+                            {
+                                Id = p.Id,
+                                KodProgramPembelajaran = p.KodProgramPembelajaran,
+                                IdAgensiPenganjur = p.IdAgensiPenganjur,
+                                AgensiPenganjur = p.IdAgensiPenganjur,
+                                PengkelasanPembelajaran = p.KodRujPengkelasanPembelajaran,
+                                KategoriPembelajaran = p.KodKategoriPembelajaran,
+                                JenisKlusterPembelajaran = p.IdJenisPembelajaran.ToString(),
+                                StatusAktif = p.StatusAktif ? "Aktif" : "Tidak Aktif",
+                                Tahun = Jadual != null ? Jadual.TarikhMulaPembelajaran.Year : (int?)null,
+                                TarikhMulaPembelajaran = Jadual != null ? Jadual.TarikhMulaPembelajaran : (DateTime?)null,
+                                TarikhTamatPembelajaran = Jadual != null ? Jadual.TarikhTamatPembelajaran : (DateTime?)null,
+                                JumlahJam = Jadual != null ? Jadual.JumlahJam : (TimeSpan?)null,
+                                KodRujPembelajaran = Pembelajara.Kod,
+                                NamaPembelajaran = Pembelajara.Nama,
+                                KodRujStatus = Rekod.KodRujStatus
+                            };
+
+                // Apply filters (same as your code)...
+                if (!string.IsNullOrEmpty(search.Program))
+                    query = query.Where(x => x.KodProgramPembelajaran == search.Program);
+
+                if (search.Tahun.HasValue)
+                    query = query.Where(x => x.Tahun == search.Tahun.Value);
+
+                if (!string.IsNullOrEmpty(search.Pengkelasan))
+                    query = query.Where(x => x.PengkelasanPembelajaran == search.Pengkelasan);
+
+                if (!string.IsNullOrEmpty(search.Kategori))
+                    query = query.Where(x => x.KategoriPembelajaran == search.Kategori);
+
+                if (!string.IsNullOrEmpty(search.Jenis))
+                    query = query.Where(x => x.JenisKlusterPembelajaran == search.Jenis);
+
+                if (!string.IsNullOrEmpty(search.Status))
+                    query = query.Where(x => x.KodRujStatus == search.Status);
+
+                if (!string.IsNullOrEmpty(search.Kod))
+                    query = query.Where(x => x.KodRujPembelajaran.Contains(search.Kod));
+
+                if (!string.IsNullOrEmpty(search.Nama))
+                    query = query.Where(x => x.NamaPembelajaran.Contains(search.Nama));
+
+                // ⚡ Pagination
+                var totalCount = await query.CountAsync();
+                var skip = (search.PageNumber - 1) * search.PageSize;
+                var programList = await query.Skip(skip).Take(search.PageSize).ToListAsync();
+
+                // Fetch reference data
+                var agensiList = await GetUnitOrganisasiAsync(search.Agensi);
+                var pengkelasanList = await GetRujPengkelasanPembelajaranAsync();
+                var klusterList = await GetRujKlusterProgramPembelajaranAsync();
+                var kategoriList = await GetRujKategoriProgramPembelajaranAsync();
+                var rujStatus = await GetRujStatusAsync();
+
+                // Map
+                var items = (from prog in programList
+                             join agensi in agensiList on prog.IdAgensiPenganjur.ToString() equals agensi.Kod into agensiGroup
+                             from agensi in agensiGroup.DefaultIfEmpty()
+                             join pengkelasan in pengkelasanList on prog.PengkelasanPembelajaran equals pengkelasan.Kod into pengkelasanGroup
+                             from pengkelasan in pengkelasanGroup.DefaultIfEmpty()
+                             join kluster in klusterList on prog.JenisKlusterPembelajaran equals kluster.Kod into klusterGroup
+                             from kluster in klusterGroup.DefaultIfEmpty()
+                             join kategori in kategoriList on prog.KategoriPembelajaran equals kategori.KodKategoriProgramPembelajaranInduk into kategoriGroup
+                             from kategori in kategoriGroup.DefaultIfEmpty()
+                             join status in rujStatus on prog.KodRujStatus equals status.Kod into statusGroup
+                             from status in statusGroup.DefaultIfEmpty()
+                             select new
+                             {
+                                 prog,
+                                 agensi,
+                                 pengkelasan,
+                                 kluster,
+                                 kategori,
+                                 status
+                             })
+                             .Select((x, index) => new SenaraiRekodPembelajaranResponseDto
+                             {
+                                 Bil = index + 1, // serial number starts at 1
+                                 Id = x.prog.Id,
+                                 Tahun = x.prog.Tahun ?? 0,
+                                 AgensiPenganjur = x.agensi?.Nama ?? "N/A",
+                                 PengkelasanPembelajaran = x.pengkelasan?.Nama ?? x.prog.PengkelasanPembelajaran,
+                                 KategoriPembelajaran = x.kategori?.Nama ?? x.prog.KategoriPembelajaran,
+                                 JenisKlusterPembelajaran = x.kluster?.Nama ?? x.prog.JenisKlusterPembelajaran,
+                                 NamaPembelajaran = x.prog.NamaPembelajaran,
+                                 TarikhMula = x.prog.TarikhMulaPembelajaran ?? DateTime.MinValue,
+                                 TarikhTamat = x.prog.TarikhTamatPembelajaran ?? DateTime.MinValue,
+                                 JumlahJam = x.prog.JumlahJam ?? TimeSpan.MinValue,
+                                 StatusRekod = x.status?.Nama ?? x.prog.KodRujStatus
+                             }).ToList();
+
+                _logger.LogInformation("SearchAsync: Returning page {PageNumber} of size {PageSize}, total {TotalCount} records",
+                    search.PageNumber, search.PageSize, totalCount);
+
+                return new PagedResult<SenaraiRekodPembelajaranResponseDto>
+                {
+                    TotalCount = totalCount,
+                    PageNumber = search.PageNumber,
+                    PageSize = search.PageSize,
+                    Items = items
+                };
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "SearchAsync: Failed to retrieve data");
+                throw;
+            }
+        }
+        public async Task<ProgramPembelajaranResponseDto> SearchByIdAsync(int Id)
+        {
+            _logger.LogInformation("SearchByIdAsync: Called in service");
+
+            try
+            {
+                var result = await (
+                    from p in _dbContext.ProgramPembelajaran
+                    join Jadual in _dbContext.JadualPembelajaran
+                        on p.Id equals Jadual.IdProgramPembelajaran
+                    join Rekod in _dbContext.RekodPembelajaran
+                        on p.Id equals Rekod.IdProgramPembelajaran
+                    join Pembelajara in _dbContext.RujPembelajaran
+                        on p.KodRujPembelajaran equals Pembelajara.Kod
+                    where p.Id == Id
+                    select new ProgramPembelajaranResponseDto
+                    {
+                        Id = p.Id,
+                        KodProgramPembelajaran = p.KodProgramPembelajaran,
+                        KodRujPembelajaran = p.KodRujPembelajaran,
+                        NamaPembelajaran = p.NamaPembelajaran,
+                        Siri = p.Siri,
+                        KodRujPengkelasanPembelajaran = p.KodRujPengkelasanPembelajaran,
+                        KodKategoriPembelajaran = p.KodKategoriPembelajaran,
+                        KodSubKategoriPembelajaran = p.KodSubKategoriPembelajaran,
+                        IdJenisPembelajaran = p.IdJenisPembelajaran,
+                        Keterangan = p.Keterangan,
+                        Objektif = p.Objektif,
+                        IdAgensiPenganjur = p.IdAgensiPenganjur,
+                        NamaLainLainAgensi = p.NamaLainLainAgensi,
+                        IdPengendaliPembelajaran = p.IdPengendaliPembelajaran,
+                        NamaLainLainPengendali = p.NamaLainLainPengendali,
+                        IdBidangPengkhususan = p.IdBidangPengkhususan,
+                        IdSubBidangPengkhususan = p.IdSubBidangPengkhususan,
+                        IdKompetensiPembelajaran = p.IdKompetensiPembelajaran,
+                        IdSasaranPembelajaran = p.IdSasaranPembelajaran
+                    }
+                ).FirstOrDefaultAsync();
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "SearchAsync: Failed to retrieve data");
+                throw;
+            }
+        }
+
+        public async Task<bool> SoftDeleteAsync(int id)
+        {
+            try
+            {
+                _logger.LogInformation("SoftDeleteAsync: Attempting to delete record with Id={Id}", id);
+                var entity = await _dbContext.ProgramPembelajaran
+                    .FirstOrDefaultAsync(x => x.Id == id);
+
+                if (entity == null)
+                {
+                    _logger.LogWarning("SoftDeleteAsync: No record found for Id={Id}", id);
+                    return false;
+                }
+
+                entity.StatusAktif = false;
+                
+                await _dbContext.SaveChangesAsync();
+
+                _logger.LogInformation("SoftDeleteAsync: Successfully deleted record with Id={Id}", id);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "SoftDeleteAsync: Error occurred while deleting record with Id={Id}", id);
+                throw;
+            }
+        }
     }
 }
