@@ -157,18 +157,18 @@ namespace HR.BLJ.API.Controllers
         /// <remarks>
         /// Returns a list of available sub Kategori  Pembelajaran (kod, name).
         /// </remarks>
-        /// <param name="kod">The kod of the Kategori Pembelajaran to filter sub categories.</param>
+        /// <param name="kodKategoriProgramPembelajaranInduk">The kod of the Kategori Pembelajaran to filter sub categories.</param>
         /// <returns>A list of available sub Kategori  Pembelajaran (kod, name).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("subKategoriPembelajaran/{kod}")]
-        public async Task<IActionResult> GetSubKategoriPembelajaran(string kod)
+        [HttpGet("subKategoriPembelajaran/{kodKategoriProgramPembelajaranInduk}")]
+        public async Task<IActionResult> GetSubKategoriPembelajaran(string kodKategoriProgramPembelajaranInduk)
         {
             _logger.LogInformation("Getting KategoriPembelajara list");
 
             try
             {
-                var data = await _programPembelajaranService.GetRujSubKategoriProgramPembelajaranAsync(kod);
+                var data = await _programPembelajaranService.GetRujSubKategoriProgramPembelajaranAsync(kodKategoriProgramPembelajaranInduk);
                 var response = new
                 {
                     success = true,
@@ -247,18 +247,18 @@ namespace HR.BLJ.API.Controllers
         /// <remarks>
         /// Returns a list of available sub Bidang Pengkhususan (kod, name).
         /// </remarks>
-        /// <param name="kod">The kod of the Bidang Pengkhususan to filter sub categories.</param>
+        /// <param name="kodInduk">The kod of the Bidang Pengkhususan to filter sub categories.</param>
         /// <returns>A list of available sub Bidang Pengkhususan (kod, name).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("subBidangPengkhususa/{kod}")]
-        public async Task<IActionResult> GetSubBidangPengkhususan(string kod)
+        [HttpGet("subBidangPengkhususa/{kodInduk}")]
+        public async Task<IActionResult> GetSubBidangPengkhususan(string kodInduk)
         {
             _logger.LogInformation("Getting SubBidangPengkhususan list");
 
             try
             {
-                var data = await _programPembelajaranService.GetSubBidangPengkhususanAsync(kod);
+                var data = await _programPembelajaranService.GetSubBidangPengkhususanAsync(kodInduk);
                 var response = new
                 {
                     success = true,
