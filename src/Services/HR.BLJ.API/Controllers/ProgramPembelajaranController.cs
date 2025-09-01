@@ -451,7 +451,7 @@ namespace HR.BLJ.API.Controllers
 
             try
             {
-                var data = await _programPembelajaranService.SearchByIdAsync(id);
+                var data = await _programPembelajaranService.GetByIdAsync(id);
 
                 var response = new
                 {

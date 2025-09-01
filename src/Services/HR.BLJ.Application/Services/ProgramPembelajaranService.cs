@@ -619,7 +619,7 @@ namespace HR.BLJ.Application.Services
         
 
        
-        public async Task<ProgramPembelajaranResponseDto> SearchByIdAsync(int Id)
+        public async Task<ProgramPembelajaranResponseDto> GetByIdAsync(int Id)
         {
             _logger.LogInformation("SearchByIdAsync: Called in service");
 
