@@ -25,7 +25,7 @@ public class EfRepository<T> : IRepository<T> where T : BaseEntity
    
     public async Task<T?> GetByIdAsync(int id)
     {
-        return await _dbSet.Where(e => e.Id == id).FirstOrDefaultAsync();
+        return await _dbSet.Where(e => e.Id == id && e.StatusAktif).FirstOrDefaultAsync();
     }
     public async Task<IEnumerable<T>> GetAllAsync()
     {
