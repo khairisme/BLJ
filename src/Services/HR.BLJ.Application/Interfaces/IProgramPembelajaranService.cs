@@ -21,7 +21,7 @@ namespace HR.BLJ.Application.Interfaces
         Task<IEnumerable<UnitOrganisasResponseiDTO>> GetUnitOrganisasiAsync(string agensi);
         Task<List<ExternalResponseDto>> GetRujStatusAsync();
         Task<PagedResult<SenaraiRekodPembelajaranResponseDto>> SearchAsync(SenaraiRekodPembelajaranRequestDto search);
-        Task<ProgramPembelajaranResponseDto> SearchByIdAsync(int Id);
+        Task<ProgramPembelajaranResponseDto> GetByIdAsync(int Id);
         Task<bool> SoftDeleteAsync(int id);
 
     }

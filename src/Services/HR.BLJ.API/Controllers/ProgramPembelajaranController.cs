@@ -64,6 +64,7 @@ namespace HR.BLJ.API.Controllers
             }
         }
 
+        #region External Module
 
         /// <summary>
         /// Retrieves the list of all available "kod Pembelajaran" (kod, name).
@@ -100,14 +101,16 @@ namespace HR.BLJ.API.Controllers
                 {
                     success = false,
                     message = "Error retrieving data",
-                    items = new List<string>()
+                    items = new List<ExternalResponseDto>()
                 };
 
                 return StatusCode(500, errorResponse);
             }
         }
 
+        #endregion
 
+        #region External Module
         /// <summary>
         /// Retrieves the list of all available "kategori Pembelajaran" (RujKategoriProgramPembelajaranResponseDto).
         /// </summary>
@@ -143,13 +146,16 @@ namespace HR.BLJ.API.Controllers
                 {
                     success = false,
                     message = "Error retrieving data",
-                    items = new List<string>()
+                    items = new List<ExternalResponseDto>()
                 };
 
                 return StatusCode(500, errorResponse);
             }
         }
 
+        #endregion
+
+        #region External Module
 
         /// <summary>
         /// Retrieves the list of all available "sub Kategori Pembelajaran" (kod, name).
@@ -187,15 +193,16 @@ namespace HR.BLJ.API.Controllers
                 {
                     success = false,
                     message = "Error retrieving data",
-                    items = new List<string>()
+                    items = new List<ExternalResponseDto>()
                 };
 
                 return StatusCode(500, errorResponse);
             }
         }
 
+        #endregion
 
-
+        #region External Module
 
         /// <summary>
         /// Retrieves the list of all available "bidang Pengkhususan" (BidangPengkhususanResponseDto).
@@ -232,14 +239,15 @@ namespace HR.BLJ.API.Controllers
                 {
                     success = false,
                     message = "Error retrieving data",
-                    items = new List<string>()
+                    items = new List<BidangPengkhususanResponseDto>()
                 };
 
                 return StatusCode(500, errorResponse);
             }
         }
+        #endregion
 
-
+        #region External Module
 
         /// <summary>
         /// Retrieves the list of all available "sub Bidang Pengkhususan" (kod, name).
@@ -277,13 +285,16 @@ namespace HR.BLJ.API.Controllers
                 {
                     success = false,
                     message = "Error retrieving data",
-                    items = new List<string>()
+                    items = new List<ExternalResponseDto>()
                 };
 
                 return StatusCode(500, errorResponse);
             }
         }
 
+        #endregion
+
+        #region External Module
 
         /// <summary>
         /// Retrieves the list of all available "unit Organisasi" (UnitOrganisasResponseiDTO).
@@ -321,13 +332,16 @@ namespace HR.BLJ.API.Controllers
                 {
                     success = false,
                     message = "Error retrieving data",
-                    items = new List<string>()
+                    items = new List<UnitOrganisasResponseiDTO>()
                 };
 
                 return StatusCode(500, errorResponse);
             }
         }
 
+        #endregion
+
+        #region External Module
 
         /// <summary>
         /// Retrieves the list of all available "rujStatus" (kod, name).
@@ -364,13 +378,13 @@ namespace HR.BLJ.API.Controllers
                 {
                     success = false,
                     message = "Error retrieving data",
-                    items = new List<string>()
+                    items = new List<ExternalResponseDto>()
                 };
 
                 return StatusCode(500, errorResponse);
             }
         }
-
+        #endregion
 
         /// <summary>
         /// Search Program Pembelajaran
@@ -407,8 +421,15 @@ namespace HR.BLJ.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Search ProgramPembelajarann: Failed to search record");
-                return StatusCode(500, new { success = false, message = "Error", id = 0 });
+                _logger.LogError(ex, "Error retrieving ProgramPembelajaran for  Request: {Request}", request);
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new PagedResult<SenaraiRekodPembelajaranResponseDto>()
+                };
+
+                return StatusCode(500, errorResponse);
             }
         }
 
@@ -430,7 +451,7 @@ namespace HR.BLJ.API.Controllers
 
             try
             {
-                var data = await _programPembelajaranService.SearchByIdAsync(id);
+                var data = await _programPembelajaranService.GetByIdAsync(id);
 
                 var response = new
                 {
