@@ -35,7 +35,7 @@ namespace HR.BLJ.Application.DTOs
     {
         public string? Program { get; set; }
         public int? Tahun { get; set; }
-        public string? Agensi { get; set; }
+        public int? Agensi { get; set; }
         public string? Pengkelasan { get; set; }
         public string? Kategori { get; set; }
         public string? Jenis { get; set; }

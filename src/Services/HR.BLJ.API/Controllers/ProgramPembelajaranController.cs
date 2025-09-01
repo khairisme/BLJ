@@ -302,18 +302,17 @@ namespace HR.BLJ.API.Controllers
         /// <remarks>
         /// Returns a list of available unit Organisasi (UnitOrganisasResponseiDTO).
         /// </remarks>
-        /// <param name="agensi">The agensi to filter unit organisasi.</param>
         /// <returns>A list of available unit Organisasi (UnitOrganisasResponseiDTO).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("unitOrganisasi/{agensi}")]
-        public async Task<IActionResult> GetUnitOrganisasi(string agensi)
+        [HttpGet("unitOrganisasi/{agensiId}")]
+        public async Task<IActionResult> GetUnitOrganisasi()
         {
             _logger.LogInformation("Getting SubBidangPengkhususan list");
 
             try
             {
-                var data = await _programPembelajaranService.GetUnitOrganisasiAsync(agensi);
+                var data = await _programPembelajaranService.GetUnitOrganisasiAsync();
                 var response = new
                 {
                     success = true,

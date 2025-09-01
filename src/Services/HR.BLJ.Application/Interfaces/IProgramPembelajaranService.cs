@@ -18,7 +18,7 @@ namespace HR.BLJ.Application.Interfaces
         Task<List<ExternalResponseDto>> GetRujSubKategoriProgramPembelajaranAsync(string kod);
         Task<List<BidangPengkhususanResponseDto>> GetBidangPengkhususanAsync();
         Task<List<ExternalResponseDto>> GetSubBidangPengkhususanAsync(string kod);
-        Task<IEnumerable<UnitOrganisasResponseiDTO>> GetUnitOrganisasiAsync(string agensi);
+        Task<IEnumerable<UnitOrganisasResponseiDTO>> GetUnitOrganisasiAsync();
         Task<List<ExternalResponseDto>> GetRujStatusAsync();
         Task<PagedResult<SenaraiRekodPembelajaranResponseDto>> SearchAsync(SenaraiRekodPembelajaranRequestDto search);
         Task<ProgramPembelajaranResponseDto> GetByIdAsync(int Id);

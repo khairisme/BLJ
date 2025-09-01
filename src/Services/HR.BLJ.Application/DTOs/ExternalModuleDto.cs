@@ -37,6 +37,7 @@ namespace HR.BLJ.Application.DTOs
     }
     public class UnitOrganisasResponseiDTO
     {
+        public int Id { get; set; }
         public string KodRujKategoriUnitOrganisasi { get; set; }
         public string Kod { get; set; }
         public string Nama { get; set; }

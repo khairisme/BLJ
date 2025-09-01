@@ -366,22 +366,22 @@ namespace HR.BLJ.Application.Services
 
         private readonly List<UnitOrganisasResponseiDTO> _unitOrganisasdataDto = new()
     {
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0000", Kod = "PAP00-000-000-000-000-000-000-0000", Nama = "KERAJAAN MALAYSIA" },
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0000", Kod = "PAP000-000-0000000", Nama = "KERAJAAN MALAYSIA" },
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0001", Kod = "PAP101-000-0000000", Nama = "JABATAN PERDANA MENTERI" },
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0002", Kod = "PAP101-112-0000000", Nama = "JABATAN PERKHIDMATAN AWAM" },
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0003", Kod = "BBN04-210-501-001-001-000-000-0000", Nama = "BAHAGIAN AUDIT DALAM" },
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0006", Kod = "BBN04-210-501-001-006-000-000-0000", Nama = "PEJABAT TIMBALAN KETUA PEGAWAI EKSEKUTIF (PENGURUSAN & KEUSAHAWANAN)" },
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0006", Kod = "PAP101-112-0000001", Nama = "PEJABAT KETUA PENGARAH" },
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0006", Kod = "PAP101-112-0000002", Nama = "PEJABAT TIMBALAN KETUA PENGARAH" },
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0003", Kod = "PAP101-112-0000003", Nama = "BAHAGIAN PERJAWATAN DAN ORGANISASI" },
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0003", Kod = "PAP101-112-0000004", Nama = "BAHAGIAN DIGITAL DAN TEKNOLOGI MAKLUMAT" },
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0003", Kod = "PAP101-112-0000005", Nama = "BAHAGIAN KHIDMAT PENGURUSAN" },
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0006", Kod = "PAP101-112-0000006", Nama = "PEJABAT PENGARAH" },
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0005", Kod = "PAP101-112-0000007", Nama = "CAWANGAN PERJAWATAN" },
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0001", Kod = "PAP123-000-0000000", Nama = "KEMENTERIAN KESIHATAN MALAYSIA" },
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0001", Kod = "PAP136-000-0000000", Nama = "KEMENTERIAN PENGANGKUTAN" },
-        new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0019", Kod = "PAP101-112-0000012", Nama = "SEKTOR DASAR SKIM PERKHIDMATAN" }
+        new UnitOrganisasResponseiDTO {Id=1,KodRujKategoriUnitOrganisasi = "0000", Kod = "PAP00-000-000-000-000-000-000-0000", Nama = "KERAJAAN MALAYSIA" },
+        new UnitOrganisasResponseiDTO {Id=2,KodRujKategoriUnitOrganisasi = "0000", Kod = "PAP000-000-0000000", Nama = "KERAJAAN MALAYSIA" },
+        new UnitOrganisasResponseiDTO {Id=3,KodRujKategoriUnitOrganisasi = "0001", Kod = "PAP101-000-0000000", Nama = "JABATAN PERDANA MENTERI" },
+        new UnitOrganisasResponseiDTO {Id=4,KodRujKategoriUnitOrganisasi = "0002", Kod = "PAP101-112-0000000", Nama = "JABATAN PERKHIDMATAN AWAM" },
+        new UnitOrganisasResponseiDTO {Id=5,KodRujKategoriUnitOrganisasi = "0003", Kod = "BBN04-210-501-001-001-000-000-0000", Nama = "BAHAGIAN AUDIT DALAM" },
+        new UnitOrganisasResponseiDTO {Id=6,KodRujKategoriUnitOrganisasi = "0006", Kod = "BBN04-210-501-001-006-000-000-0000", Nama = "PEJABAT TIMBALAN KETUA PEGAWAI EKSEKUTIF (PENGURUSAN & KEUSAHAWANAN)" },
+        new UnitOrganisasResponseiDTO {Id=7,KodRujKategoriUnitOrganisasi = "0006", Kod = "PAP101-112-0000001", Nama = "PEJABAT KETUA PENGARAH" },
+        new UnitOrganisasResponseiDTO {Id=8,KodRujKategoriUnitOrganisasi = "0006", Kod = "PAP101-112-0000002", Nama = "PEJABAT TIMBALAN KETUA PENGARAH" },
+        new UnitOrganisasResponseiDTO {Id=9,KodRujKategoriUnitOrganisasi = "0003", Kod = "PAP101-112-0000003", Nama = "BAHAGIAN PERJAWATAN DAN ORGANISASI" },
+        new UnitOrganisasResponseiDTO {Id=10,KodRujKategoriUnitOrganisasi = "0003", Kod = "PAP101-112-0000004", Nama = "BAHAGIAN DIGITAL DAN TEKNOLOGI MAKLUMAT" },
+        new UnitOrganisasResponseiDTO {Id=11,KodRujKategoriUnitOrganisasi = "0003", Kod = "PAP101-112-0000005", Nama = "BAHAGIAN KHIDMAT PENGURUSAN" },
+        new UnitOrganisasResponseiDTO {Id=12,KodRujKategoriUnitOrganisasi = "0006", Kod = "PAP101-112-0000006", Nama = "PEJABAT PENGARAH" },
+        new UnitOrganisasResponseiDTO {Id=13,KodRujKategoriUnitOrganisasi = "0005", Kod = "PAP101-112-0000007", Nama = "CAWANGAN PERJAWATAN" },
+        new UnitOrganisasResponseiDTO {Id=14,KodRujKategoriUnitOrganisasi = "0001", Kod = "PAP123-000-0000000", Nama = "KEMENTERIAN KESIHATAN MALAYSIA" },
+        new UnitOrganisasResponseiDTO {Id=15,KodRujKategoriUnitOrganisasi = "0001", Kod = "PAP136-000-0000000", Nama = "KEMENTERIAN PENGANGKUTAN" },
+        new UnitOrganisasResponseiDTO {Id=16, KodRujKategoriUnitOrganisasi = "0019", Kod = "PAP101-112-0000012", Nama = "SEKTOR DASAR SKIM PERKHIDMATAN" }
     };
 
         #region  External Module
@@ -389,9 +389,9 @@ namespace HR.BLJ.Application.Services
         /// <summary>
         /// Fetches UnitOrganisasi data from an external API
         /// </summary>
-        /// <param name="kodKategori"></param>
+        /// <param name="agensiId"></param>
         /// <returns></returns>
-        public async Task<IEnumerable<UnitOrganisasResponseiDTO>> GetUnitOrganisasiAsync(string kodKategori)
+        public async Task<IEnumerable<UnitOrganisasResponseiDTO>> GetUnitOrganisasiAsync()
         {
             //_logger.LogInformation("GetUnitOrganisasiAsync: filtering for KodRujKategoriUnitOrganisasi = {KodKategori}", kodKategori);
 
@@ -421,9 +421,9 @@ namespace HR.BLJ.Application.Services
 
 
                 var result = Task.FromResult(
-                    string.IsNullOrEmpty(kodKategori)
-                        ? _unitOrganisasdataDto
-                        : _unitOrganisasdataDto.Where(x => x.KodRujKategoriUnitOrganisasi == kodKategori).ToList()
+                    
+                         _unitOrganisasdataDto
+                       .ToList()
                 );
 
                 await Task.Yield(); // or Task.Delay(1) if you want
@@ -556,7 +556,7 @@ namespace HR.BLJ.Application.Services
                 var programList = await query.Skip(skip).Take(search.PageSize).ToListAsync();
 
                 // Fetch reference data
-                var agensiList = await GetUnitOrganisasiAsync(search.Agensi);
+                var agensiList = await GetUnitOrganisasiAsync();
                 var pengkelasanList = await GetRujPengkelasanPembelajaranAsync();
                 var klusterList = await GetRujKlusterProgramPembelajaranAsync();
                 var kategoriList = await GetRujKategoriProgramPembelajaranAsync();
