@@ -50,7 +50,12 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
+        #region   External Module
 
+        /// <summary>
+        /// Fetches RujPengkelasanPembelajaran data from an external API
+        /// </summary>
+        /// <returns></returns>
         public async Task<List<ExternalResponseDto>> GetRujPengkelasanPembelajaranAsync()
         {
 
@@ -90,7 +95,14 @@ namespace HR.BLJ.Application.Services
             }
 
         }
+        #endregion
 
+        #region  External Module
+
+        /// <summary>
+        /// Fetches RujKlusterProgramPembelajaran data from an external API
+        /// </summary>
+        /// <returns></returns>
         public async Task<List<ExternalResponseDto>> GetRujKlusterProgramPembelajaranAsync()
         {
 
@@ -132,9 +144,14 @@ namespace HR.BLJ.Application.Services
             }
 
         }
+        #endregion
 
+        #region  External Module
 
-
+        /// <summary>
+        /// Fetches RujKategoriProgramPembelajaran data from an external API
+        /// </summary>
+        /// <returns></returns>
         public async Task<List<RujKategoriProgramPembelajaranResponseDto>> GetRujKategoriProgramPembelajaranAsync()
         {
 
@@ -172,7 +189,7 @@ namespace HR.BLJ.Application.Services
 
         }
 
-
+        #endregion
         private static readonly List<RujKategoriProgramPembelajaranResponseDto> _data = new()
         {
             new() { Kod = "01", Nama = "Kursus", KodKategoriProgramPembelajaranInduk = "01" },
@@ -201,6 +218,13 @@ namespace HR.BLJ.Application.Services
             new() { Kod = "24", Nama = "Penggunaan Pangkalan Reposotori Ilmu Sumber Manusia (PRISMA-HRMIS)", KodKategoriProgramPembelajaranInduk = "22" },
             new() { Kod = "25", Nama = "Pembacaan buku-buku ilmiah dalam Bahasa Malaysia dan Bahasa Inggeris (Buku biasa/ bentuk fizikal atau e-book)", KodKategoriProgramPembelajaranInduk = "22" }
         };
+        #region  External Module
+
+        /// <summary>
+        /// Fetches RujSubKategoriProgramPembelajaran data from an external API
+        /// </summary>
+        /// <param name="kod"></param>
+        /// <returns></returns>
         public async Task<List<ExternalResponseDto>> GetRujSubKategoriProgramPembelajaranAsync(string kod)
         {
 
@@ -240,7 +264,7 @@ namespace HR.BLJ.Application.Services
             }
 
         }
-
+        #endregion
 
         private static readonly List<BidangPengkhususanResponseDto> _bidangPengkhususanData = new()
         {
@@ -250,6 +274,11 @@ namespace HR.BLJ.Application.Services
             // 👉 Add more rows as per your table PDP_BidangPengkhususan
         };
 
+        #region External Module
+        /// <summary>
+        /// Fetches BidangPengkhususan data from an external API
+        /// </summary>
+        /// <returns></returns>
         public async Task<List<BidangPengkhususanResponseDto>> GetBidangPengkhususanAsync()
         {
 
@@ -286,7 +315,14 @@ namespace HR.BLJ.Application.Services
             }
 
         }
-
+        #endregion
+        
+        #region  External Module
+        /// <summary>
+        /// Fetches SubBidangPengkhususan data from an external API
+        /// </summary>
+        /// <param name="kod"></param>
+        /// <returns></returns>
         public async Task<List<ExternalResponseDto>> GetSubBidangPengkhususanAsync(string kod)
         {
 
@@ -326,7 +362,7 @@ namespace HR.BLJ.Application.Services
             }
 
         }
-
+        #endregion
 
         private readonly List<UnitOrganisasResponseiDTO> _unitOrganisasdataDto = new()
     {
@@ -348,6 +384,13 @@ namespace HR.BLJ.Application.Services
         new UnitOrganisasResponseiDTO { KodRujKategoriUnitOrganisasi = "0019", Kod = "PAP101-112-0000012", Nama = "SEKTOR DASAR SKIM PERKHIDMATAN" }
     };
 
+        #region  External Module
+
+        /// <summary>
+        /// Fetches UnitOrganisasi data from an external API
+        /// </summary>
+        /// <param name="kodKategori"></param>
+        /// <returns></returns>
         public async Task<IEnumerable<UnitOrganisasResponseiDTO>> GetUnitOrganisasiAsync(string kodKategori)
         {
             //_logger.LogInformation("GetUnitOrganisasiAsync: filtering for KodRujKategoriUnitOrganisasi = {KodKategori}", kodKategori);
@@ -394,7 +437,13 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
+        #endregion
 
+        #region
+        /// <summary>
+        /// Fetches RujStatus data from an external API
+        /// </summary>
+        /// <returns></returns>
         public async Task<List<ExternalResponseDto>> GetRujStatusAsync()
         {
 
@@ -440,7 +489,9 @@ namespace HR.BLJ.Application.Services
             }
 
         }
+        #endregion
 
+        
 
         public async Task<PagedResult<SenaraiRekodPembelajaranResponseDto>> SearchAsync(SenaraiRekodPembelajaranRequestDto search)
         {
@@ -565,6 +616,9 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
+        
+
+       
         public async Task<ProgramPembelajaranResponseDto> SearchByIdAsync(int Id)
         {
             _logger.LogInformation("SearchByIdAsync: Called in service");
@@ -612,7 +666,9 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
+       
 
+       
         public async Task<bool> SoftDeleteAsync(int id)
         {
             try
