@@ -27,7 +27,8 @@ public static class DependencyInjection
         services.AddScoped<IAgendaPembelajaranService, AgendaPembelajaranService>();
         services.AddScoped<IRujPembelajaranService, RujPembelajaranService>();
         services.AddScoped<IProgramPembelajaranService, ProgramPembelajaranService>();
-
+        services.AddScoped<IKompetensiPembelajaranService, KompetensiPembelajaranService>();
+        services.AddScoped<IDokumenSokonganService, DokumenSokonganService>();
         return services;
     }
 }

@@ -13,11 +13,17 @@ namespace HR.BLJ.Core.Entities
         public int IdProgramPembelajaran { get; set; }
 
         [Required]
-        public int IdKompetensi { get; set; }
+        [StringLength(50)]
+        public string NamaKompetensi { get; set; }
 
-        [StringLength(200)]
-        public string Keterangan { get; set; }
 
-        
+        [Required]
+        [StringLength(10)]
+        public string KodRujKompetensi { get; set; }
+        [Required]
+        [StringLength(2)]
+        public string KodRujSkalaKompetensi { get; set; }
+
+
     }
 }

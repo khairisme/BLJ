@@ -15,7 +15,7 @@ namespace HR.BLJ.Application.Interfaces
         Task<int> CreateAsync(JadualPembelajaranCreateRequestDto request);
         Task<JadualPembelajaranResponseDto> GetByIdAsync(int idJadual);
         Task<bool> HardDeleteAsync(int idJadual);
-       
+        Task<bool> SoftDeleteAsync(int idJadual);
 
     }
 }

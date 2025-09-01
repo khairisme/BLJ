@@ -192,7 +192,35 @@ namespace HR.BLJ.Application.Services
             }
         }
 
-       
+
+        public async Task<bool> SoftDeleteAsync(int idJadual)
+        {
+            try
+            {
+                _logger.LogInformation("SoftDeleteAsync: Attempting to delete record with IdJadual={Id}", idJadual);
+                var entity = await _dbContext.JadualPembelajaran
+                    .FirstOrDefaultAsync(x => x.Id == idJadual);
+
+                if (entity == null)
+                {
+                    _logger.LogWarning("SoftDeleteAsync: No record found for IdJadual={Id}", idJadual);
+                    return false;
+                }
+
+                entity.StatusAktif = false;
+                
+                await _dbContext.SaveChangesAsync();
+
+                _logger.LogInformation("SoftDeleteAsync: Successfully deleted record with IdJadual={Id}", idJadual);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "SoftDeleteAsync: Error occurred while deleting record with IdJadual={Id}", idJadual);
+                throw;
+            }
+        }
+
 
 
     }

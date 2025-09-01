@@ -10,19 +10,27 @@ namespace HR.BLJ.Core.Entities
        
 
         [Required]
-        public int IdPermohonanPembelajaran { get; set; }
+        public int IdRekodPembelajaran { get; set; }
 
         [Required]
-        [StringLength(3)]
+        [StringLength(2)]
         public string KodRujKategoriDokumenSokongan { get; set; }
 
         [Required]
-        [StringLength(255)]
-        public string NamaFail { get; set; }
+        [StringLength(100)]
+        public string NamaDokumen { get; set; }
 
         [Required]
-        [StringLength(500)]
-        public string LaluanFail { get; set; }
+        [StringLength(200)]
+        public string FormatDokumen { get; set; }
+
+        [Required]
+        [StringLength(10)]
+        public string SaizDokumen { get; set; }
+
+        [Required]
+        [StringLength(100)]
+        public string PautanFail { get; set; }
 
     }
 }

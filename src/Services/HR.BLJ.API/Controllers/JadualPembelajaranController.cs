@@ -241,5 +241,52 @@ namespace HR.BLJ.API.Controllers
             }
         }
 
+
+        /// <summary>
+        /// Soft delete a Jadual Pembelajaran by Id
+        /// </summary>
+        /// <param name="idJadual">The Id of Jadual Pembelajaran to delete</param>
+        /// <returns>Status of the delete operation</returns>
+        [HttpDelete("soft/{idJadual:int}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> SoftDelete(int idJadual)
+        {
+            _logger.LogInformation("SoftDelete: Called for IdJadual={Id}", idJadual);
+
+            try
+            {
+                var deleted = await _jadualPembelajaranService.SoftDeleteAsync(idJadual);
+
+                if (!deleted)
+                {
+                    _logger.LogWarning("SoftDelete: No record found for IdJadual={Id}", idJadual);
+                    return NotFound(new
+                    {
+                        success = false,
+                        message = $"No record found with IdJadual={idJadual}"
+                    });
+                }
+
+                _logger.LogInformation("SoftDelete: Successfully deleted record with IdJadual={Id}", idJadual);
+
+                return Ok(new
+                {
+                    success = true,
+                    message = $"Record with IdJadual={idJadual} deleted successfully"
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "SoftDelete: Failed to delete record with IdJadual={Id}", idJadual);
+                return StatusCode(500, new
+                {
+                    success = false,
+                    message = "Error occurred while deleting the record"
+                });
+            }
+        }
+
     }
 }

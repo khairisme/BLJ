@@ -1,0 +1,167 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using HR.BLJ.Application.Interfaces;
+using Swashbuckle.AspNetCore.Annotations;
+using HR.BLJ.Application.DTOs;
+using HR.BLJ.Core.Entities;
+namespace HR.BLJ.API.Controllers
+{
+    //[Authorize]
+    [ApiController]
+    [Route("api/blj/v1/dokumen-sokongan")]
+    public class DokumenSokonganController : ControllerBase
+    {
+        private readonly IDokumenSokonganService _DokumenSokonganService;
+        private readonly ILogger<DokumenSokonganController> _logger;
+
+        public DokumenSokonganController(IDokumenSokonganService DokumenSokonganService, ILogger<DokumenSokonganController> logger)
+        {
+            _DokumenSokonganService = DokumenSokonganService;
+            _logger = logger;
+        }
+
+
+
+        /// <summary>
+        /// Retrieves the list of DokumenSokongan records for a given RekodPembelajaran Id.
+        /// </summary>
+        /// <remarks>
+        /// Returns all records from the BLJ_DokumenSokongan table 
+        /// that are linked to the specified RekodPembelajaran Id.
+        /// </remarks>
+        /// <param name="idRekodPembelajaran">The Id of the RekodPembelajaran to filter DokumenSokongan records by.</param>
+        /// <returns>A list of DokumenSokongan records.</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("{idRekodPembelajaran:int}")]
+        public async Task<IActionResult> GetByRekodPembelajaranId(int idRekodPembelajaran)
+        {
+            _logger.LogInformation("Getting DokumenSokongan list from BLJ_DokumenSokongan for RekodPembelajaran Id: {Id}", idRekodPembelajaran);
+
+            try
+            {
+                var data = await _DokumenSokonganService.GetByRekodPembelajaranIdAsync(idRekodPembelajaran);
+
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                 ? "No data available"
+                 : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving DokumenSokongan for RekodPembelajaran Id: {Id}", idRekodPembelajaran);
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<DokumenSokonganResponseDto>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+
+
+        /// <summary>
+        /// Get Dokumen Sokongan by Id
+        /// </summary>
+        /// <param name="idDokumen">The Id of Dokumen Sokongan</param>
+        /// <returns>Dokumen Sokongan details</returns>
+        [HttpGet("{idDokumen}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> GetById(int idDokumen)
+        {
+            _logger.LogInformation("GetById: Called for IdDokumen={Id}", idDokumen);
+
+            try
+            {
+                var result = await _DokumenSokonganService.GetByIdAsync(idDokumen);
+
+                if (result == null)
+                {
+                    return NotFound(new
+                    {
+                        success = false,
+                        message = $"No record found for IdDokumen={idDokumen}",
+                        items = new DokumenSokonganResponseDto()
+                    });
+                }
+
+                return Ok(new
+                {
+                    success = true,
+                    message = "Success",
+                    item = result
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetById: Failed for IdDokumen={Id}", idDokumen);
+                return StatusCode(500, new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new DokumenSokonganResponseDto()
+                });
+            }
+        }
+
+
+
+
+        /// <summary>
+        /// Soft delete a Dokumen Sokongan by Id
+        /// </summary>
+        /// <param name="idDokumen">The Id of Dokumen Sokongan to delete</param>
+        /// <returns>Status of the delete operation</returns>
+        [HttpDelete("soft/{idDokumen:int}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> SoftDelete(int idDokumen)
+        {
+            _logger.LogInformation("SoftDelete: Called for IdDokumen={Id}", idDokumen);
+
+            try
+            {
+                var deleted = await _DokumenSokonganService.SoftDeleteAsync(idDokumen);
+
+                if (!deleted)
+                {
+                    _logger.LogWarning("SoftDelete: No record found for IdDokumen={Id}", idDokumen);
+                    return NotFound(new
+                    {
+                        success = false,
+                        message = $"No record found with IdDokumen={idDokumen}"
+                    });
+                }
+
+                _logger.LogInformation("SoftDelete: Successfully deleted record with IdDokumen={Id}", idDokumen);
+
+                return Ok(new
+                {
+                    success = true,
+                    message = $"Record with IdDokumen={idDokumen} deleted successfully"
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "SoftDelete: Failed to delete record with IdDokumen={Id}", idDokumen);
+                return StatusCode(500, new
+                {
+                    success = false,
+                    message = "Error occurred while deleting the record"
+                });
+            }
+        }
+
+    }
+}
