@@ -11,12 +11,19 @@ namespace HR.BLJ.Application.DTOs
     {
         public int Id { get; set; }
         public int IdProgramPembelajaran { get; set; }
-        public int IdRekodPembelajaran { get; set; }
-        public DateTime TarikhBukaPermohonan { get; set; }
-        public DateTime TarikhTutupPermohonan { get; set; }
+
+        public int Siri { get; set; }
+
         public DateTime TarikhMulaPembelajaran { get; set; }
+
+        public TimeSpan MasaMulaPembelajaran { get; set; }
         public DateTime TarikhTamatPembelajaran { get; set; }
-        public TimeSpan? JumlahJam { get; set; }
+
+        public TimeSpan MasaTamatPembelajaran { get; set; }
+
+        public int? JumlahJam { get; set; }
+
+        
         public string? LokasiProgram { get; set; }
         public int Bil { get; set; }
 
@@ -24,32 +31,34 @@ namespace HR.BLJ.Application.DTOs
     public class JadualPembelajaranCreateRequestDto
     {
 
-        [Required]
-        public int IdProgramPembelajaran { get; set; }
+        
+            [Required]
+            public int IdProgramPembelajaran { get; set; }
 
-        [Required]
-        public int IdRekodPembelajaran { get; set; }
+            [Required]
+            public int Siri { get; set; }
 
-        [Required]
-        [DataType(DataType.Date)]
-        public DateTime TarikhBukaPermohonan { get; set; }
+            [Required]
+            public DateTime TarikhMulaPembelajaran { get; set; }
 
-        [Required]
-        [DataType(DataType.Date)]
-        public DateTime TarikhTutupPermohonan { get; set; }
+            [Required]
+            public TimeSpan MasaMulaPembelajaran { get; set; }
 
-        [Required]
-        [DataType(DataType.Date)]
-        public DateTime TarikhMulaPembelajaran { get; set; }
+            [Required]
+            public DateTime TarikhTamatPembelajaran { get; set; }
 
-        [Required]
-        [DataType(DataType.Date)]
-        public DateTime TarikhTamatPembelajaran { get; set; }
+            [Required]
+            public TimeSpan MasaTamatPembelajaran { get; set; }
 
-        public TimeSpan? JumlahJam { get; set; }
+            public int? JumlahJam { get; set; }
 
-        [MaxLength(1000, ErrorMessage = "LokasiProgram cannot exceed 1000 characters.")]
-        public string? LokasiProgram { get; set; }
+            public string? LokasiProgram { get; set; }
+
+            //[Required]
+            //[MaxLength(2)]
+            //public string KodRujStatus { get; set; }
+
+           
 
 
     }

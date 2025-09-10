@@ -62,11 +62,11 @@ namespace HR.BLJ.Application.Services
                     {
                         Id = x.Id,
                         IdProgramPembelajaran = x.IdProgramPembelajaran,
-                        IdRekodPembelajaran = x.IdRekodPembelajaran,
-                        TarikhBukaPermohonan = x.TarikhBukaPermohonan,
-                        TarikhTutupPermohonan = x.TarikhTutupPermohonan,
+                        Siri=x.Siri,
                         TarikhMulaPembelajaran = x.TarikhMulaPembelajaran,
+                        MasaMulaPembelajaran = x.MasaMulaPembelajaran,
                         TarikhTamatPembelajaran = x.TarikhTamatPembelajaran,
+                        MasaTamatPembelajaran = x.MasaTamatPembelajaran,
                         JumlahJam = x.JumlahJam,
                         LokasiProgram = x.LokasiProgram
                     })
@@ -88,6 +88,7 @@ namespace HR.BLJ.Application.Services
                 _logger.LogError(ex, "GetByProgramPembelajaranIdAsync: Failed for IdProgramPembelajaran={Id}", idProgramPembelajaran);
                 throw;
             }
+
         }
 
         public async Task<int> CreateAsync(JadualPembelajaranCreateRequestDto request)
@@ -99,13 +100,16 @@ namespace HR.BLJ.Application.Services
                 var entity = new JadualPembelajaran
                 {
                     IdProgramPembelajaran = request.IdProgramPembelajaran,
-                    IdRekodPembelajaran = request.IdRekodPembelajaran,
-                    TarikhBukaPermohonan = request.TarikhBukaPermohonan,
-                    TarikhTutupPermohonan = request.TarikhTutupPermohonan,
+                    Siri = request.Siri,
                     TarikhMulaPembelajaran = request.TarikhMulaPembelajaran,
+                    MasaMulaPembelajaran = request.MasaMulaPembelajaran,
                     TarikhTamatPembelajaran = request.TarikhTamatPembelajaran,
+                    MasaTamatPembelajaran = request.MasaTamatPembelajaran,
                     JumlahJam = request.JumlahJam,
-                    LokasiProgram = request.LokasiProgram
+                    LokasiProgram = request.LokasiProgram,
+                    //KodRujStatus = request.KodRujStatus,
+                    IdCipta = Guid.NewGuid(),
+                    TarikhCipta = DateTime.UtcNow
                 };
 
                 await _unitOfWork.Repository<JadualPembelajaran>().AddAsync(entity);
@@ -120,8 +124,9 @@ namespace HR.BLJ.Application.Services
             {
                 await _unitOfWork.RollbackAsync();
                 _logger.LogError(ex, "CreateAsync: Failed to create JadualPembelajaran record");
-                throw; 
+                throw;
             }
+            
         }
 
         public async Task<JadualPembelajaranResponseDto> GetByIdAsync(int idJadual)
@@ -136,11 +141,11 @@ namespace HR.BLJ.Application.Services
                     {
                         Id = x.Id,
                         IdProgramPembelajaran = x.IdProgramPembelajaran,
-                        IdRekodPembelajaran = x.IdRekodPembelajaran,
-                        TarikhBukaPermohonan = x.TarikhBukaPermohonan,
-                        TarikhTutupPermohonan = x.TarikhTutupPermohonan,
+                        Siri = x.Siri,
                         TarikhMulaPembelajaran = x.TarikhMulaPembelajaran,
+                        MasaMulaPembelajaran = x.MasaMulaPembelajaran,
                         TarikhTamatPembelajaran = x.TarikhTamatPembelajaran,
+                        MasaTamatPembelajaran = x.MasaTamatPembelajaran,
                         JumlahJam = x.JumlahJam,
                         LokasiProgram = x.LokasiProgram
                     })
@@ -163,6 +168,7 @@ namespace HR.BLJ.Application.Services
                 _logger.LogError(ex, "GetByIdAsync: Failed for IdJadual={Id}", idJadual);
                 throw;
             }
+            
         }
 
         public async Task<bool> HardDeleteAsync(int idJadual)

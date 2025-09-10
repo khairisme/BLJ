@@ -522,5 +522,172 @@ namespace HR.BLJ.API.Controllers
                 });
             }
         }
+
+
+        #region External Module
+
+        /// <summary>
+        /// Retrieves the list of all available "Ruj Kod Program Pembelajaran" (kod, name).
+        /// </summary>
+        /// <remarks>
+        /// Returns a list of available Ruj Kod Program Pembelajaran (kod, name).
+        /// </remarks>
+
+        /// <returns>A list of available Ruj Kod Program Pembelajaran(kod, name).</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("RujKodProgramPembelajaran")]
+        public async Task<IActionResult> GetRujKodProgramPembelajaran()
+        {
+            _logger.LogInformation("Getting RujKodProgramPembelajaran list");
+
+            try
+            {
+                var data = await _programPembelajaranService.GetRujKodProgramPembelajaranAsync();
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<ExternalResponseDto>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+
+        #endregion
+
+
+        /// <summary>
+        /// Create a new Program Pembelajaran record
+        /// </summary>
+        /// <param name="request">The data required to create Program Pembelajaran</param>
+        /// <returns>Created record details</returns>
+        [HttpPost("Create")]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> Create([FromBody] ProgramPembelajaranCreateDto request)
+        {
+            _logger.LogInformation("Create ProgramPembelajaran: Called");
+
+            if (!ModelState.IsValid)
+            {
+                _logger.LogWarning("Create ProgramPembelajaran: Invalid model state");
+                return BadRequest(ModelState);
+            }
+
+            try
+            {
+                var result = await _programPembelajaranService.CreateAsync(request);
+
+                _logger.LogInformation("Create ProgramPembelajaran: Successfully created record with Id {Id}", result);
+
+                return StatusCode(StatusCodes.Status201Created, new
+                {
+                    success = true,
+                    message = "Success",
+                    id = result
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Create ProgramPembelajaran: Failed to create record");
+                return StatusCode(500, new { success = false, message = "Error", id = 0 });
+            }
+        }
+
+
+        /// <summary>
+        /// Update Program Pembelajaran Agensi Penganjur record
+        /// </summary>
+        /// <param name="request">The data required to update Program Pembelajaran Agensi Penganjur</param>
+        /// <returns>Updated record details</returns>
+        [HttpPost("UpdateAgensiPenganjur")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> UpdateAgensiPenganjur([FromBody] UpdateAgensiPenganjurDto request)
+        {
+            _logger.LogInformation("Update ProgramPembelajaran AgensiPenganjur: Called");
+
+            if (!ModelState.IsValid)
+            {
+                _logger.LogWarning("Update ProgramPembelajaran AgensiPenganjur: Invalid model state");
+                return BadRequest(ModelState);
+            }
+
+            try
+            {
+                var result = await _programPembelajaranService.UpdateAgensiPenganjurAsync(request);
+
+                _logger.LogInformation("Update ProgramPembelajaran AgensiPenganjur: Successfully updated record with Id {Id}", result);
+
+                return Ok(new
+                {
+                    success = true,
+                    message = "Success",
+                    id = result
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Update ProgramPembelajaran AgensiPenganjur: Failed to update record");
+                return StatusCode(500, new { success = false, message = "Error", id = 0 });
+            }
+        }
+
+        /// <summary>
+        /// Update Program Pembelajaran Pengendali record
+        /// </summary>
+        /// <param name="request">The data required to update Program Pembelajaran Pengendali</param>
+        /// <returns>Updated record details</returns>
+        [HttpPost("UpdatePengendali")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> UpdatePengendali([FromBody] UpdatePengendaliDto request)
+        {
+            _logger.LogInformation("Update ProgramPembelajaran Pengendali: Called");
+
+            if (!ModelState.IsValid)
+            {
+                _logger.LogWarning("Update ProgramPembelajaran Pengendali: Invalid model state");
+                return BadRequest(ModelState);
+            }
+
+            try
+            {
+                var result = await _programPembelajaranService.UpdatePengendaliAsync(request);
+
+                _logger.LogInformation("Update ProgramPembelajaran Pengendali: Successfully updated record with Id {Id}", result);
+
+                return Ok(new
+                {
+                    success = true,
+                    message = "Success",
+                    id = result
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Update ProgramPembelajaran Pengendali: Failed to update record");
+                return StatusCode(500, new { success = false, message = "Error", id = 0 });
+            }
+        }
     }
 }

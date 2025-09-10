@@ -25,7 +25,7 @@ namespace HR.BLJ.Application.Services
             _dbContext = dbContext;
             _logger = logger;
         }
-        
+
 
         public async Task<List<KompetensiPembelajaranResponseDto>> GetByProgramPembelajaranIdAsync(int idProgramPembelajaran)
         {
@@ -33,24 +33,38 @@ namespace HR.BLJ.Application.Services
 
             try
             {
+                // Step 1: Fetch from DB
                 var data = await _dbContext.KompetensiPembelajaran
-                .Where(k => k.IdProgramPembelajaran == idProgramPembelajaran)
-                .Select(k => new
-                {
-                    k.Id,
-                    k.KodRujKompetensi,
-                    k.NamaKompetensi,
-                    k.KodRujSkalaKompetensi
-                })
-                .ToListAsync();
+                    .Where(k => k.IdProgramPembelajaran == idProgramPembelajaran)
+                    .Select(k => new
+                    {
+                        k.Id,
+                        k.IdProgramPembelajaran,
+                        k.IdRujJenisKompetensi,
+                        k.IdKompetensi,
+                        k.IdRujSkalaKompetensi
+                    })
+                    .ToListAsync();
 
-                var result= data.Select((x, index) => new KompetensiPembelajaranResponseDto
+                // Step 2: Load external/static data once
+                var jenisList = await GetRujJenisKompetensiAsync();
+                var kompetensiList = await GetKompetensiAsync();
+                var skalaList = await GetRujSkalaKompetensiAsync();
+
+                // Step 3: Merge DB with static names
+                var result = data.Select((x, index) => new KompetensiPembelajaranResponseDto
                 {
                     Bil = index + 1, // runtime serial number
                     Id = x.Id,
-                    KodRujKompetensi = x.KodRujKompetensi,
-                    NamaKompetensi = x.NamaKompetensi,
-                    KodRujSkalaKompetensi = x.KodRujSkalaKompetensi
+                    IdProgramPembelajaran = x.IdProgramPembelajaran,
+                    IdRujJenisKompetensi = x.IdRujJenisKompetensi,
+                    IdKompetensi = x.IdKompetensi,
+                    IdRujSkalaKompetensi = x.IdRujSkalaKompetensi,
+
+                    // lookup names
+                    KodRujKompetensi = jenisList.FirstOrDefault(j => j.Id == x.IdRujJenisKompetensi)?.Nama,
+                    NamaKompetensi = kompetensiList.FirstOrDefault(k => k.Id == x.IdKompetensi)?.Nama,
+                    KodRujSkalaKompetensi = skalaList.FirstOrDefault(s => s.Id == x.IdRujSkalaKompetensi)?.Nama
                 }).ToList();
 
                 _logger.LogInformation("GetByProgramPembelajaranIdAsync: Retrieved {Count} records from database", result.Count);
@@ -64,45 +78,50 @@ namespace HR.BLJ.Application.Services
             }
         }
 
-        
+
+
 
         public async Task<KompetensiPembelajaranResponseDto> GetByIdAsync(int idKompetensi)
         {
-            _logger.LogInformation("GetByIdAsync: Called for IdKompetensi={Id}", idKompetensi);
-
-            try
-            {
-                var result = await _dbContext.KompetensiPembelajaran
-                    .Where(x => x.Id == idKompetensi)
-                    .Select(x => new KompetensiPembelajaranResponseDto
-                    {
-                        Id = x.Id,
-                        KodRujKompetensi = x.KodRujKompetensi,
-                        NamaKompetensi = x.NamaKompetensi,
-                        KodRujSkalaKompetensi = x.KodRujSkalaKompetensi
-                    })
-                    .FirstOrDefaultAsync();
-
-                if (result == null)
+            // Step 1: Get DB record
+            var dbData = await _dbContext.KompetensiPembelajaran
+                .Where(x => x.Id == idKompetensi)
+                .Select(x => new
                 {
-                    _logger.LogWarning("GetByIdAsync: No record found for IdKompetensi={Id}", idKompetensi);
-                }
-                else
-                {
-                    result.Bil = 1;
-                    _logger.LogInformation("GetByIdAsync: Successfully retrieved record for IdKompetensi={Id}", idKompetensi);
-                }
+                    x.Id,
+                    x.IdProgramPembelajaran,
+                    x.IdRujJenisKompetensi,
+                    x.IdKompetensi,
+                    x.IdRujSkalaKompetensi
+                })
+                .FirstOrDefaultAsync();
 
-                return result;
-            }
-            catch (Exception ex)
+            if (dbData == null) return null;
+
+            // Step 2: Load external/static data
+            var jenisList = await GetRujJenisKompetensiAsync();
+            var kompetensiList = await GetKompetensiAsync();
+            var skalaList = await GetRujSkalaKompetensiAsync();
+
+            // Step 3: Enrich with static names
+            var response = new KompetensiPembelajaranResponseDto
             {
-                _logger.LogError(ex, "GetByIdAsync: Failed for IdKompetensi={Id}", idKompetensi);
-                throw;
-            }
+                Id = dbData.Id,
+                IdProgramPembelajaran = dbData.IdProgramPembelajaran,
+                IdRujJenisKompetensi = dbData.IdRujJenisKompetensi,
+                IdKompetensi = dbData.IdKompetensi,
+                IdRujSkalaKompetensi = dbData.IdRujSkalaKompetensi,
+
+                KodRujKompetensi = jenisList.FirstOrDefault(j => j.Id == dbData.IdRujJenisKompetensi)?.Nama,
+                NamaKompetensi = kompetensiList.FirstOrDefault(k => k.Id == dbData.IdKompetensi)?.Nama,
+                KodRujSkalaKompetensi = skalaList.FirstOrDefault(s => s.Id == dbData.IdRujSkalaKompetensi)?.Nama
+            };
+
+            return response;
         }
 
-        
+
+
 
 
         public async Task<bool> SoftDeleteAsync(int idKompetensi)
@@ -133,7 +152,186 @@ namespace HR.BLJ.Application.Services
             }
         }
 
+        public async Task<int> CreateAsync(KompetensiPembelajaranRequestDto request)
+        {
+            _logger.LogInformation("CreateAsync: Creating new KompetensiPembelajaran record");
+            await _unitOfWork.BeginTransactionAsync();
+
+            try
+            {
+                var entity = new KompetensiPembelajaran
+                {
+                    IdProgramPembelajaran = request.IdProgramPembelajaran,
+                    IdRujJenisKompetensi = request.IdRujJenisKompetensi,
+                    IdKompetensi = request.IdKompetensi,
+                    IdRujSkalaKompetensi = request.IdRujSkalaKompetensi,
+                    //KodRujStatus = request.KodRujStatus,
+                    IdCipta = Guid.NewGuid(),
+                    TarikhCipta = DateTime.UtcNow
+                };
+
+                await _unitOfWork.Repository<KompetensiPembelajaran>().AddAsync(entity);
+                await _unitOfWork.SaveChangesAsync();
+                await _unitOfWork.CommitAsync();
+
+                _logger.LogInformation("CreateAsync: KompetensiPembelajaran created successfully with Id {Id}", entity.Id);
+
+                return entity.Id;
+            }
+            catch (Exception ex)
+            {
+                await _unitOfWork.RollbackAsync();
+                _logger.LogError(ex, "CreateAsync: Failed to create KompetensiPembelajaran record");
+                throw;
+            }
+        }
 
 
+        #region   External Module
+
+        /// <summary>
+        /// Fetches RujJenisKompetensi data from an external API
+        /// </summary>
+        /// <returns></returns>
+        public async Task<List<ExternalPDPResponseDto>> GetRujJenisKompetensiAsync()
+        {
+
+            _logger.LogInformation("GetRujJenisKompetensiAsync: Called in service");
+
+            try
+            {
+                //  Placeholder for external API call
+                // using (var client = new HttpClient())
+                // {
+                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
+                //     response.EnsureSuccessStatusCode();
+                //     var json = await response.Content.ReadAsStringAsync();
+                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
+                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
+                //     return data;
+                // }
+
+                //  For now return hardcoded static data
+
+                var result = new List<ExternalPDPResponseDto>
+                {
+                    new ExternalPDPResponseDto { Id = 1, Nama = "Generik" },
+                    new ExternalPDPResponseDto { Id = 2, Nama = "Fungsian" }
+                };
+
+                // Simulate async return
+                await Task.Yield(); // or Task.Delay(1) if you want
+                _logger.LogInformation("GetRujJenisKompetensiAsync: Successfully processed {Count} nama records", result.Count);
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetRujJenisKompetensiAsync: Failed to retrieve data");
+                throw;
+            }
+
+        }
+        #endregion
+
+
+        #region   External Module
+
+        /// <summary>
+        /// Fetches Kompetensi data from an external API
+        /// </summary>
+        /// <returns></returns>
+        public async Task<List<ExternalPDPResponseDto>> GetKompetensiAsync()
+        {
+
+            _logger.LogInformation("GetKompetensiAsync: Called in service");
+
+            try
+            {
+                //  Placeholder for external API call
+                // using (var client = new HttpClient())
+                // {
+                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
+                //     response.EnsureSuccessStatusCode();
+                //     var json = await response.Content.ReadAsStringAsync();
+                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
+                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
+                //     return data;
+                // }
+
+                //  For now return hardcoded static data
+
+                var result = new List<ExternalPDPResponseDto>
+                {
+                    new ExternalPDPResponseDto { Id = 1, Nama = "string" },
+                    new ExternalPDPResponseDto { Id = 2, Nama = "Literasi Digital" },
+                    new ExternalPDPResponseDto { Id = 3, Nama = "Kemahiran Bahasa " }
+                };
+
+                // Simulate async return
+                await Task.Yield(); // or Task.Delay(1) if you want
+                _logger.LogInformation("GetKompetensiAsync: Successfully processed {Count} nama records", result.Count);
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetKompetensiAsync: Failed to retrieve data");
+                throw;
+            }
+
+        }
+        #endregion
+
+
+        #region   External Module
+
+        /// <summary>
+        /// Fetches RujSkalaKompetensi data from an external API
+        /// </summary>
+        /// <returns></returns>
+        public async Task<List<ExternalPDPResponseDto>> GetRujSkalaKompetensiAsync()
+        {
+
+            _logger.LogInformation("GetRujSkalaKompetensiAsync: Called in service");
+
+            try
+            {
+                //  Placeholder for external API call
+                // using (var client = new HttpClient())
+                // {
+                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
+                //     response.EnsureSuccessStatusCode();
+                //     var json = await response.Content.ReadAsStringAsync();
+                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
+                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
+                //     return data;
+                // }
+
+                //  For now return hardcoded static data
+
+                var result = new List<ExternalPDPResponseDto>
+                {
+                    new ExternalPDPResponseDto { Id = 1, Nama = "TERHAD" },
+                    new ExternalPDPResponseDto { Id = 2, Nama = "ASAS" },
+                    new ExternalPDPResponseDto { Id = 3, Nama = "CEKAP" },
+                    new ExternalPDPResponseDto { Id = 3, Nama = "EFEKTIF" },
+                    new ExternalPDPResponseDto { Id = 3, Nama = "PAKAR" }
+                };
+
+                // Simulate async return
+                await Task.Yield(); // or Task.Delay(1) if you want
+                _logger.LogInformation("GetRujSkalaKompetensiAsync: Successfully processed {Count} nama records", result.Count);
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetRujSkalaKompetensiAsync: Failed to retrieve data");
+                throw;
+            }
+
+        }
+        #endregion
     }
 }

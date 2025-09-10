@@ -1,7 +1,9 @@
 using HR.BLJ.Core.Interfaces;
 using HR.BLJ.Infrastructure.Data;
 using HR.BLJ.Infrastructure.Data.EntityFramework;
+using HR.BLJ.Infrastructure.Interfaces;
 using HR.BLJ.Infrastructure.Repositories;
+using HR.BLJ.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -59,7 +61,7 @@ public static class DependencyInjection
         // Register unit of work
         services.AddScoped<IUnitOfWork, EfUnitOfWork>();
         services.AddScoped<EfUnitOfWork>();
-
+        services.AddScoped<IFileUploadService, FileUploadService>();
         return services;
     }
 

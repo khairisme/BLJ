@@ -4,6 +4,7 @@ using HR.BLJ.Application.Interfaces;
 using Swashbuckle.AspNetCore.Annotations;
 using HR.BLJ.Application.DTOs;
 using HR.BLJ.Core.Entities;
+using HR.BLJ.Application.Services;
 namespace HR.BLJ.API.Controllers
 {
     //[Authorize]
@@ -163,5 +164,182 @@ namespace HR.BLJ.API.Controllers
             }
         }
 
+
+        /// <summary>
+        /// Create a new Kompetensi Pembelajaran record
+        /// </summary>
+        /// <param name="request">The data required to create Kompetensi Pembelajaran</param>
+        /// <returns>Created record details</returns>
+        [HttpPost("Create")]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> Create([FromBody] KompetensiPembelajaranRequestDto request)
+        {
+            _logger.LogInformation("Create KompetensiPembelajaran: Called");
+
+            if (!ModelState.IsValid)
+            {
+                _logger.LogWarning("Create KompetensiPembelajaran: Invalid model state");
+                return BadRequest(ModelState);
+            }
+
+            try
+            {
+                var result = await _kompetensiPembelajaranService.CreateAsync(request);
+
+                _logger.LogInformation("Create KompetensiPembelajaran: Successfully created record with Id {Id}", result);
+
+                return StatusCode(StatusCodes.Status201Created, new
+                {
+                    success = true,
+                    message = "Success",
+                    id = result
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Create KompetensiPembelajaran: Failed to create record");
+                return StatusCode(500, new { success = false, message = "Error", id = 0 });
+            }
+        }
+
+
+        #region External Module
+
+        /// <summary>
+        /// Retrieves the list of all available "RujJenis Kompetensi" (id, name).
+        /// </summary>
+        /// <remarks>
+        /// Returns a list of available RujJenisKompetensi (id, name).
+        /// </remarks>
+        /// <returns>A list of available RujJenisKompetensi (id, name).</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("RujJenisKompetensi")]
+        public async Task<IActionResult> GetRujJenisKompetensi()
+        {
+            _logger.LogInformation("Getting RujJenisKompetensi list");
+
+            try
+            {
+                var data = await _kompetensiPembelajaranService.GetRujJenisKompetensiAsync();
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<ExternalPDPResponseDto>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+        #endregion
+
+
+        #region External Module
+
+        /// <summary>
+        /// Retrieves the list of all available "Kompetensi" (id, name).
+        /// </summary>
+        /// <remarks>
+        /// Returns a list of available Kompetensi (id, name).
+        /// </remarks>
+        /// <returns>A list of available Kompetensi (id, name).</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("Kompetensi")]
+        public async Task<IActionResult> GetKompetensi()
+        {
+            _logger.LogInformation("Getting Kompetensi list");
+
+            try
+            {
+                var data = await _kompetensiPembelajaranService.GetKompetensiAsync();
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<ExternalPDPResponseDto>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+        #endregion
+
+
+        #region External Module
+
+        /// <summary>
+        /// Retrieves the list of all available "Ruj Skala Kompetensi" (id, name).
+        /// </summary>
+        /// <remarks>
+        /// Returns a list of available RujSkalaKompetensi (id, name).
+        /// </remarks>
+        /// <returns>A list of available RujSkalaKompetensi (id, name).</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("RujSkalaKompetensi")]
+        public async Task<IActionResult> GetRujSkalaKompetensi()
+        {
+            _logger.LogInformation("Getting RujSkalaKompetensi list");
+
+            try
+            {
+                var data = await _kompetensiPembelajaranService.GetRujSkalaKompetensiAsync();
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<ExternalPDPResponseDto>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+        #endregion
     }
 }

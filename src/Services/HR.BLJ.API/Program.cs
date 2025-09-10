@@ -9,6 +9,7 @@ using HR.BLJ.API.Middleware;
 
 using HR.BLJ.API;
 using Microsoft.AspNetCore.Mvc;
+using HR.BLJ.Infrastructure.Interfaces;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -39,7 +40,7 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
 builder.Services.Configure<JwtDto>(builder.Configuration.GetSection("JwtSettings"));
 // Add services to the container.
 builder.Services.AddControllers();
-
+builder.Services.AddScoped<IAppEnvironment, AppEnvironment>();
 // Add services to the container.
 builder.Services.Configure<KeycloakSettings>(builder.Configuration.GetSection("KeyCloak"));
 
@@ -91,6 +92,11 @@ builder.Services.AddSwaggerGen(c =>
     c.EnableAnnotations();
 });
 
+builder.Environment.WebRootPath ??= Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+if (!Directory.Exists(builder.Environment.WebRootPath))
+{
+    Directory.CreateDirectory(builder.Environment.WebRootPath);
+}
 // Configure CORS
 builder.Services.AddCors(options =>
 {
@@ -104,6 +110,8 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+
+
 // Configure the HTTP request pipeline.
 //if (app.Environment.IsDevelopment())
 //{
@@ -113,7 +121,7 @@ var app = builder.Build();
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "HR API v1");
     });
 //}
-
+app.UseStaticFiles();
 app.UseHttpsRedirection();
 
 app.UseCors("AllowAll");

@@ -14,6 +14,11 @@ namespace HR.BLJ.Application.Interfaces
         Task<List<KompetensiPembelajaranResponseDto>> GetByProgramPembelajaranIdAsync(int idProgramPembelajaran);
         Task<KompetensiPembelajaranResponseDto> GetByIdAsync(int idKompetensi);
         Task<bool> SoftDeleteAsync(int idKompetensi);
+        Task<int> CreateAsync(KompetensiPembelajaranRequestDto request);
+
+        Task<List<ExternalPDPResponseDto>> GetRujJenisKompetensiAsync();
+        Task<List<ExternalPDPResponseDto>> GetKompetensiAsync();
+        Task<List<ExternalPDPResponseDto>> GetRujSkalaKompetensiAsync();
 
     }
 }

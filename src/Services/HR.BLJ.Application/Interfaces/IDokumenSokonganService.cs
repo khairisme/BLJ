@@ -14,6 +14,7 @@ namespace HR.BLJ.Application.Interfaces
         Task<List<DokumenSokonganResponseDto>> GetByRekodPembelajaranIdAsync(int idRekodPembelajaran);
         Task<DokumenSokonganResponseDto> GetByIdAsync(int idDokumen);
         Task<bool> SoftDeleteAsync(int idDokumen);
+        Task<long> UploadDokumenAsync(DokumenSokonganRequestDto request);
 
     }
 }

@@ -42,4 +42,14 @@ namespace HR.BLJ.Application.DTOs
         public string Kod { get; set; }
         public string Nama { get; set; }
     }
+
+    public class ExternalPDPResponseDto
+    {
+
+        public int Id { get; set; } 
+
+        public string? Nama { get; set; }
+
+
+    }
 }

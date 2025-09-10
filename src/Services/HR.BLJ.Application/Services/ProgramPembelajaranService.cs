@@ -439,7 +439,7 @@ namespace HR.BLJ.Application.Services
         }
         #endregion
 
-        #region
+        #region External Module
         /// <summary>
         /// Fetches RujStatus data from an external API
         /// </summary>
@@ -505,21 +505,21 @@ namespace HR.BLJ.Application.Services
                             join Rekod in _dbContext.RekodPembelajaran
                                 on p.Id equals Rekod.IdProgramPembelajaran
                             join Pembelajara in _dbContext.RujPembelajaran
-                                on p.KodRujPembelajaran equals Pembelajara.Kod
+                                on p.KodPembelajaran equals Pembelajara.Kod
                             select new
                             {
                                 Id = p.Id,
-                                KodProgramPembelajaran = p.KodProgramPembelajaran,
+                                KodProgramPembelajaran = p.KodRujProgramPembelajaran,
                                 IdAgensiPenganjur = p.IdAgensiPenganjur,
                                 AgensiPenganjur = p.IdAgensiPenganjur,
                                 PengkelasanPembelajaran = p.KodRujPengkelasanPembelajaran,
                                 KategoriPembelajaran = p.KodKategoriPembelajaran,
-                                JenisKlusterPembelajaran = p.IdJenisPembelajaran.ToString(),
+                                JenisKlusterPembelajaran = p.KodRujKlusterProgramPembelajaran.ToString(),
                                 StatusAktif = p.StatusAktif ? "Aktif" : "Tidak Aktif",
                                 Tahun = Jadual != null ? Jadual.TarikhMulaPembelajaran.Year : (int?)null,
                                 TarikhMulaPembelajaran = Jadual != null ? Jadual.TarikhMulaPembelajaran : (DateTime?)null,
                                 TarikhTamatPembelajaran = Jadual != null ? Jadual.TarikhTamatPembelajaran : (DateTime?)null,
-                                JumlahJam = Jadual != null ? Jadual.JumlahJam : (TimeSpan?)null,
+                                JumlahJam = Jadual != null ? Jadual.JumlahJam : null,
                                 KodRujPembelajaran = Pembelajara.Kod,
                                 NamaPembelajaran = Pembelajara.Nama,
                                 KodRujStatus = Rekod.KodRujStatus
@@ -591,11 +591,11 @@ namespace HR.BLJ.Application.Services
                                  AgensiPenganjur = x.agensi?.Nama ?? "N/A",
                                  PengkelasanPembelajaran = x.pengkelasan?.Nama ?? x.prog.PengkelasanPembelajaran,
                                  KategoriPembelajaran = x.kategori?.Nama ?? x.prog.KategoriPembelajaran,
-                                 JenisKlusterPembelajaran = x.kluster?.Nama ?? x.prog.JenisKlusterPembelajaran,
+                                JenisKlusterPembelajaran = x.kluster?.Nama ?? x.prog.JenisKlusterPembelajaran,
                                  NamaPembelajaran = x.prog.NamaPembelajaran,
                                  TarikhMula = x.prog.TarikhMulaPembelajaran ?? DateTime.MinValue,
                                  TarikhTamat = x.prog.TarikhTamatPembelajaran ?? DateTime.MinValue,
-                                 JumlahJam = x.prog.JumlahJam ?? TimeSpan.MinValue,
+                                 JumlahJam = x.prog.JumlahJam??0 ,
                                  StatusRekod = x.status?.Nama ?? x.prog.KodRujStatus
                              }).ToList();
 
@@ -632,29 +632,29 @@ namespace HR.BLJ.Application.Services
                     join Rekod in _dbContext.RekodPembelajaran
                         on p.Id equals Rekod.IdProgramPembelajaran
                     join Pembelajara in _dbContext.RujPembelajaran
-                        on p.KodRujPembelajaran equals Pembelajara.Kod
+                        on p.KodPembelajaran equals Pembelajara.Kod
                     where p.Id == Id
                     select new ProgramPembelajaranResponseDto
                     {
                         Id = p.Id,
-                        KodProgramPembelajaran = p.KodProgramPembelajaran,
-                        KodRujPembelajaran = p.KodRujPembelajaran,
+                        KodProgramPembelajaran = p.KodRujProgramPembelajaran,
+                        KodRujPembelajaran = p.KodPembelajaran,
                         NamaPembelajaran = p.NamaPembelajaran,
-                        Siri = p.Siri,
+                      //  Siri = p.Siri,
                         KodRujPengkelasanPembelajaran = p.KodRujPengkelasanPembelajaran,
                         KodKategoriPembelajaran = p.KodKategoriPembelajaran,
                         KodSubKategoriPembelajaran = p.KodSubKategoriPembelajaran,
-                        IdJenisPembelajaran = p.IdJenisPembelajaran,
+                      //  IdJenisPembelajaran = p.IdJenisPembelajaran,
                         Keterangan = p.Keterangan,
                         Objektif = p.Objektif,
                         IdAgensiPenganjur = p.IdAgensiPenganjur,
                         NamaLainLainAgensi = p.NamaLainLainAgensi,
                         IdPengendaliPembelajaran = p.IdPengendaliPembelajaran,
                         NamaLainLainPengendali = p.NamaLainLainPengendali,
-                        IdBidangPengkhususan = p.IdBidangPengkhususan,
-                        IdSubBidangPengkhususan = p.IdSubBidangPengkhususan,
-                        IdKompetensiPembelajaran = p.IdKompetensiPembelajaran,
-                        IdSasaranPembelajaran = p.IdSasaranPembelajaran
+                        KodBidangPengkhususan = p.KodBidangPengkhususan,
+                        KodSubBidangPengkhususan = p.KodSubBidangPengkhususan
+                        //IdKompetensiPembelajaran = p.IdKompetensiPembelajaran,
+                        //IdSasaranPembelajaran = p.IdSasaranPembelajaran
                     }
                 ).FirstOrDefaultAsync();
 
@@ -696,5 +696,167 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
+
+
+        #region External Module
+        /// <summary>
+        /// Fetches RujKodProgramPembelajaran data from an external API
+        /// </summary>
+        /// <returns></returns>
+        public async Task<List<ExternalResponseDto>> GetRujKodProgramPembelajaranAsync()
+        {
+
+            _logger.LogInformation("GetRujKodProgramPembelajaranAsync: Called in service");
+
+            try
+            {
+                //  Placeholder for external API call
+                // using (var client = new HttpClient())
+                // {
+                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
+                //     response.EnsureSuccessStatusCode();
+                //     var json = await response.Content.ReadAsStringAsync();
+                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
+                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
+                //     return data;
+                // }
+
+                //  For now return hardcoded static data
+
+                var result = new List<ExternalResponseDto>
+                {
+                    new ExternalResponseDto { Kod = "01", Nama = "Berjadual" },
+                    new ExternalResponseDto { Kod = "02", Nama = "Atas Permintaan" },
+                    new ExternalResponseDto {  Kod = "03", Nama = "Permohonan Lengkap" },
+                    new ExternalResponseDto { Kod = "04", Nama = "Perlu Dikemas Kini Semula"},
+                    new ExternalResponseDto {  Kod = "05", Nama = "Disahkan" },
+                    new ExternalResponseDto { Kod = "06", Nama = "Tidak Disahkan" },
+                    new ExternalResponseDto { Kod = "07", Nama = "Diluluskan" },
+                   new ExternalResponseDto {Kod = "08", Nama = "Tidak Diluluskan"  },
+                };
+
+                // Simulate async return
+                await Task.Yield(); // or Task.Delay(1) if you want
+                _logger.LogInformation("GetRujKodProgramPembelajaranAsync: Successfully processed {Count} nama records", result.Count);
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetRujKodProgramPembelajaranAsync: Failed to retrieve data");
+                throw;
+            }
+
+        }
+        #endregion
+
+
+        public async Task<int> CreateAsync(ProgramPembelajaranCreateDto request)
+        {
+            _logger.LogInformation("CreateAsync: Creating new rogramPembelajaran record");
+            await _unitOfWork.BeginTransactionAsync();
+
+            try
+            {
+                var entity = new ProgramPembelajaran
+                {
+                    KodRujProgramPembelajaran = request.KodRujProgramPembelajaran,
+                    KodPembelajaran = request.KodPembelajaran,
+                    NamaPembelajaran = request.NamaPembelajaran,
+                    KodRujPengkelasanPembelajaran = request.KodRujPengkelasanPembelajaran,
+                    KodRujKlusterProgramPembelajaran = request.KodRujKlusterProgramPembelajaran,
+                    KodKategoriPembelajaran = request.KodKategoriPembelajaran,
+                    KodSubKategoriPembelajaran = request.KodSubKategoriPembelajaran,
+                    KodBidangPengkhususan = request.KodBidangPengkhususan,
+                    KodSubBidangPengkhususan = request.KodSubBidangPengkhususan,
+                    KodRujStrukturPembelajaran = request.KodRujStrukturPembelajaran,
+                    Keterangan = request.Keterangan,
+                    Objektif = request.Objektif,
+                    IdAgensiPenganjur = request.IdAgensiPenganjur,
+                    NamaLainLainAgensi = request.NamaLainLainAgensi,
+                    IdPengendaliPembelajaran=request.IdPengendaliPembelajaran,
+                    NamaLainLainPengendali = request.NamaLainLainPengendali,
+                    IdCipta = Guid.NewGuid(),
+                    TarikhCipta = DateTime.UtcNow
+                };
+
+                await _unitOfWork.Repository<ProgramPembelajaran>().AddAsync(entity);
+                await _unitOfWork.SaveChangesAsync();
+                await _unitOfWork.CommitAsync();
+
+                _logger.LogInformation("CreateAsync: ProgramPembelajaran created successfully with Id {Id}", entity.Id);
+
+                return entity.Id;
+            }
+            catch (Exception ex)
+            {
+                await _unitOfWork.RollbackAsync();
+                _logger.LogError(ex, "CreateAsync: Failed to create ProgramPembelajaran record");
+                throw;
+            }
+        }
+
+        public async Task<int> UpdateAgensiPenganjurAsync(UpdateAgensiPenganjurDto request)
+        {
+            _logger.LogInformation("UpdateAgensiPenganjurAsync: Update Agensi Penganjur record");
+            await _unitOfWork.BeginTransactionAsync();
+
+            try
+            {
+                var entity = await _dbContext.ProgramPembelajaran.FindAsync(request.IdProgramPembelajaran);
+                if (entity == null) throw new KeyNotFoundException("Program Pembelajaran not found");
+
+                entity.IdAgensiPenganjur = request.IdAgensiPenganjur;
+                entity.NamaLainLainAgensi = request.NamaLainLainAgensi;
+                entity.IdPinda = Guid.NewGuid();
+                entity.TarikhPinda = DateTime.UtcNow;
+
+                _dbContext.ProgramPembelajaran.Update(entity);
+                await _dbContext.SaveChangesAsync();
+                await _unitOfWork.CommitAsync();
+
+                _logger.LogInformation("UpdateAgensiPenganjurAsync: ProgramPembelajaran AgensiPenganjur updated successfully with Id {Id}", request.IdProgramPembelajaran);
+
+                return entity.Id;
+            }
+            catch (Exception ex)
+            {
+                await _unitOfWork.RollbackAsync();
+                _logger.LogError(ex, "UpdateAgensiPenganjurAsync: Failed to update ProgramPembelajaran AgensiPenganjur record");
+                throw;
+            }
+        }
+
+        public async Task<int> UpdatePengendaliAsync(UpdatePengendaliDto request)
+        {
+            _logger.LogInformation("UpdatePengendaliAsync: Update Pengendali record");
+            await _unitOfWork.BeginTransactionAsync();
+
+            try
+            {
+                var entity = await _dbContext.ProgramPembelajaran.FindAsync(request.IdProgramPembelajaran);
+                if (entity == null) throw new KeyNotFoundException("Program Pembelajaran not found");
+
+                entity.IdPengendaliPembelajaran = request.IdPengendaliPembelajaran;
+                entity.NamaLainLainPengendali = request.NamaLainLainPengendali;
+                entity.IdPinda = Guid.NewGuid();
+                entity.TarikhPinda = DateTime.UtcNow;
+
+                _dbContext.ProgramPembelajaran.Update(entity);
+                await _dbContext.SaveChangesAsync();
+                await _unitOfWork.CommitAsync();
+
+                _logger.LogInformation("UpdatePengendaliAsync: ProgramPembelajaran Pengendali updated successfully with Id {Id}", request.IdProgramPembelajaran);
+
+                return entity.Id;
+            }
+            catch (Exception ex)
+            {
+                await _unitOfWork.RollbackAsync();
+                _logger.LogError(ex, "UpdatePengendaliAsync: Failed to update ProgramPembelajaran Pengendali record");
+                throw;
+            }
+        }
+
     }
 }
