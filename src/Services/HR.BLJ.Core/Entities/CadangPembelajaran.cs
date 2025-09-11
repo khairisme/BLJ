@@ -8,14 +8,14 @@ namespace HR.BLJ.Core.Entities
     public class CadangPembelajaran : BaseEntity
     {
        
-        [Required]
+       
         public int IdProgramPembelajaran { get; set; }
 
-        [Required]
+      
         public Guid IdPemilikKompetensi { get; set; }
 
-        [Required]
-        [StringLength(100)]
+       
+     
         public string SebabPerluSertai { get; set; }
     }
 }

@@ -1,0 +1,56 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HR.BLJ.Application.DTOs
+{
+   
+    public class CadangPembelajaranCreateRequestDto
+    {
+
+        [Required, StringLength(2)]
+        public string KodRujProgramPembelajaran { get; set; }
+
+        [Required, StringLength(50)]
+        public string KodPembelajaran { get; set; }
+
+        [Required, StringLength(150)]
+        public string NamaPembelajaran { get; set; }
+
+        [Required, StringLength(2)]
+        public string KodRujPengkelasanPembelajaran { get; set; }
+
+        [Required, StringLength(2)]
+        public string KodRujKlusterProgramPembelajaran { get; set; }
+
+        [Required, StringLength(2)]
+        public string KodKategoriPembelajaran { get; set; }
+
+        [Required, StringLength(2)]
+        public string KodSubKategoriPembelajaran { get; set; }
+
+        [Required, StringLength(10)]
+        public string KodBidangPengkhususan { get; set; }
+
+        [Required, StringLength(10)]
+        public string KodSubBidangPengkhususan { get; set; }
+
+        [Required, StringLength(2)]
+        public string KodRujStrukturPembelajaran { get; set; }
+
+        [StringLength(200)]
+        public string? Keterangan { get; set; }
+
+        public string? Objektif { get; set; }
+
+        [Required]
+        public Guid IdPemilikKompetensi { get; set; }
+        [Required]
+        public string SebabPerluSertai { get; set; }
+
+
+    }
+}
