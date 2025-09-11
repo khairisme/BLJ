@@ -13,7 +13,7 @@ namespace HR.BLJ.Application.Interfaces
         Task<List<AgendaPembelajaranResponseDto>> GetByIdJadualAsync(int idJadual);
         Task<int> CreateAsync(AgendaPembelajaranCreateRequestDto request);
         Task<AgendaPembelajaranResponseDto> GetByIdAsync(int idAgenda);
-        Task<bool> HardDeleteAsync(int idAgenda);
+        Task<bool> SoftDeleteAsync(int idAgenda);
 
     }
 }

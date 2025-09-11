@@ -18,6 +18,7 @@ namespace HR.BLJ.Application.DTOs
         public decimal? Jam { get; set; }
         public string? AktivitiYangDilakukan { get; set; }
         public int Bil { get; set; }
+        public bool StatusAktif { get; set; }
 
     }
     public class AgendaPembelajaranCreateRequestDto

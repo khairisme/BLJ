@@ -33,7 +33,7 @@ namespace HR.BLJ.Application.Services
             try
             {
                 var data = await _dbContext.AgendaPembelajaran
-                    .Where(x => x.IdJadualPembelajaran == idJadual)
+                    .Where(x => x.IdJadualPembelajaran == idJadual && x.StatusAktif)
                     .Select(x => new AgendaPembelajaranResponseDto
                     {
                         Id = x.Id,
@@ -87,7 +87,9 @@ namespace HR.BLJ.Application.Services
                     Jam = request.Jam,
                     AktivitiYangDilakukan = request.AktivitiYangDilakukan,
                     IdCipta = Guid.NewGuid(),
-                    TarikhCipta = DateTime.UtcNow
+                    TarikhCipta = DateTime.UtcNow,
+                    StatusAktif=true
+                    
                 };
 
                 await _unitOfWork.Repository<AgendaPembelajaran>().AddAsync(entity);
@@ -123,7 +125,8 @@ namespace HR.BLJ.Application.Services
                         MasaMula = x.MasaMula,
                         MasaTamat = x.MasaTamat,
                         Jam = x.Jam,
-                        AktivitiYangDilakukan = x.AktivitiYangDilakukan
+                        AktivitiYangDilakukan = x.AktivitiYangDilakukan,
+                        StatusAktif=x.StatusAktif
                     })
                     .FirstOrDefaultAsync();
 
@@ -147,30 +150,31 @@ namespace HR.BLJ.Application.Services
         }
 
 
-        public async Task<bool> HardDeleteAsync(int idAgenda)
+        public async Task<bool> SoftDeleteAsync(int idAgenda)
         {
             try
             {
-                _logger.LogInformation("HardDeleteAsync: Attempting to delete record with IdAgenda={Id}", idAgenda);
+                _logger.LogInformation("SoftDeleteAsync: Attempting to delete record with IdAgenda={Id}", idAgenda);
 
                 var entity = await _dbContext.AgendaPembelajaran
                     .FirstOrDefaultAsync(x => x.Id == idAgenda);
 
                 if (entity == null)
                 {
-                    _logger.LogWarning("HardDeleteAsync: No record found for IdAgenda={Id}", idAgenda);
+                    _logger.LogWarning("SoftDeleteAsync: No record found for IdAgenda={Id}", idAgenda);
                     return false;
                 }
 
-                _dbContext.AgendaPembelajaran.Remove(entity);
+                entity.StatusAktif = false;
+
                 await _dbContext.SaveChangesAsync();
 
-                _logger.LogInformation("HardDeleteAsync: Successfully deleted record with IdAgenda={Id}", idAgenda);
+                _logger.LogInformation("SoftDeleteAsync: Successfully deleted record with IdAgenda={Id}", idAgenda);
                 return true;
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "HardDeleteAsync: Error occurred while deleting record with IdAgenda={Id}", idAgenda);
+                _logger.LogError(ex, "SoftDeleteAsync: Error occurred while deleting record with IdAgenda={Id}", idAgenda);
                 throw;
             }
         }
