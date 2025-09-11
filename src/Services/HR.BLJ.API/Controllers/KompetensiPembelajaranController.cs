@@ -34,7 +34,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of KompetensiPembelajaran records.</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("{idProgramPembelajaran:int}")]
+        [HttpGet("ProgramPembelajaranId/{idProgramPembelajaran:int}")]
         public async Task<IActionResult> GetByProgramId(int idProgramPembelajaran)
         {
             _logger.LogInformation("Getting KompetensiPembelajaran list from BLJ_KompetensiPembelajaran for ProgramPembelajaran Id: {Id}", idProgramPembelajaran);

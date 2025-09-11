@@ -34,7 +34,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of DokumenSokongan records.</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("{idRekodPembelajaran:int}")]
+        [HttpGet("ProgramPembelajaranId/{idRekodPembelajaran:int}")]
         public async Task<IActionResult> GetByRekodPembelajaranId(int idRekodPembelajaran)
         {
             _logger.LogInformation("Getting DokumenSokongan list from BLJ_DokumenSokongan for RekodPembelajaran Id: {Id}", idRekodPembelajaran);
