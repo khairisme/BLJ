@@ -33,7 +33,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>Returns list of AgendaPembelajaran</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("{idJadual:int}")]
+        [HttpGet("id-jadual/{idJadual:int}")]
         public async Task<IActionResult> GetByIdJadual(int idJadual)
         {
             _logger.LogInformation("Getting AgendaPembelajaran list for IdJadual={Id}", idJadual);
@@ -163,25 +163,25 @@ namespace HR.BLJ.API.Controllers
 
 
         /// <summary>
-        /// Permanently delete a Agenda Pembelajaran by Id
+        /// Soft delete a Agenda Pembelajaran by Id
         /// </summary>
         /// <param name="idAgenda">The Id of Agenda Pembelajaran to delete</param>
         /// <returns>Status of the delete operation</returns>
-        [HttpDelete("hard/{idAgenda:int}")]
+        [HttpDelete("soft/{idAgenda:int}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> HardDelete(int idAgenda)
+        public async Task<IActionResult> SoftDelete(int idAgenda)
         {
-            _logger.LogInformation("HardDelete: Called for IdAgenda={Id}", idAgenda);
+            _logger.LogInformation("SoftDelete: Called for IdAgenda={Id}", idAgenda);
 
             try
             {
-                var deleted = await _agendaPembelajaranService.HardDeleteAsync(idAgenda);
+                var deleted = await _agendaPembelajaranService.SoftDeleteAsync(idAgenda);
 
                 if (!deleted)
                 {
-                    _logger.LogWarning("HardDelete: No record found for IdAgenda={Id}", idAgenda);
+                    _logger.LogWarning("SoftDelete: No record found for IdAgenda={Id}", idAgenda);
                     return NotFound(new
                     {
                         success = false,
@@ -189,7 +189,7 @@ namespace HR.BLJ.API.Controllers
                     });
                 }
 
-                _logger.LogInformation("HardDelete: Successfully deleted record with IdAgenda={Id}", idAgenda);
+                _logger.LogInformation("SoftDelete: Successfully deleted record with IdAgenda={Id}", idAgenda);
 
                 return Ok(new
                 {
@@ -199,7 +199,7 @@ namespace HR.BLJ.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "HardDelete: Failed to delete record with IdAgenda={Id}", idAgenda);
+                _logger.LogError(ex, "SoftDelete: Failed to delete record with IdAgenda={Id}", idAgenda);
                 return StatusCode(500, new
                 {
                     success = false,
