@@ -25,6 +25,10 @@ namespace HR.BLJ.Application.Services
             _dbContext = dbContext;
             _logger = logger;
         }
+        /// <summary>
+        /// Get distinct years from TarikhMulaPembelajaran in JadualPembelajaran
+        /// </summary>
+        /// <returns>List<int></returns>
         public async Task<List<int>> GetTahunAsync()
         {
             _logger.LogInformation("GetTahunAsync: Called in service");
@@ -49,7 +53,11 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
-
+        /// <summary>
+        /// Get list of JadualPembelajaran by ProgramPembelajaran Id
+        /// </summary>
+        /// <param name="idProgramPembelajaran"></param>
+        /// <returns>List<JadualPembelajaranResponseDto></returns>
         public async Task<List<JadualPembelajaranResponseDto>> GetByProgramPembelajaranIdAsync(int idProgramPembelajaran)
         {
             _logger.LogInformation("GetByProgramPembelajaranIdAsync: Called for IdProgramPembelajaran={Id}", idProgramPembelajaran);
@@ -91,6 +99,11 @@ namespace HR.BLJ.Application.Services
 
         }
 
+        /// <summary>
+        /// Create new JadualPembelajaran record
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns>int</returns>
         public async Task<int> CreateAsync(JadualPembelajaranCreateRequestDto request)
         {
             _logger.LogInformation("CreateAsync: Creating new JadualPembelajaran record");
@@ -108,8 +121,8 @@ namespace HR.BLJ.Application.Services
                     JumlahJam = request.JumlahJam,
                     LokasiProgram = request.LokasiProgram,
                     //KodRujStatus = request.KodRujStatus,
-                    IdCipta = Guid.NewGuid(),
-                    TarikhCipta = DateTime.UtcNow
+                   // IdCipta = Guid.NewGuid(),
+                   //TarikhCipta = DateTime.UtcNow
                 };
 
                 await _unitOfWork.Repository<JadualPembelajaran>().AddAsync(entity);
@@ -128,7 +141,11 @@ namespace HR.BLJ.Application.Services
             }
             
         }
-
+        /// <summary>
+        /// Get JadualPembelajaran by Id
+        /// </summary>
+        /// <param name="idJadual"></param>
+        /// <returns>JadualPembelajaranResponseDto</returns>
         public async Task<JadualPembelajaranResponseDto> GetByIdAsync(int idJadual)
         {
             _logger.LogInformation("GetByIdAsync: Called for IdJadual={Id}", idJadual);
@@ -170,7 +187,11 @@ namespace HR.BLJ.Application.Services
             }
             
         }
-
+        /// <summary>
+        /// Hard delete JadualPembelajaran by Id
+        /// </summary>
+        /// <param name="idJadual"></param>
+        /// <returns>bool</returns>
         public async Task<bool> HardDeleteAsync(int idJadual)
         {
             try
@@ -198,7 +219,11 @@ namespace HR.BLJ.Application.Services
             }
         }
 
-
+        /// <summary>
+        /// Soft delete JadualPembelajaran by setting StatusAktif to false
+        /// </summary>
+        /// <param name="idJadual"></param>
+        /// <returns>bool</returns>
         public async Task<bool> SoftDeleteAsync(int idJadual)
         {
             try
@@ -226,8 +251,6 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
-
-
 
     }
 }

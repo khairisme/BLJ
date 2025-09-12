@@ -23,7 +23,9 @@ namespace HR.BLJ.Application.DTOs
         public int IdRekodPembelajaran { get; set; }
 
         [Required]
-        public string KodRujKategoriDokumenSokongan { get; set; }
+        public string KodRujKategoriDokumen { get; set; }
+
+        public string KodRujJenisDokumen { get; set; }
 
         [Required]
         public IFormFile File { get; set; }

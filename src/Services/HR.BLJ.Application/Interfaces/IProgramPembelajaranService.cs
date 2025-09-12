@@ -29,5 +29,7 @@ namespace HR.BLJ.Application.Interfaces
         Task<int> UpdateAgensiPenganjurAsync(UpdateAgensiPenganjurDto request);
         Task<int> UpdatePengendaliAsync(UpdatePengendaliDto request);
 
+        Task<int> CheckDuplicateKodPembelajaranAsync(string kodPembelajaran);
+
     }
 }

@@ -177,6 +177,7 @@ namespace HR.BLJ.Application.Services
 
                 // Simulate async return
                 await Task.Yield(); // or Task.Delay(1) if you want
+                
                 _logger.LogInformation("GetRujKategoriProgramPembelajaranAsync: Successfully processed {Count} KodKategoriProgramPembelajaranInduk records", result.Count);
 
                 return result;
@@ -491,8 +492,12 @@ namespace HR.BLJ.Application.Services
         }
         #endregion
 
-        
 
+        /// <summary>
+        /// Searches ProgramPembelajaran with filters and pagination
+        /// </summary>
+        /// <param name="search"></param>
+        /// <returns>SenaraiRekodPembelajaranRequestDto</returns>
         public async Task<PagedResult<SenaraiRekodPembelajaranResponseDto>> SearchAsync(SenaraiRekodPembelajaranRequestDto search)
         {
             _logger.LogInformation("SearchAsync: Called in service");
@@ -616,9 +621,13 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
-        
 
-       
+
+        /// <summary>
+        /// Get ProgramPembelajaran by Id
+        /// </summary>
+        /// <param name="Id"></param>
+        /// <returns>ProgramPembelajaranResponseDto</returns>
         public async Task<ProgramPembelajaranResponseDto> GetByIdAsync(int Id)
         {
             _logger.LogInformation("SearchByIdAsync: Called in service");
@@ -666,9 +675,11 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
-       
-
-       
+        /// <summary>
+        /// Soft delete ProgramPembelajaran by setting StatusAktif to false
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns>bool</returns>
         public async Task<bool> SoftDeleteAsync(int id)
         {
             try
@@ -750,7 +761,11 @@ namespace HR.BLJ.Application.Services
         }
         #endregion
 
-
+        /// <summary>
+        /// Creates a new ProgramPembelajaran record
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns>int</returns>
         public async Task<int> CreateAsync(ProgramPembelajaranCreateDto request)
         {
             _logger.LogInformation("CreateAsync: Creating new rogramPembelajaran record");
@@ -776,11 +791,20 @@ namespace HR.BLJ.Application.Services
                     NamaLainLainAgensi = request.NamaLainLainAgensi,
                     IdPengendaliPembelajaran=request.IdPengendaliPembelajaran,
                     NamaLainLainPengendali = request.NamaLainLainPengendali,
-                    IdCipta = Guid.NewGuid(),
-                    TarikhCipta = DateTime.UtcNow
+                  
                 };
 
                 await _unitOfWork.Repository<ProgramPembelajaran>().AddAsync(entity);
+                await _unitOfWork.SaveChangesAsync();
+
+                RekodPembelajaran obj = new RekodPembelajaran();
+                obj.IdProgramPembelajaran = entity.Id;
+                obj.KodRujStatus = "01";
+                obj.IdPemilikKompetensi= entity.IdCipta;
+                obj.Kehadiran = false;
+               
+
+                await _unitOfWork.Repository<RekodPembelajaran>().AddAsync(obj);
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();
 
@@ -795,7 +819,11 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
-
+        /// <summary>
+        /// Updates Agensi Penganjur for a ProgramPembelajaran record
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns>int</returns>
         public async Task<int> UpdateAgensiPenganjurAsync(UpdateAgensiPenganjurDto request)
         {
             _logger.LogInformation("UpdateAgensiPenganjurAsync: Update Agensi Penganjur record");
@@ -827,6 +855,11 @@ namespace HR.BLJ.Application.Services
             }
         }
 
+        /// <summary>
+        /// Updates Pengendali for a ProgramPembelajaran record
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns>int</returns>
         public async Task<int> UpdatePengendaliAsync(UpdatePengendaliDto request)
         {
             _logger.LogInformation("UpdatePengendaliAsync: Update Pengendali record");
@@ -857,6 +890,32 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
+        /// <summary>
+        /// Check for duplicate KodPembelajaran
+        /// </summary>
+        /// <param name="kodPembelajaran"></param>
+        /// <returns>int</returns>
+        public async Task<int> CheckDuplicateKodPembelajaranAsync(string kodPembelajaran)
+        {
+            _logger.LogInformation("CheckDuplicateKodPembelajaranAsync: Duplicate checking");
+            
 
+            try
+            {
+                var entity = await _dbContext.ProgramPembelajaran.FirstOrDefaultAsync(x => x.KodPembelajaran == kodPembelajaran.Trim());
+                if (entity == null)
+                    return 0;
+                else 
+                    return entity.Id;
+
+
+            }
+            catch (Exception ex)
+            {
+                await _unitOfWork.RollbackAsync();
+                _logger.LogError(ex, "CheckDuplicateKodPembelajaranAsync: Failed to retrieve data");
+                throw;
+            }
+        }
     }
 }

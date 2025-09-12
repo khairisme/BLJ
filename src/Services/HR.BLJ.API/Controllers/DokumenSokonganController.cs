@@ -34,7 +34,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of DokumenSokongan records.</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("ProgramPembelajaranId/{idRekodPembelajaran:int}")]
+        [HttpGet("program-pembelajaranId/{idRekodPembelajaran:int}")]
         public async Task<IActionResult> GetByRekodPembelajaranId(int idRekodPembelajaran)
         {
             _logger.LogInformation("Getting DokumenSokongan list from BLJ_DokumenSokongan for RekodPembelajaran Id: {Id}", idRekodPembelajaran);
@@ -170,7 +170,7 @@ namespace HR.BLJ.API.Controllers
         /// </summary>
         /// <param name="request">The data required to create Dokumen Sokongan</param>
         /// <returns>Created record details</returns>
-        [HttpPost("UploadDokumen")]
+        [HttpPost("upload-dokumen")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -203,5 +203,50 @@ namespace HR.BLJ.API.Controllers
                 return StatusCode(500, new { success = false, message = "Error", id = 0 });
             }
         }
+
+        #region External Module
+
+        /// <summary>
+        /// Retrieves the list of all available "Ruj kategori dokumen" (kod, name).
+        /// </summary>
+        /// <remarks>
+        /// Returns a list of available Rujkategoridokumen (id, name).
+        /// </remarks>
+        /// <returns>A list of available Rujkategoridokumen (id, name).</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("rujukan/ruj-kategori-dokumen")]
+        public async Task<IActionResult> GetRujkategoridokumen()
+        {
+            _logger.LogInformation("Getting Rujkategoridokumen list");
+
+            try
+            {
+                var data = await _DokumenSokonganService.GetRujkategoridokumenAsync();
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<ExternalResponseDto>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+        #endregion
     }
 }

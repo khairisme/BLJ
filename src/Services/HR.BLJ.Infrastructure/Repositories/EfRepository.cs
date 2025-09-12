@@ -3,6 +3,7 @@ using System.Linq.Expressions;
 using HR.BLJ.Core.Entities;
 using HR.BLJ.Core.Interfaces;
 using HR.BLJ.Infrastructure.Data.EntityFramework;
+using HR.BLJ.Infrastructure.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using static Dapper.SqlMapper;
 
@@ -15,12 +16,13 @@ public class EfRepository<T> : IRepository<T> where T : BaseEntity
 {
     protected readonly HRDbContext _dbContext;
     protected readonly DbSet<T> _dbSet;
-    //protected readonly ICurrentUserService _currentUserService;
+    protected readonly ICurrentUserService _currentUserService;
 
-    public EfRepository(HRDbContext dbContext)
+    public EfRepository(HRDbContext dbContext, ICurrentUserService currentUserService)
     {
         _dbContext = dbContext;
         _dbSet = dbContext.Set<T>();
+        _currentUserService = currentUserService;
     }
    
     public async Task<T?> GetByIdAsync(int id)
@@ -58,7 +60,7 @@ public class EfRepository<T> : IRepository<T> where T : BaseEntity
     public async Task<T> AddAsync(T entity)
     {
         //entity.IdCipta = System.Guid.NewGuid();
-       // entity.IdCipta = Guid.TryParse(_currentUserService.UserId, out var userId) ? userId : Guid.Empty;
+        entity.IdCipta = Guid.TryParse(_currentUserService.UserId, out var userId) ? userId : Guid.Empty;
         entity.TarikhCipta = DateTime.UtcNow;
 
         await _dbSet.AddAsync(entity);
@@ -68,7 +70,7 @@ public class EfRepository<T> : IRepository<T> where T : BaseEntity
     {
         foreach (var entity in entities)
         {
-           // entity.IdCipta = Guid.TryParse(_currentUserService.UserId, out var userId) ? userId : Guid.Empty;
+           entity.IdCipta = Guid.TryParse(_currentUserService.UserId, out var userId) ? userId : Guid.Empty;
             entity.TarikhCipta = DateTime.UtcNow;
         }
 
@@ -79,7 +81,7 @@ public class EfRepository<T> : IRepository<T> where T : BaseEntity
     public async Task<bool> UpdateAsync(T entity)
     {
         entity.TarikhPinda = DateTime.UtcNow;
-        //entity.IdPinda = Guid.TryParse(_currentUserService.UserId, out var userId) ? userId : Guid.Empty;
+        entity.IdPinda = Guid.TryParse(_currentUserService.UserId, out var userId) ? userId : Guid.Empty;
         // Detach any existing entity with the same ID to avoid conflicts
         var existingEntity = await _dbSet.FindAsync(entity.Id);
         if (existingEntity != null)
@@ -103,9 +105,9 @@ public class EfRepository<T> : IRepository<T> where T : BaseEntity
         if (entity == null)
             return false;
 
-        //entity.StatusAktif = false;
+        entity.StatusAktif = false;
         entity.TarikhPinda = DateTime.UtcNow;
-       // entity.IdPinda = Guid.TryParse(_currentUserService.UserId, out var userId) ? userId : Guid.Empty;
+       entity.IdPinda = Guid.TryParse(_currentUserService.UserId, out var userId) ? userId : Guid.Empty;
 
         return true;
     }
@@ -116,9 +118,9 @@ public class EfRepository<T> : IRepository<T> where T : BaseEntity
         if (entity == null)
             return false;
 
-       // entity.StatusAktif = false;
+       entity.StatusAktif = false;
         entity.TarikhPinda = DateTime.UtcNow;
-       // entity.IdPinda = Guid.TryParse(_currentUserService.UserId, out var userId) ? userId : Guid.Empty;
+       entity.IdPinda = Guid.TryParse(_currentUserService.UserId, out var userId) ? userId : Guid.Empty;
 
         return true;
     }

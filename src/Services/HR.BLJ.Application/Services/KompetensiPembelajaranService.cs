@@ -26,7 +26,11 @@ namespace HR.BLJ.Application.Services
             _logger = logger;
         }
 
-
+        /// <summary>
+        /// Get list of KompetensiPembelajaran by ProgramPembelajaran Id
+        /// </summary>
+        /// <param name="idProgramPembelajaran"></param>
+        /// <returns>List<KompetensiPembelajaranResponseDto></returns>
         public async Task<List<KompetensiPembelajaranResponseDto>> GetByProgramPembelajaranIdAsync(int idProgramPembelajaran)
         {
             _logger.LogInformation("GetByProgramPembelajaranIdAsync: Called for IdProgramPembelajaran={Id}", idProgramPembelajaran);
@@ -77,10 +81,11 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
-
-
-
-
+        /// <summary>
+        /// Get KompetensiPembelajaran by its Id
+        /// </summary>
+        /// <param name="idKompetensi"></param>
+        /// <returns>KompetensiPembelajaranResponseDto</returns>
         public async Task<KompetensiPembelajaranResponseDto> GetByIdAsync(int idKompetensi)
         {
             // Step 1: Get DB record
@@ -119,11 +124,11 @@ namespace HR.BLJ.Application.Services
 
             return response;
         }
-
-
-
-
-
+        /// <summary>
+        /// Soft delete KompetensiPembelajaran by setting StatusAktif to false
+        /// </summary>
+        /// <param name="idKompetensi"></param>
+        /// <returns>bool</returns>
         public async Task<bool> SoftDeleteAsync(int idKompetensi)
         {
             try
@@ -151,7 +156,11 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
-
+        /// <summary>
+        /// Create new KompetensiPembelajaran record
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns>int</returns>
         public async Task<int> CreateAsync(KompetensiPembelajaranRequestDto request)
         {
             _logger.LogInformation("CreateAsync: Creating new KompetensiPembelajaran record");
@@ -166,8 +175,8 @@ namespace HR.BLJ.Application.Services
                     IdKompetensi = request.IdKompetensi,
                     IdRujSkalaKompetensi = request.IdRujSkalaKompetensi,
                     //KodRujStatus = request.KodRujStatus,
-                    IdCipta = Guid.NewGuid(),
-                    TarikhCipta = DateTime.UtcNow
+                   // IdCipta = Guid.NewGuid(),
+                    //TarikhCipta = DateTime.UtcNow
                 };
 
                 await _unitOfWork.Repository<KompetensiPembelajaran>().AddAsync(entity);
@@ -185,7 +194,6 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
-
 
         #region   External Module
 

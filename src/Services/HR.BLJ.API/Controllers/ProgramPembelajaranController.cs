@@ -75,7 +75,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of available kod Pembelajara (kod, name).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("kodPembelajaran")]
+        [HttpGet("rujukan/kod-pembelajaran")]
         public async Task<IActionResult> GetkodPembelajaran()
         {
             _logger.LogInformation("Getting kodPembelajaran list");
@@ -120,7 +120,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of available kategori Pembelajaran (RujKategoriProgramPembelajaranResponseDto).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("kategoriPembelajaran")]
+        [HttpGet("rujukan/kategori-pembelajaran")]
         public async Task<IActionResult> GetKategoriPembelajaran()
         {
             _logger.LogInformation("Getting KategoriPembelajara list");
@@ -167,7 +167,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of available sub Kategori  Pembelajaran (kod, name).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("subKategoriPembelajaran/{kodKategoriProgramPembelajaranInduk}")]
+        [HttpGet("rujukan/subKategori-pembelajaran/{kodKategoriProgramPembelajaranInduk}")]
         public async Task<IActionResult> GetSubKategoriPembelajaran(string kodKategoriProgramPembelajaranInduk)
         {
             _logger.LogInformation("Getting KategoriPembelajara list");
@@ -213,7 +213,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of available bidang Pengkhususan (BidangPengkhususanResponseDto).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("bidangPengkhususan")]
+        [HttpGet("bidang-pengkhususan")]
         public async Task<IActionResult> GetBidangPengkhususan()
         {
             _logger.LogInformation("Getting BidangPengkhususan list");
@@ -259,7 +259,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of available sub Bidang Pengkhususan (kod, name).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("subBidangPengkhususa/{kodInduk}")]
+        [HttpGet("subBidang-pengkhususa/{kodInduk}")]
         public async Task<IActionResult> GetSubBidangPengkhususan(string kodInduk)
         {
             _logger.LogInformation("Getting SubBidangPengkhususan list");
@@ -305,7 +305,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of available unit Organisasi (UnitOrganisasResponseiDTO).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("unitOrganisasi/{agensiId}")]
+        [HttpGet("unit-organisasi/{agensiId}")]
         public async Task<IActionResult> GetUnitOrganisasi()
         {
             _logger.LogInformation("Getting SubBidangPengkhususan list");
@@ -351,7 +351,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of available rujStatus (kod, name).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("rujStatus")]
+        [HttpGet("rujukan/ruj-status")]
         public async Task<IActionResult> GetRujStatus()
         {
             _logger.LogInformation("Getting rujStatus list");
@@ -536,7 +536,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of available Ruj Kod Program Pembelajaran(kod, name).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("RujKodProgramPembelajaran")]
+        [HttpGet("rujukan/ruj-kod-program-pembelajaran")]
         public async Task<IActionResult> GetRujKodProgramPembelajaran()
         {
             _logger.LogInformation("Getting RujKodProgramPembelajaran list");
@@ -577,7 +577,7 @@ namespace HR.BLJ.API.Controllers
         /// </summary>
         /// <param name="request">The data required to create Program Pembelajaran</param>
         /// <returns>Created record details</returns>
-        [HttpPost("Create")]
+        [HttpPost("create")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -617,7 +617,7 @@ namespace HR.BLJ.API.Controllers
         /// </summary>
         /// <param name="request">The data required to update Program Pembelajaran Agensi Penganjur</param>
         /// <returns>Updated record details</returns>
-        [HttpPost("UpdateAgensiPenganjur")]
+        [HttpPost("update-agensi-penganjur")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -656,7 +656,7 @@ namespace HR.BLJ.API.Controllers
         /// </summary>
         /// <param name="request">The data required to update Program Pembelajaran Pengendali</param>
         /// <returns>Updated record details</returns>
-        [HttpPost("UpdatePengendali")]
+        [HttpPost("update-pengendali")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -687,6 +687,47 @@ namespace HR.BLJ.API.Controllers
             {
                 _logger.LogError(ex, "Update ProgramPembelajaran Pengendali: Failed to update record");
                 return StatusCode(500, new { success = false, message = "Error", id = 0 });
+            }
+        }
+
+
+        /// <summary>
+        /// validate duplicate kod pembelajaran
+        /// </summary>
+        /// <param name="kodPembelajaran"></param>
+        /// <returns>Return  Program Pembelajaran ID</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("val-kod-pembelajaran/{kodPembelajaran}")]
+        public async Task<IActionResult> CheckDuplicateKodPembelajaran(string kodPembelajaran )
+        {
+            _logger.LogInformation("Check DuplicateKodPembelajaran: Called");
+            try
+            {
+                var data = await _programPembelajaranService.CheckDuplicateKodPembelajaranAsync(kodPembelajaran);
+
+                var response = new
+                {
+                    success = true,
+                    message = data == 0
+               ? "No data available"
+               : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = 0
+                };
+
+                return StatusCode(500, errorResponse);
             }
         }
     }

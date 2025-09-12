@@ -14,15 +14,19 @@ namespace HR.BLJ.Core.Entities
 
         [Required]
         [StringLength(2)]
-        public string KodRujKategoriDokumenSokongan { get; set; }
+        public string KodRujKategoriDokumen { get; set; }
+
+        [Required]
+        [StringLength(5)]
+        public string KodRujJenisDokumen { get; set; }
 
         [Required]
         [StringLength(100)]
-        public string NamaDokumen { get; set; }
+        public string NamaFail { get; set; }
 
         [Required]
         [StringLength(200)]
-        public string FormatDokumen { get; set; }
+        public string NamaDokumen { get; set; }
 
         [Required]
         [StringLength(10)]

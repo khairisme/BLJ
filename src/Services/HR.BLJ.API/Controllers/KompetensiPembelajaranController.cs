@@ -34,7 +34,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of KompetensiPembelajaran records.</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("ProgramPembelajaranId/{idProgramPembelajaran:int}")]
+        [HttpGet("program-pembelajaranId/{idProgramPembelajaran:int}")]
         public async Task<IActionResult> GetByProgramId(int idProgramPembelajaran)
         {
             _logger.LogInformation("Getting KompetensiPembelajaran list from BLJ_KompetensiPembelajaran for ProgramPembelajaran Id: {Id}", idProgramPembelajaran);
@@ -170,7 +170,7 @@ namespace HR.BLJ.API.Controllers
         /// </summary>
         /// <param name="request">The data required to create Kompetensi Pembelajaran</param>
         /// <returns>Created record details</returns>
-        [HttpPost("Create")]
+        [HttpPost("create")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -216,7 +216,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of available RujJenisKompetensi (id, name).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("RujJenisKompetensi")]
+        [HttpGet("rujukan/ruj-jenis-kompetensi")]
         public async Task<IActionResult> GetRujJenisKompetensi()
         {
             _logger.LogInformation("Getting RujJenisKompetensi list");
@@ -262,7 +262,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of available Kompetensi (id, name).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("Kompetensi")]
+        [HttpGet("kompetensi")]
         public async Task<IActionResult> GetKompetensi()
         {
             _logger.LogInformation("Getting Kompetensi list");
@@ -308,7 +308,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of available RujSkalaKompetensi (id, name).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("RujSkalaKompetensi")]
+        [HttpGet("rujukan/ruj-skala-kompetensi")]
         public async Task<IActionResult> GetRujSkalaKompetensi()
         {
             _logger.LogInformation("Getting RujSkalaKompetensi list");

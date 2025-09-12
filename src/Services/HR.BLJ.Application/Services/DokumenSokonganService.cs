@@ -29,8 +29,11 @@ namespace HR.BLJ.Application.Services
             _fileUploadService = fileUploadService;
             _logger = logger;
         }
-        
-
+        /// <summary>
+        /// Get list of DokumenSokongan by RekodPembelajaran Id
+        /// </summary>
+        /// <param name="idRekodPembelajaran"></param>
+        /// <returns>List<DokumenSokonganResponseDto></returns>
         public async Task<List<DokumenSokonganResponseDto>> GetByRekodPembelajaranIdAsync(int idRekodPembelajaran)
         {
             _logger.LogInformation("GetByRekodPembelajaranIdAsync: Called for IdRekodPembelajaran={Id}", idRekodPembelajaran);
@@ -43,7 +46,7 @@ namespace HR.BLJ.Application.Services
                 {
                     k.Id,
                     k.NamaDokumen,
-                    k.KodRujKategoriDokumenSokongan,
+                    k.KodRujKategoriDokumen,
                     k.PautanFail
                 })
                 .ToListAsync();
@@ -53,7 +56,7 @@ namespace HR.BLJ.Application.Services
                     Bil = index + 1, // runtime serial number
                     Id = x.Id,
                     NamaDokumen = x.NamaDokumen,
-                    JenisDokumen = x.KodRujKategoriDokumenSokongan,
+                    JenisDokumen = x.KodRujKategoriDokumen,
                     Pautan = x.PautanFail
                 }).ToList();
 
@@ -67,9 +70,11 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
-
-        
-
+        /// <summary>
+        /// Get DokumenSokongan by Id
+        /// </summary>
+        /// <param name="idDokumen"></param>
+        /// <returns>DokumenSokonganResponseDto</returns>
         public async Task<DokumenSokonganResponseDto> GetByIdAsync(int idDokumen)
         {
             _logger.LogInformation("GetByIdAsync: Called for IdDokumen={Id}", idDokumen);
@@ -82,7 +87,7 @@ namespace HR.BLJ.Application.Services
                     {
                         Id = x.Id,
                         NamaDokumen = x.NamaDokumen,
-                        JenisDokumen = x.KodRujKategoriDokumenSokongan,
+                        JenisDokumen = x.KodRujJenisDokumen,
                         Pautan = x.PautanFail
                     })
                     .FirstOrDefaultAsync();
@@ -105,10 +110,11 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
-
-        
-
-
+        /// <summary>
+        /// Soft delete DokumenSokongan by setting StatusAktif to false
+        /// </summary>
+        /// <param name="idDokumen"></param>
+        /// <returns>bool</returns>
         public async Task<bool> SoftDeleteAsync(int idDokumen)
         {
             try
@@ -137,7 +143,11 @@ namespace HR.BLJ.Application.Services
             }
         }
 
-
+        /// <summary>
+        /// Upload DokumenSokongan file and create record
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns>long</returns>
         public async Task<long> UploadDokumenAsync(DokumenSokonganRequestDto request)
         {
             _logger.LogInformation("CreateAsync: Creating new DokumenSokongan record");
@@ -151,14 +161,16 @@ namespace HR.BLJ.Application.Services
                 var entity = new DokumenSokongan
                 {
                     IdRekodPembelajaran = request.IdRekodPembelajaran,
-                    KodRujKategoriDokumenSokongan = request.KodRujKategoriDokumenSokongan,
-                    NamaDokumen = request.File.FileName,
-                    FormatDokumen = Path.GetExtension(request.File.FileName),
+                    KodRujKategoriDokumen = request.KodRujKategoriDokumen,
+                    KodRujJenisDokumen = request.KodRujJenisDokumen,
+
+                    NamaFail = request.File.FileName, // original file name
+                    NamaDokumen = Path.GetFileNameWithoutExtension(request.File.FileName), // cleaner name without extension
                     SaizDokumen = (request.File.Length / 1024).ToString() + " KB",
                     PautanFail = relativePath,
                     StatusAktif = true,
-                    IdCipta = userId,
-                    TarikhCipta = DateTime.UtcNow
+                   // IdCipta = userId,
+                   // TarikhCipta = DateTime.UtcNow
                 };
 
                 _dbContext.DokumenSokongan.Add(entity);
@@ -174,7 +186,65 @@ namespace HR.BLJ.Application.Services
             }
         }
 
+        #region   External Module
+
+        /// <summary>
+        /// Fetches Rujkategoridokumen data from an external API
+        /// </summary>
+        /// <returns></returns>
+        public async Task<List<ExternalResponseDto>> GetRujkategoridokumenAsync()
+        {
+
+            _logger.LogInformation("GetRujkategoridokumenAsync: Called in service");
+
+            try
+            {
+                //  Placeholder for external API call
+                // using (var client = new HttpClient())
+                // {
+                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
+                //     response.EnsureSuccessStatusCode();
+                //     var json = await response.Content.ReadAsStringAsync();
+                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
+                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
+                //     return data;
+                // }
+
+                //  For now return hardcoded static data
+
+                var result = new List<ExternalResponseDto>
+                    {
+                        new ExternalResponseDto { Kod = "01", Nama = "DokumenSokonganAkaun" },
+                        new ExternalResponseDto { Kod = "02", Nama = "DokumenSokonganAnugerah" },
+                        new ExternalResponseDto { Kod = "03", Nama = "DokumenSokonganBahasa" },
+                        new ExternalResponseDto { Kod = "04", Nama = "DokumenSokonganBantuanKecacatan" },
+                        new ExternalResponseDto { Kod = "05", Nama = "DokumenSokonganBidangPengkhususan" },
+                        new ExternalResponseDto { Kod = "06", Nama = "DokumenSokonganDermaOrgan" },
+                        new ExternalResponseDto { Kod = "07", Nama = "DokumenSokonganKadPengenalan" },
+                        new ExternalResponseDto { Kod = "08", Nama = "DokumenSokonganKecacatan" },
+                        new ExternalResponseDto { Kod = "09", Nama = "DokumenSokonganKesihatan" },
+                        new ExternalResponseDto { Kod = "10", Nama = "DokumenSokonganLesen" },
+                        new ExternalResponseDto { Kod = "11", Nama = "DokumenSokonganPasport" },
+                        new ExternalResponseDto { Kod = "12", Nama = "DokumenSokonganPemilikKompetensi" },
+                        new ExternalResponseDto { Kod = "13", Nama = "DokumenSokonganPengalamanBekerja" },
+                        new ExternalResponseDto { Kod = "14", Nama = "DokumenSokonganPermitKerja" },
+                        new ExternalResponseDto { Kod = "15", Nama = "DokumenSokonganPersatuan" }
+                    };
 
 
+                // Simulate async return
+                await Task.Yield(); // or Task.Delay(1) if you want
+                _logger.LogInformation("GetRujkategoridokumenAsync: Successfully processed {Count} nama records", result.Count);
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetRujkategoridokumenAsync: Failed to retrieve data");
+                throw;
+            }
+
+        }
+        #endregion
     }
 }

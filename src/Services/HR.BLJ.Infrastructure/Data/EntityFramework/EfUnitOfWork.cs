@@ -1,5 +1,6 @@
 using HR.BLJ.Core.Entities;
 using HR.BLJ.Core.Interfaces;
+using HR.BLJ.Infrastructure.Interfaces;
 using HR.BLJ.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore.Storage;
 
@@ -12,14 +13,16 @@ public class EfUnitOfWork : IUnitOfWork
 {
     private readonly HRDbContext _dbContext;
     private IDbContextTransaction? _transaction;
+    private readonly ICurrentUserService _currentUserService;
     private bool _disposed;
     
     // Dictionary to store repositories
     private readonly Dictionary<Type, object> _repositories = new();
 
-    public EfUnitOfWork(HRDbContext dbContext)
+    public EfUnitOfWork(HRDbContext dbContext, ICurrentUserService currentUserService)
     {
         _dbContext = dbContext;
+        _currentUserService = currentUserService;
     }
 
     public IRepository<T> Repository<T>() where T : BaseEntity
@@ -30,7 +33,7 @@ public class EfUnitOfWork : IUnitOfWork
         {
             
                 // Default to generic repository if no specific implementation
-                _repositories[type] = new EfRepository<T>(_dbContext);
+                _repositories[type] = new EfRepository<T>(_dbContext, _currentUserService);
         }
 
         return (IRepository<T>)_repositories[type];

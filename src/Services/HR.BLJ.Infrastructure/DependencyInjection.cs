@@ -62,6 +62,7 @@ public static class DependencyInjection
         services.AddScoped<IUnitOfWork, EfUnitOfWork>();
         services.AddScoped<EfUnitOfWork>();
         services.AddScoped<IFileUploadService, FileUploadService>();
+        services.AddScoped<ICurrentUserService, CurrentUserService>();
         return services;
     }
 

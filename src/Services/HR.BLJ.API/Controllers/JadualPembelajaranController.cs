@@ -74,7 +74,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of JadualPembelajaran records.</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("ProgramPembelajaranId/{idProgramPembelajaran:int}")]
+        [HttpGet("program-pembelajaranId/{idProgramPembelajaran:int}")]
         public async Task<IActionResult> GetByProgramPembelajaranId(int idProgramPembelajaran)
         {
             _logger.LogInformation("Getting JadualPembelajaran list from BLJ_JadualPembelajaran for ProgramPembelajaran Id: {Id}", idProgramPembelajaran);
