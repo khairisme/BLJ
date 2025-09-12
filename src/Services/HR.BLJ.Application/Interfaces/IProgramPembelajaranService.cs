@@ -11,7 +11,7 @@ namespace HR.BLJ.Application.Interfaces
     public interface IProgramPembelajaranService
     {
         Task<List<ExternalResponseDto>> GetRujProgramPembelajaran();
-        Task<List<string>> GetNamaAsync();
+      
 
         Task<List<ExternalResponseDto>> GetRujPengkelasanPembelajaranAsync();
 

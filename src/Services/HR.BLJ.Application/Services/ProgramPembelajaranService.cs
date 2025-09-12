@@ -25,31 +25,54 @@ namespace HR.BLJ.Application.Services
             _dbContext = dbContext;
             _logger = logger;
         }
-        public async Task<List<string>> GetNamaAsync()
+
+        #region External Module come from TAJ_RujProgramPembelajaran(For Program Pembelajaran  radio button)
+        /// <summary>
+        /// Fetches RujProgramPembelajaran data from an external API
+        /// </summary>
+        /// <returns></returns>
+        public async Task<List<ExternalResponseDto>> GetRujProgramPembelajaran()
         {
-            _logger.LogInformation("GetNamaAsync: Called in service");
+
+            _logger.LogInformation("GetRujProgramPembelajaran: Called in service");
 
             try
             {
-                var data = await _unitOfWork.Repository<ProgramPembelajaran>().GetAllAsync();
+                //  Placeholder for external API call
+                // using (var client = new HttpClient())
+                // {
+                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
+                //     response.EnsureSuccessStatusCode();
+                //     var json = await response.Content.ReadAsStringAsync();
+                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
+                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
+                //     return data;
+                // }
 
-                _logger.LogInformation("GetNamaAsync: Retrieved {Count} records from database", data.Count());
+                //  For now return hardcoded static data
 
-                var result = data
-                    .Select(x => x.NamaPembelajaran)
-                    .Distinct()
-                    .OrderBy(y => y)
-                    .ToList();
+                var result = new List<ExternalResponseDto>
+                {
+                    new ExternalResponseDto { Kod = "01", Nama = "Berjadual" },
+                    new ExternalResponseDto { Kod = "02", Nama = "Atas Permintaan" },
+                };
 
-                _logger.LogInformation("GetNamaAsync: Successfully processed {Count} nama records", result.Count);
+                // Simulate async return
+                await Task.Yield(); // or Task.Delay(1) if you want
+                _logger.LogInformation("GetRujProgramPembelajaran: Successfully processed {Count} nama records", result.Count);
+
                 return result;
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "GetNamaAsync: Failed to retrieve data");
+                _logger.LogError(ex, "GetRujProgramPembelajaran: Failed to retrieve data");
                 throw;
             }
+
         }
+        #endregion
+
+       
         #region   External Module
 
         /// <summary>
@@ -707,51 +730,7 @@ namespace HR.BLJ.Application.Services
         }
 
 
-        #region External Module come from TAJ_RujProgramPembelajaran(For Program Pembelajaran  radio button)
-        /// <summary>
-        /// Fetches RujProgramPembelajaran data from an external API
-        /// </summary>
-        /// <returns></returns>
-        public async Task<List<ExternalResponseDto>> GetRujProgramPembelajaran()
-        {
-
-            _logger.LogInformation("GetRujProgramPembelajaran: Called in service");
-
-            try
-            {
-                //  Placeholder for external API call
-                // using (var client = new HttpClient())
-                // {
-                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
-                //     response.EnsureSuccessStatusCode();
-                //     var json = await response.Content.ReadAsStringAsync();
-                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
-                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
-                //     return data;
-                // }
-
-                //  For now return hardcoded static data
-
-                var result = new List<ExternalResponseDto>
-                {
-                    new ExternalResponseDto { Kod = "01", Nama = "Berjadual" },
-                    new ExternalResponseDto { Kod = "02", Nama = "Atas Permintaan" },
-                };
-
-                // Simulate async return
-                await Task.Yield(); // or Task.Delay(1) if you want
-                _logger.LogInformation("GetRujProgramPembelajaran: Successfully processed {Count} nama records", result.Count);
-
-                return result;
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "GetRujProgramPembelajaran: Failed to retrieve data");
-                throw;
-            }
-
-        }
-        #endregion
+     
 
         /// <summary>
         /// Creates a new ProgramPembelajaran record
