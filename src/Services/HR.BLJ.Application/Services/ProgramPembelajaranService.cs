@@ -709,15 +709,15 @@ namespace HR.BLJ.Application.Services
         }
 
 
-        #region External Module
+        #region External Module come from TAJ_RujProgramPembelajaran(For Program Pembelajaran  radio button)
         /// <summary>
-        /// Fetches RujKodProgramPembelajaran data from an external API
+        /// Fetches RujProgramPembelajaran data from an external API
         /// </summary>
         /// <returns></returns>
-        public async Task<List<ExternalResponseDto>> GetRujKodProgramPembelajaranAsync()
+        public async Task<List<ExternalResponseDto>> GetRujProgramPembelajaran()
         {
 
-            _logger.LogInformation("GetRujKodProgramPembelajaranAsync: Called in service");
+            _logger.LogInformation("GetRujProgramPembelajaran: Called in service");
 
             try
             {
@@ -738,23 +738,17 @@ namespace HR.BLJ.Application.Services
                 {
                     new ExternalResponseDto { Kod = "01", Nama = "Berjadual" },
                     new ExternalResponseDto { Kod = "02", Nama = "Atas Permintaan" },
-                    new ExternalResponseDto {  Kod = "03", Nama = "Permohonan Lengkap" },
-                    new ExternalResponseDto { Kod = "04", Nama = "Perlu Dikemas Kini Semula"},
-                    new ExternalResponseDto {  Kod = "05", Nama = "Disahkan" },
-                    new ExternalResponseDto { Kod = "06", Nama = "Tidak Disahkan" },
-                    new ExternalResponseDto { Kod = "07", Nama = "Diluluskan" },
-                   new ExternalResponseDto {Kod = "08", Nama = "Tidak Diluluskan"  },
                 };
 
                 // Simulate async return
                 await Task.Yield(); // or Task.Delay(1) if you want
-                _logger.LogInformation("GetRujKodProgramPembelajaranAsync: Successfully processed {Count} nama records", result.Count);
+                _logger.LogInformation("GetRujProgramPembelajaran: Successfully processed {Count} nama records", result.Count);
 
                 return result;
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "GetRujKodProgramPembelajaranAsync: Failed to retrieve data");
+                _logger.LogError(ex, "GetRujProgramPembelajaran: Failed to retrieve data");
                 throw;
             }
 

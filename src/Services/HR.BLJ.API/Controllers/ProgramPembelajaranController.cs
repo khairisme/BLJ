@@ -22,6 +22,55 @@ namespace HR.BLJ.API.Controllers
             _logger = logger;
         }
 
+        #region External Module come from TAJ_RujProgramPembelajaran(For Program Pembelajaran  radio button)
+
+        /// <summary>
+        /// Retrieves the list of all available "Ruj  Program Pembelajaran" (kod, name).
+        /// Used for Program Pembelajaran  radio button 
+        /// </summary>
+        /// <remarks>
+        /// Returns a list of available Ruj  Program Pembelajaran (kod, name).
+        /// </remarks>
+
+        /// <returns>A list of available Ruj  Program Pembelajaran(kod, name).</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("rujukan/program-pembelajaran")]
+        public async Task<IActionResult> GetRujProgramPembelajaran()
+        {
+            _logger.LogInformation("Getting RujProgramPembelajaran list");
+
+            try
+            {
+                var data = await _programPembelajaranService.GetRujProgramPembelajaran();
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<ExternalResponseDto>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+
+        #endregion
+
+
         /// <summary>
         /// Retrieves the list of all available "nama" (names).
         /// </summary>
@@ -524,52 +573,7 @@ namespace HR.BLJ.API.Controllers
         }
 
 
-        #region External Module
-
-        /// <summary>
-        /// Retrieves the list of all available "Ruj Kod Program Pembelajaran" (kod, name).
-        /// </summary>
-        /// <remarks>
-        /// Returns a list of available Ruj Kod Program Pembelajaran (kod, name).
-        /// </remarks>
-
-        /// <returns>A list of available Ruj Kod Program Pembelajaran(kod, name).</returns>
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("rujukan/ruj-kod-program-pembelajaran")]
-        public async Task<IActionResult> GetRujKodProgramPembelajaran()
-        {
-            _logger.LogInformation("Getting RujKodProgramPembelajaran list");
-
-            try
-            {
-                var data = await _programPembelajaranService.GetRujKodProgramPembelajaranAsync();
-                var response = new
-                {
-                    success = true,
-                    message = (data == null || data.Count == 0)
-                ? "No data available"
-                : "Success",
-                    items = data
-                };
-
-                return Ok(response);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error retrieving data");
-                var errorResponse = new
-                {
-                    success = false,
-                    message = "Error retrieving data",
-                    items = new List<ExternalResponseDto>()
-                };
-
-                return StatusCode(500, errorResponse);
-            }
-        }
-
-        #endregion
+     
 
 
         /// <summary>

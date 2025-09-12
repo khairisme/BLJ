@@ -10,9 +10,23 @@ using HR.BLJ.API.Middleware;
 using HR.BLJ.API;
 using Microsoft.AspNetCore.Mvc;
 using HR.BLJ.Infrastructure.Interfaces;
+using Serilog.Events;
+using Serilog;
 
 
 var builder = WebApplication.CreateBuilder(args);
+// Configure Serilog
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Information()
+    .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
+    .MinimumLevel.Override("Microsoft.Hosting.Lifetime", LogEventLevel.Information)
+    .Enrich.FromLogContext()
+
+    .WriteTo.Console()
+    .WriteTo.File("logs/log-.txt", rollingInterval: RollingInterval.Hour)
+    .CreateLogger();
+
+builder.Host.UseSerilog();
 
 builder.Services.Configure<ApiBehaviorOptions>(options =>
 {

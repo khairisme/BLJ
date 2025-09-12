@@ -10,6 +10,7 @@ namespace HR.BLJ.Application.Interfaces
 {
     public interface IProgramPembelajaranService
     {
+        Task<List<ExternalResponseDto>> GetRujProgramPembelajaran();
         Task<List<string>> GetNamaAsync();
 
         Task<List<ExternalResponseDto>> GetRujPengkelasanPembelajaranAsync();
@@ -23,7 +24,7 @@ namespace HR.BLJ.Application.Interfaces
         Task<PagedResult<SenaraiRekodPembelajaranResponseDto>> SearchAsync(SenaraiRekodPembelajaranRequestDto search);
         Task<ProgramPembelajaranResponseDto> GetByIdAsync(int Id);
         Task<bool> SoftDeleteAsync(int id);
-        Task<List<ExternalResponseDto>> GetRujKodProgramPembelajaranAsync();
+       
 
         Task<int> CreateAsync(ProgramPembelajaranCreateDto request);
         Task<int> UpdateAgensiPenganjurAsync(UpdateAgensiPenganjurDto request);
