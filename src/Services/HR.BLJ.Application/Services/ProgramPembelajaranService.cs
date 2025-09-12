@@ -509,12 +509,12 @@ namespace HR.BLJ.Application.Services
                                 on p.Id equals Jadual.IdProgramPembelajaran
                             join Rekod in _dbContext.RekodPembelajaran
                                 on p.Id equals Rekod.IdProgramPembelajaran
-                            join Pembelajara in _dbContext.RujPembelajaran
-                                on p.KodPembelajaran equals Pembelajara.Kod
+                           
                             select new
                             {
                                 Id = p.Id,
                                 KodProgramPembelajaran = p.KodRujProgramPembelajaran,
+                                KodPembelajaran = p.KodPembelajaran,
                                 IdAgensiPenganjur = p.IdAgensiPenganjur,
                                 AgensiPenganjur = p.IdAgensiPenganjur,
                                 PengkelasanPembelajaran = p.KodRujPengkelasanPembelajaran,
@@ -525,8 +525,7 @@ namespace HR.BLJ.Application.Services
                                 TarikhMulaPembelajaran = Jadual != null ? Jadual.TarikhMulaPembelajaran : (DateTime?)null,
                                 TarikhTamatPembelajaran = Jadual != null ? Jadual.TarikhTamatPembelajaran : (DateTime?)null,
                                 JumlahJam = Jadual != null ? Jadual.JumlahJam : null,
-                                KodRujPembelajaran = Pembelajara.Kod,
-                                NamaPembelajaran = Pembelajara.Nama,
+                                NamaPembelajaran = p.NamaPembelajaran,
                                 KodRujStatus = Rekod.KodRujStatus
                             };
 
@@ -550,7 +549,7 @@ namespace HR.BLJ.Application.Services
                     query = query.Where(x => x.KodRujStatus == search.Status);
 
                 if (!string.IsNullOrEmpty(search.Kod))
-                    query = query.Where(x => x.KodRujPembelajaran.Contains(search.Kod));
+                    query = query.Where(x => x.KodPembelajaran.Contains(search.Kod));
 
                 if (!string.IsNullOrEmpty(search.Nama))
                     query = query.Where(x => x.NamaPembelajaran.Contains(search.Nama));
@@ -640,8 +639,7 @@ namespace HR.BLJ.Application.Services
                         on p.Id equals Jadual.IdProgramPembelajaran
                     join Rekod in _dbContext.RekodPembelajaran
                         on p.Id equals Rekod.IdProgramPembelajaran
-                    join Pembelajara in _dbContext.RujPembelajaran
-                        on p.KodPembelajaran equals Pembelajara.Kod
+                   
                     where p.Id == Id
                     select new ProgramPembelajaranResponseDto
                     {
