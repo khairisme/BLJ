@@ -71,27 +71,28 @@ namespace HR.BLJ.API.Controllers
         #endregion
 
 
-       
 
-        #region External Module
+
+        #region External Module come from TAJ_RujPengkelasanPembelajaran (For Pengkelasan Pembelajaran dropdown)
 
         /// <summary>
-        /// Retrieves the list of all available "kod Pembelajaran" (kod, name).
+        /// Retrieves the list of all available Pengkelasan Pembelajaran
+        /// Retrives data for Pengkelasan Pembelajaran dropdown
         /// </summary>
         /// <remarks>
-        /// Returns a list of available kod Pembelajara (kod, name).
+        /// Returns a list of available Pengkelasan Pembelajaran
         /// </remarks>
-        /// <returns>A list of available kod Pembelajara (kod, name).</returns>
+        /// <returns>A list of available Pengkelasan Pembelajaran.</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("rujukan/kod-pembelajaran")]
-        public async Task<IActionResult> GetkodPembelajaran()
+        [HttpGet("rujukan/pengkelasan-pembelajaran")]
+        public async Task<IActionResult> GetPengkelasanPembelajaran()
         {
-            _logger.LogInformation("Getting kodPembelajaran list");
+            _logger.LogInformation("Getting Pengkelasan Pembelajaran list");
 
             try
             {
-                var data = await _programPembelajaranService.GetRujPengkelasanPembelajaranAsync();
+                var data = await _programPembelajaranService.GetPengkelasanPembelajaranAsync();
                 var response = new
                 {
                     success = true,

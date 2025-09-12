@@ -72,17 +72,17 @@ namespace HR.BLJ.Application.Services
         }
         #endregion
 
-       
-        #region   External Module
+
+        #region   External Module come from TAJ_RujPengkelasanPembelajaran (For Pengkelasan Pembelajaran dropdown)
 
         /// <summary>
-        /// Fetches RujPengkelasanPembelajaran data from an external API
+        /// Fetches Pengkelasan Pembelajaran dropdown  data from an external API
         /// </summary>
         /// <returns></returns>
-        public async Task<List<ExternalResponseDto>> GetRujPengkelasanPembelajaranAsync()
+        public async Task<List<ExternalResponseDto>> GetPengkelasanPembelajaranAsync()
         {
 
-            _logger.LogInformation("GetRujPengkelasanPembelajaranAsync: Called in service");
+            _logger.LogInformation("GetPengkelasanPembelajaran: Called in service");
 
             try
             {
@@ -101,19 +101,19 @@ namespace HR.BLJ.Application.Services
 
                 var result = new List<ExternalResponseDto>
                 {
-                    new ExternalResponseDto { Kod = "K1", Nama = "Test" },
-                    new ExternalResponseDto { Kod = "K2", Nama = "Test2" }
+                    new ExternalResponseDto { Kod = "01", Nama = "Generik" },
+                    new ExternalResponseDto { Kod = "02", Nama = "Fungsian" }
                 };
 
                 // Simulate async return
                 await Task.Yield(); // or Task.Delay(1) if you want
-                _logger.LogInformation("GetRujPengkelasanPembelajaranAsync: Successfully processed {Count} nama records", result.Count);
+                _logger.LogInformation("GetPengkelasanPembelajaran: Successfully processed {Count} nama records", result.Count);
 
                 return result;
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "GetRujPengkelasanPembelajaranAsync: Failed to retrieve data");
+                _logger.LogError(ex, "GetPengkelasanPembelajaran: Failed to retrieve data");
                 throw;
             }
 
@@ -584,7 +584,7 @@ namespace HR.BLJ.Application.Services
 
                 // Fetch reference data
                 var agensiList = await GetUnitOrganisasiAsync();
-                var pengkelasanList = await GetRujPengkelasanPembelajaranAsync();
+                var pengkelasanList = await GetPengkelasanPembelajaranAsync();
                 var klusterList = await GetRujKlusterProgramPembelajaranAsync();
                 var kategoriList = await GetRujKategoriProgramPembelajaranAsync();
                 var rujStatus = await GetRujStatusAsync();
