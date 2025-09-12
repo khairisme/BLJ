@@ -120,17 +120,17 @@ namespace HR.BLJ.Application.Services
         }
         #endregion
 
-        #region  External Module
+        #region  External Module External Module come from TAJ_RujKlusterProgramPembelajaran (For Jenis Pembelajaran dropdown)
 
         /// <summary>
         /// Fetches RujKlusterProgramPembelajaran data from an external API
         /// </summary>
         /// <returns></returns>
-        public async Task<List<ExternalResponseDto>> GetRujKlusterProgramPembelajaranAsync()
+        public async Task<List<ExternalResponseDto>> GetJenisPembelajaranAsync()
         {
 
 
-            _logger.LogInformation("GetRujKlusterProgramPembelajaranAsync: Called in service");
+            _logger.LogInformation("GetJenisPembelajaranAsync: Called in service");
 
             try
             {
@@ -156,13 +156,13 @@ namespace HR.BLJ.Application.Services
 
                 // Simulate async return
                 await Task.Yield(); // or Task.Delay(1) if you want
-                _logger.LogInformation("GetRujKlusterProgramPembelajaranAsync: Successfully processed {Count} nama records", result.Count);
+                _logger.LogInformation("GetJenisPembelajaranAsync: Successfully processed {Count} nama records", result.Count);
 
                 return result;
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "GetRujKlusterProgramPembelajaranAsync: Failed to retrieve data");
+                _logger.LogError(ex, "GetJenisPembelajaranAsync: Failed to retrieve data");
                 throw;
             }
 
@@ -214,6 +214,7 @@ namespace HR.BLJ.Application.Services
         }
 
         #endregion
+        
         private static readonly List<RujKategoriProgramPembelajaranResponseDto> _data = new()
         {
             new() { Kod = "01", Nama = "Kursus", KodKategoriProgramPembelajaranInduk = "01" },
@@ -585,7 +586,7 @@ namespace HR.BLJ.Application.Services
                 // Fetch reference data
                 var agensiList = await GetUnitOrganisasiAsync();
                 var pengkelasanList = await GetPengkelasanPembelajaranAsync();
-                var klusterList = await GetRujKlusterProgramPembelajaranAsync();
+                var jenisList = await GetJenisPembelajaranAsync();
                 var kategoriList = await GetRujKategoriProgramPembelajaranAsync();
                 var rujStatus = await GetRujStatusAsync();
 
@@ -595,7 +596,7 @@ namespace HR.BLJ.Application.Services
                              from agensi in agensiGroup.DefaultIfEmpty()
                              join pengkelasan in pengkelasanList on prog.PengkelasanPembelajaran equals pengkelasan.Kod into pengkelasanGroup
                              from pengkelasan in pengkelasanGroup.DefaultIfEmpty()
-                             join kluster in klusterList on prog.JenisKlusterPembelajaran equals kluster.Kod into klusterGroup
+                             join kluster in jenisList on prog.JenisKlusterPembelajaran equals kluster.Kod into klusterGroup
                              from kluster in klusterGroup.DefaultIfEmpty()
                              join kategori in kategoriList on prog.KategoriPembelajaran equals kategori.KodKategoriProgramPembelajaranInduk into kategoriGroup
                              from kategori in kategoriGroup.DefaultIfEmpty()

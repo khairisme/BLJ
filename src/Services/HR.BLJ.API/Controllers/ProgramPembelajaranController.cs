@@ -120,6 +120,56 @@ namespace HR.BLJ.API.Controllers
 
         #endregion
 
+
+        #region External Module come from TAJ_RujKlusterProgramPembelajaran (For Jenis Pembelajaran dropdown)
+
+        /// <summary>
+        /// Retrieves the list of all available enis Pembelajaran
+        /// Retrives data for Jenis Pembelajaran dropdown
+        /// </summary>
+        /// <remarks>
+        /// Returns a list of available Jenis Pembelajaran
+        /// </remarks>
+        /// <returns>A list of available Jenis Pembelajaran.</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("rujukan/jenis-pembelajaran")]
+        public async Task<IActionResult> GetJenisPembelajaran()
+        {
+            _logger.LogInformation("Getting Jenis Pembelajaran list");
+
+            try
+            {
+                var data = await _programPembelajaranService.GetJenisPembelajaranAsync();
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<ExternalResponseDto>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+
+        #endregion
+
+
+
         #region External Module
         /// <summary>
         /// Retrieves the list of all available "kategori Pembelajaran" (RujKategoriProgramPembelajaranResponseDto).

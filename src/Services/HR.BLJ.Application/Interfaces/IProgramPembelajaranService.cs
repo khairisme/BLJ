@@ -14,6 +14,9 @@ namespace HR.BLJ.Application.Interfaces
       
 
         Task<List<ExternalResponseDto>> GetPengkelasanPembelajaranAsync();
+        Task<List<ExternalResponseDto>> GetJenisPembelajaranAsync();
+
+        
 
         Task<List<RujKategoriProgramPembelajaranResponseDto>> GetRujKategoriProgramPembelajaranAsync();
         Task<List<ExternalResponseDto>> GetRujSubKategoriProgramPembelajaranAsync(string kod);
