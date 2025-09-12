@@ -184,11 +184,11 @@ namespace HR.BLJ.API.Controllers
         [HttpGet("rujukan/kategori-pembelajaran")]
         public async Task<IActionResult> GetKategoriPembelajaran()
         {
-            _logger.LogInformation("Getting KategoriPembelajara list");
+            _logger.LogInformation("Getting KategoriPembelajaran list");
 
             try
             {
-                var data = await _programPembelajaranService.GetRujKategoriProgramPembelajaranAsync();
+                var data = await _programPembelajaranService.GetKategoriPembelajaranAsync();
                 var response = new
                 {
                     success = true,
@@ -216,10 +216,11 @@ namespace HR.BLJ.API.Controllers
 
         #endregion
 
-        #region External Module
+        #region External Module will come from TAJ_RujKategoriProgramPembelajaran(For Sub Kategori Pembelajaran dropdown)
 
         /// <summary>
         /// Retrieves the list of all available "sub Kategori Pembelajaran" (kod, name).
+        /// Retrieves data for Sub Kategori Pembelajaran dropdown
         /// </summary>
         /// <remarks>
         /// Returns a list of available sub Kategori  Pembelajaran (kod, name).
@@ -231,11 +232,11 @@ namespace HR.BLJ.API.Controllers
         [HttpGet("rujukan/subKategori-pembelajaran/{kodKategoriProgramPembelajaranInduk}")]
         public async Task<IActionResult> GetSubKategoriPembelajaran(string kodKategoriProgramPembelajaranInduk)
         {
-            _logger.LogInformation("Getting KategoriPembelajara list");
+            _logger.LogInformation("Getting Sub KategoriPembelajaran list");
 
             try
             {
-                var data = await _programPembelajaranService.GetRujSubKategoriProgramPembelajaranAsync(kodKategoriProgramPembelajaranInduk);
+                var data = await _programPembelajaranService.GetSubKategoriPembelajaranAsync(kodKategoriProgramPembelajaranInduk);
                 var response = new
                 {
                     success = true,

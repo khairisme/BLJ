@@ -175,11 +175,11 @@ namespace HR.BLJ.Application.Services
         /// Fetches RujKategoriProgramPembelajaran data from an external API
         /// </summary>
         /// <returns></returns>
-        public async Task<List<RujKategoriProgramPembelajaranResponseDto>> GetRujKategoriProgramPembelajaranAsync()
+        public async Task<List<RujKategoriProgramPembelajaranResponseDto>> GetKategoriPembelajaranAsync()
         {
 
 
-            _logger.LogInformation("GetRujKategoriProgramPembelajaranAsync: Called in service");
+            _logger.LogInformation("GetKategoriPembelajaranAsync: Called in service");
 
             try
             {
@@ -201,13 +201,13 @@ namespace HR.BLJ.Application.Services
                 // Simulate async return
                 await Task.Yield(); // or Task.Delay(1) if you want
                 
-                _logger.LogInformation("GetRujKategoriProgramPembelajaranAsync: Successfully processed {Count} KodKategoriProgramPembelajaranInduk records", result.Count);
+                _logger.LogInformation("GetKategoriPembelajaranAsync: Successfully processed {Count} KodKategoriProgramPembelajaranInduk records", result.Count);
 
                 return result;
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "GetRujKategoriProgramPembelajaranAsync: Failed to retrieve data");
+                _logger.LogError(ex, "GetKategoriPembelajaranAsync: Failed to retrieve data");
                 throw;
             }
 
@@ -243,18 +243,18 @@ namespace HR.BLJ.Application.Services
             new() { Kod = "24", Nama = "Penggunaan Pangkalan Reposotori Ilmu Sumber Manusia (PRISMA-HRMIS)", KodKategoriProgramPembelajaranInduk = "22" },
             new() { Kod = "25", Nama = "Pembacaan buku-buku ilmiah dalam Bahasa Malaysia dan Bahasa Inggeris (Buku biasa/ bentuk fizikal atau e-book)", KodKategoriProgramPembelajaranInduk = "22" }
         };
-        #region  External Module
+        #region  External Module will come from TAJ_RujKategoriProgramPembelajaran(For Sub Kategori Pembelajaran dropdown)
 
         /// <summary>
         /// Fetches RujSubKategoriProgramPembelajaran data from an external API
         /// </summary>
         /// <param name="kod"></param>
         /// <returns></returns>
-        public async Task<List<ExternalResponseDto>> GetRujSubKategoriProgramPembelajaranAsync(string kod)
+        public async Task<List<ExternalResponseDto>> GetSubKategoriPembelajaranAsync(string kodKategoriProgramPembelajaranInduk)
         {
 
 
-            _logger.LogInformation("GetRujSubKategoriProgramPembelajaranAsync: Called in service");
+            _logger.LogInformation("GetSubKategoriPembelajaranAsync: Called in service");
 
             try
             {
@@ -271,20 +271,20 @@ namespace HR.BLJ.Application.Services
 
                 //  For now return hardcoded static data
 
-                var result = string.IsNullOrEmpty(kod)
+                var result = string.IsNullOrEmpty(kodKategoriProgramPembelajaranInduk)
                              ? _data.Select(x => new ExternalResponseDto { Kod = x.Kod, Nama = x.Nama }).ToList()
-                             : _data.Where(x => x.KodKategoriProgramPembelajaranInduk == kod)
+                             : _data.Where(x => x.KodKategoriProgramPembelajaranInduk == kodKategoriProgramPembelajaranInduk)
                                     .Select(x => new ExternalResponseDto { Kod = x.Kod, Nama = x.Nama })
                                     .ToList();
 
                 await Task.Yield(); // or Task.Delay(1) if you want
-                _logger.LogInformation("GetRujSubKategoriProgramPembelajaranAsync: Successfully processed {Count} nama records", result.Count);
+                _logger.LogInformation("GetSubKategoriPembelajaranAsync: Successfully processed {Count} nama records", result.Count);
 
                 return result;
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "GetRujSubKategoriProgramPembelajaranAsync: Failed to retrieve data");
+                _logger.LogError(ex, "GetSubKategoriPembelajaranAsync: Failed to retrieve data");
                 throw;
             }
 
@@ -587,7 +587,7 @@ namespace HR.BLJ.Application.Services
                 var agensiList = await GetUnitOrganisasiAsync();
                 var pengkelasanList = await GetPengkelasanPembelajaranAsync();
                 var jenisList = await GetJenisPembelajaranAsync();
-                var kategoriList = await GetRujKategoriProgramPembelajaranAsync();
+                var kategoriList = await GetKategoriPembelajaranAsync();
                 var rujStatus = await GetRujStatusAsync();
 
                 // Map
