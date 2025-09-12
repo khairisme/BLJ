@@ -170,9 +170,10 @@ namespace HR.BLJ.API.Controllers
 
 
 
-        #region External Module
+        #region External Module come from TAJ_RujKategoriProgramPembelajaran(For Kategori Pembelajaran  dropdown)
         /// <summary>
         /// Retrieves the list of all available "kategori Pembelajaran" (RujKategoriProgramPembelajaranResponseDto).
+        /// Retrieves data for Kategori Pembelajaran
         /// </summary>
         /// <remarks>
         /// Returns a list of available kategori Pembelajaran (RujKategoriProgramPembelajaranResponseDto).

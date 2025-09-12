@@ -169,7 +169,7 @@ namespace HR.BLJ.Application.Services
         }
         #endregion
 
-        #region  External Module
+        #region  External Module External Module come from TAJ_RujKategoriProgramPembelajaran(For Kategori Pembelajaran  dropdown)
 
         /// <summary>
         /// Fetches RujKategoriProgramPembelajaran data from an external API
