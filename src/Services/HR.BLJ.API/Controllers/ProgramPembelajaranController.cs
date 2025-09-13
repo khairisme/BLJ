@@ -323,7 +323,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of available sub Bidang Pengkhususan (kod, name).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("subBidang-pengkhususa/{kodInduk}")]
+        [HttpGet("sub-bidang-pengkhususan/{kodInduk}")]
         public async Task<IActionResult> GetSubBidangPengkhususan(string kodInduk)
         {
             _logger.LogInformation("Getting SubBidangPengkhususan list");
@@ -357,6 +357,54 @@ namespace HR.BLJ.API.Controllers
         }
 
         #endregion
+
+        #region External Module come from TAJ_RujStrukturPembelajaran(For Struktur Pembelajaran dropdown)
+
+        /// <summary>
+        /// Retrieves the list of all available "Struktur Pembelajaran" (kod, name).
+        /// Retrieves data for Struktur Pembelajaran dropdown
+        /// </summary>
+        /// <remarks>
+        /// Returns a list of available Struktur Pembelajaran (kod, name).
+        /// </remarks>
+        /// <returns>A list of available Struktur Pembelajaran (kod, name).</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("rujukan/struktur-pembelajaran")]
+        public async Task<IActionResult> GetStrukturPembelajaran()
+        {
+            _logger.LogInformation("Getting StrukturPembelajaran list");
+
+            try
+            {
+                var data = await _programPembelajaranService.GetStrukturPembelajaranAsync();
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<ExternalResponseDto>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+
+        #endregion
+
 
         #region External Module
 

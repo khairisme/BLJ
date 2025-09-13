@@ -11,17 +11,13 @@ namespace HR.BLJ.Application.Interfaces
     public interface IProgramPembelajaranService
     {
         Task<List<ExternalResponseDto>> GetRujProgramPembelajaran();
-      
-
         Task<List<ExternalResponseDto>> GetPengkelasanPembelajaranAsync();
         Task<List<ExternalResponseDto>> GetJenisPembelajaranAsync();
-
-        
-
         Task<List<RujKategoriProgramPembelajaranResponseDto>> GetKategoriPembelajaranAsync();
         Task<List<ExternalResponseDto>> GetSubKategoriPembelajaranAsync(string kodKategoriProgramPembelajaranInduk);
         Task<List<BidangPengkhususanResponseDto>> GetBidangPengkhususanAsync();
         Task<List<ExternalResponseDto>> GetSubBidangPengkhususanAsync(string kodInduk);
+        Task<List<ExternalResponseDto>> GetStrukturPembelajaranAsync();
         Task<IEnumerable<UnitOrganisasResponseiDTO>> GetUnitOrganisasiAsync();
         Task<List<ExternalResponseDto>> GetRujStatusAsync();
         Task<PagedResult<SenaraiRekodPembelajaranResponseDto>> SearchAsync(SenaraiRekodPembelajaranRequestDto search);

@@ -389,6 +389,55 @@ namespace HR.BLJ.Application.Services
         }
         #endregion
 
+        #region External Module come from TAJ_RujStrukturPembelajaran(For Struktur Pembelajaran dropdown)
+        /// <summary>
+        /// Fetches StrukturPembelajaran data from an external API
+        /// </summary>
+        /// <returns></returns>
+        public async Task<List<ExternalResponseDto>> GetStrukturPembelajaranAsync()
+        {
+
+
+            _logger.LogInformation("GetStrukturPembelajaranAsync: Called in service");
+
+            try
+            {
+                //  Placeholder for external API call
+                // using (var client = new HttpClient())
+                // {
+                //     var response = await client.GetAsync("https://external-api-url.com/endpoint");
+                //     response.EnsureSuccessStatusCode();
+                //     var json = await response.Content.ReadAsStringAsync();
+                //     var data = JsonConvert.DeserializeObject<List<ExternalResponseDto>>(json);
+                //     _logger.LogInformation("Retrieved {Count} records from external API", data.Count);
+                //     return data;
+                // }
+
+                //  For now return hardcoded static data
+
+                var result = new List<ExternalResponseDto>
+                {
+                    new ExternalResponseDto { Kod = "01", Nama = "Struktur-1" },
+                    new ExternalResponseDto { Kod = "02", Nama = "Struktur-2" },
+                   
+                };
+
+                // Simulate async return
+                await Task.Yield(); // or Task.Delay(1) if you want
+                _logger.LogInformation("GetStrukturPembelajaranAsync: Successfully processed {Count} KodInduk records", result.Count);
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetStrukturPembelajaranAsync: Failed to retrieve data");
+                throw;
+            }
+
+        }
+        #endregion
+
+
         private readonly List<UnitOrganisasResponseiDTO> _unitOrganisasdataDto = new()
     {
         new UnitOrganisasResponseiDTO {Id=1,KodRujKategoriUnitOrganisasi = "0000", Kod = "PAP00-000-000-000-000-000-000-0000", Nama = "KERAJAAN MALAYSIA" },
