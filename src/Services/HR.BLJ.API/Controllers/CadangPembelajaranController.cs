@@ -21,6 +21,7 @@ namespace HR.BLJ.API.Controllers
             _logger = logger;
         }
 
+        #region Create Cadang Pembelajaran 
         /// <summary>
         /// Create a new Cadang Pembelajaran record
         /// </summary>
@@ -64,7 +65,8 @@ namespace HR.BLJ.API.Controllers
                 });
             }
         }
+        #endregion
 
-       
+
     }
 }

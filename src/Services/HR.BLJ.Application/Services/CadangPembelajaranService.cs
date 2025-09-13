@@ -25,6 +25,12 @@ namespace HR.BLJ.Application.Services
             _logger = logger;
         }
 
+        #region Create Cadang Pembelajaran 
+        /// <summary>
+        /// Create a new Cadang Pembelajaran record
+        /// </summary>
+        /// <param name="request">The data required to create Cadang Pembelajaran</param>
+        /// <returns>Created record details</returns>
         public async Task<int> CreateAsync(CadangPembelajaranCreateRequestDto request)
         {
             _logger.LogInformation("CreateAsync: Starting creation of new ProgramPembelajaran and CadangPembelajaran records");
@@ -48,9 +54,7 @@ namespace HR.BLJ.Application.Services
                     KodSubBidangPengkhususan = request.KodSubBidangPengkhususan,
                     KodRujStrukturPembelajaran = request.KodRujStrukturPembelajaran,
                     Keterangan = request.Keterangan,
-                    Objektif = request.Objektif,
-                    IdCipta = Guid.NewGuid(),
-                    TarikhCipta = DateTime.UtcNow
+                    Objektif = request.Objektif
                 };
 
                 // Insert ProgramPembelajaran into the database
@@ -65,8 +69,7 @@ namespace HR.BLJ.Application.Services
                     IdProgramPembelajaran = programPembelajaran.Id,               // Link to newly created ProgramPembelajaran
                     IdPemilikKompetensi = request.IdPemilikKompetensi,           // Comes from request
                     SebabPerluSertai = request.SebabPerluSertai,                 // Comes from request
-                    IdCipta = Guid.NewGuid(),
-                    TarikhCipta = DateTime.UtcNow
+                   
                 };
 
                 // Insert CadangPembelajaran into the database
@@ -92,7 +95,7 @@ namespace HR.BLJ.Application.Services
             }
         }
 
-
+        #endregion
 
 
     }
