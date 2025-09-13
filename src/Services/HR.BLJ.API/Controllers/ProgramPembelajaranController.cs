@@ -22,7 +22,7 @@ namespace HR.BLJ.API.Controllers
             _logger = logger;
         }
 
-        #region External Module come from TAJ_RujProgramPembelajaran(For Program Pembelajaran  radio button)
+        #region GetRujProgramPembelajaran External Module come from TAJ_RujProgramPembelajaran(For Program Pembelajaran  radio button)
 
         /// <summary>
         /// Retrieves the list of all available "Ruj  Program Pembelajaran" (kod, name).
@@ -73,7 +73,7 @@ namespace HR.BLJ.API.Controllers
 
 
 
-        #region External Module come from TAJ_RujPengkelasanPembelajaran (For Pengkelasan Pembelajaran dropdown)
+        #region GetPengkelasanPembelajaran External Module come from TAJ_RujPengkelasanPembelajaran (For Pengkelasan Pembelajaran dropdown)
 
         /// <summary>
         /// Retrieves the list of all available Pengkelasan Pembelajaran
@@ -121,7 +121,7 @@ namespace HR.BLJ.API.Controllers
         #endregion
 
 
-        #region External Module come from TAJ_RujKlusterProgramPembelajaran (For Jenis Pembelajaran dropdown)
+        #region GetJenisPembelajaran External Module come from TAJ_RujKlusterProgramPembelajaran (For Jenis Pembelajaran dropdown)
 
         /// <summary>
         /// Retrieves the list of all available enis Pembelajaran
@@ -170,7 +170,7 @@ namespace HR.BLJ.API.Controllers
 
 
 
-        #region External Module come from TAJ_RujKategoriProgramPembelajaran(For Kategori Pembelajaran  dropdown)
+        #region GetKategoriPembelajaran External Module come from TAJ_RujKategoriProgramPembelajaran(For Kategori Pembelajaran  dropdown)
         /// <summary>
         /// Retrieves the list of all available "kategori Pembelajaran" (RujKategoriProgramPembelajaranResponseDto).
         /// Retrieves data for Kategori Pembelajaran
@@ -216,7 +216,7 @@ namespace HR.BLJ.API.Controllers
 
         #endregion
 
-        #region External Module will come from TAJ_RujKategoriProgramPembelajaran(For Sub Kategori Pembelajaran dropdown)
+        #region GetSubKategoriPembelajaran External Module will come from TAJ_RujKategoriProgramPembelajaran(For Sub Kategori Pembelajaran dropdown)
 
         /// <summary>
         /// Retrieves the list of all available "sub Kategori Pembelajaran" (kod, name).
@@ -264,7 +264,7 @@ namespace HR.BLJ.API.Controllers
 
         #endregion
 
-        #region External Module will come from PDP_BidangPengkhususan(For Bidang Pengkhususan dropdown)
+        #region GetBidangPengkhususan External Module will come from PDP_BidangPengkhususan(For Bidang Pengkhususan dropdown)
 
         /// <summary>
         /// Retrieves the list of all available "bidang Pengkhususan" (BidangPengkhususanResponseDto).
@@ -310,7 +310,7 @@ namespace HR.BLJ.API.Controllers
         }
         #endregion
 
-        #region External Module come from PDP_BidangPengkhususan(For Sub Bidang Pengkhususan dropdown)
+        #region GetSubBidangPengkhususan External Module come from PDP_BidangPengkhususan(For Sub Bidang Pengkhususan dropdown)
 
         /// <summary>
         /// Retrieves the list of all available "sub Bidang Pengkhususan" (kod, name).
@@ -358,7 +358,7 @@ namespace HR.BLJ.API.Controllers
 
         #endregion
 
-        #region External Module come from TAJ_RujStrukturPembelajaran(For Struktur Pembelajaran dropdown)
+        #region GetStrukturPembelajaran External Module come from TAJ_RujStrukturPembelajaran(For Struktur Pembelajaran dropdown)
 
         /// <summary>
         /// Retrieves the list of all available "Struktur Pembelajaran" (kod, name).
@@ -681,6 +681,7 @@ namespace HR.BLJ.API.Controllers
         }
 
         #endregion
+
 
         /// <summary>
         /// Update Program Pembelajaran Agensi Penganjur record

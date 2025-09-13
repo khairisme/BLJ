@@ -26,7 +26,7 @@ namespace HR.BLJ.Application.Services
             _logger = logger;
         }
 
-        #region External Module come from TAJ_RujProgramPembelajaran(For Program Pembelajaran  radio button)
+        #region GetRujProgramPembelajaran External Module come from TAJ_RujProgramPembelajaran(For Program Pembelajaran  radio button)
         /// <summary>
         /// Fetches RujProgramPembelajaran data from an external API
         /// </summary>
@@ -73,7 +73,7 @@ namespace HR.BLJ.Application.Services
         #endregion
 
 
-        #region   External Module come from TAJ_RujPengkelasanPembelajaran (For Pengkelasan Pembelajaran dropdown)
+        #region  GetPengkelasanPembelajaranAsync External Module come from TAJ_RujPengkelasanPembelajaran (For Pengkelasan Pembelajaran dropdown)
 
         /// <summary>
         /// Fetches Pengkelasan Pembelajaran dropdown  data from an external API
@@ -120,7 +120,7 @@ namespace HR.BLJ.Application.Services
         }
         #endregion
 
-        #region  External Module External Module come from TAJ_RujKlusterProgramPembelajaran (For Jenis Pembelajaran dropdown)
+        #region GetJenisPembelajaranAsync External Module External Module come from TAJ_RujKlusterProgramPembelajaran (For Jenis Pembelajaran dropdown)
 
         /// <summary>
         /// Fetches RujKlusterProgramPembelajaran data from an external API
@@ -169,7 +169,7 @@ namespace HR.BLJ.Application.Services
         }
         #endregion
 
-        #region  External Module External Module come from TAJ_RujKategoriProgramPembelajaran(For Kategori Pembelajaran  dropdown)
+        #region GetKategoriPembelajaranAsync  External Module External Module come from TAJ_RujKategoriProgramPembelajaran(For Kategori Pembelajaran  dropdown)
 
         /// <summary>
         /// Fetches RujKategoriProgramPembelajaran data from an external API
@@ -243,7 +243,7 @@ namespace HR.BLJ.Application.Services
             new() { Kod = "24", Nama = "Penggunaan Pangkalan Reposotori Ilmu Sumber Manusia (PRISMA-HRMIS)", KodKategoriProgramPembelajaranInduk = "22" },
             new() { Kod = "25", Nama = "Pembacaan buku-buku ilmiah dalam Bahasa Malaysia dan Bahasa Inggeris (Buku biasa/ bentuk fizikal atau e-book)", KodKategoriProgramPembelajaranInduk = "22" }
         };
-        #region  External Module will come from TAJ_RujKategoriProgramPembelajaran(For Sub Kategori Pembelajaran dropdown)
+        #region GetSubKategoriPembelajaranAsync External Module will come from TAJ_RujKategoriProgramPembelajaran(For Sub Kategori Pembelajaran dropdown)
 
         /// <summary>
         /// Fetches RujSubKategoriProgramPembelajaran data from an external API
@@ -299,7 +299,7 @@ namespace HR.BLJ.Application.Services
             // 👉 Add more rows as per your table PDP_BidangPengkhususan
         };
 
-        #region External Module External Module will come from PDP_BidangPengkhususan(For Bidang Pengkhususan dropdown)
+        #region GetBidangPengkhususanAsync External Module External Module will come from PDP_BidangPengkhususan(For Bidang Pengkhususan dropdown)
         /// <summary>
         /// Fetches BidangPengkhususan data from an external API
         /// </summary>
@@ -342,7 +342,7 @@ namespace HR.BLJ.Application.Services
         }
         #endregion
 
-        #region  External Module come from PDP_BidangPengkhususan(For Sub Bidang Pengkhususan dropdown)
+        #region GetSubBidangPengkhususanAsync  External Module come from PDP_BidangPengkhususan(For Sub Bidang Pengkhususan dropdown)
         /// <summary>
         /// Fetches SubBidangPengkhususan data from an external API
         /// </summary>
@@ -389,7 +389,7 @@ namespace HR.BLJ.Application.Services
         }
         #endregion
 
-        #region External Module come from TAJ_RujStrukturPembelajaran(For Struktur Pembelajaran dropdown)
+        #region GetStrukturPembelajaranAsync External Module come from TAJ_RujStrukturPembelajaran(For Struktur Pembelajaran dropdown)
         /// <summary>
         /// Fetches StrukturPembelajaran data from an external API
         /// </summary>

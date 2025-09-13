@@ -14,7 +14,7 @@ namespace HR.BLJ.Application.DTOs
         public string KodProgramPembelajaran { get; set; }
         public string KodRujPembelajaran { get; set; }
         public string NamaPembelajaran { get; set; }
-       // public string Siri { get; set; }
+        // public string Siri { get; set; }
         public string KodRujPengkelasanPembelajaran { get; set; }
         public string KodKategoriPembelajaran { get; set; }
         public string KodSubKategoriPembelajaran { get; set; }
@@ -111,7 +111,7 @@ namespace HR.BLJ.Application.DTOs
         public string? Objektif { get; set; }
         [Required]
 
-     public Guid   IdPemilikKompetensi { get; set; }
+        public Guid IdPemilikKompetensi { get; set; }
 
 
 
@@ -127,7 +127,7 @@ namespace HR.BLJ.Application.DTOs
         [StringLength(150)]
         public string? NamaLainLainAgensi { get; set; }
 
-       
+
     }
 
     public class UpdatePengendaliDto
@@ -139,6 +139,6 @@ namespace HR.BLJ.Application.DTOs
         [StringLength(150)]
         public string? NamaLainLainPengendali { get; set; }
 
-       
+
     }
 }
