@@ -801,5 +801,50 @@ namespace HR.BLJ.API.Controllers
                 return StatusCode(500, errorResponse);
             }
         }
+
+        #region GetKodPembelajaran(Kod Pembelajaran dropdown for search screen)
+        /// <summary>
+        /// Retrieves the list of all unique available "KodPembelajaran"
+        /// Retrieves data for KodPembelajaran dropdown for search screen
+        /// </summary>
+        /// <remarks>
+        /// Returns A list of available KodPembelajaran
+        /// </remarks>
+        /// <returns>A list of available KodPembelajaran</returns>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("kod-pembelajaran")]
+        public async Task<IActionResult> GetKodPembelajaran()
+        {
+            _logger.LogInformation("Getting KodPembelajaran list");
+
+            try
+            {
+                var data = await _programPembelajaranService.GetKodPembelajaranAsync();
+                var response = new
+                {
+                    success = true,
+                    message = (data == null || data.Count == 0)
+                ? "No data available"
+                : "Success",
+                    items = data
+                };
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving data");
+                var errorResponse = new
+                {
+                    success = false,
+                    message = "Error retrieving data",
+                    items = new List<string>()
+                };
+
+                return StatusCode(500, errorResponse);
+            }
+        }
+        #endregion
     }
 }

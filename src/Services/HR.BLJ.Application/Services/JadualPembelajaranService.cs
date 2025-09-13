@@ -25,6 +25,8 @@ namespace HR.BLJ.Application.Services
             _dbContext = dbContext;
             _logger = logger;
         }
+
+        #region GetTahun(Tahun dropdown for search screen)
         /// <summary>
         /// Get distinct years from TarikhMulaPembelajaran in JadualPembelajaran
         /// </summary>
@@ -53,6 +55,9 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
+
+        #endregion
+
         /// <summary>
         /// Get list of JadualPembelajaran by ProgramPembelajaran Id
         /// </summary>

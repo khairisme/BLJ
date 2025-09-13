@@ -938,5 +938,34 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
+
+        #region GetKodPembelajaran(Kod Pembelajaran dropdown for search screen)
+        /// <summary>
+        /// Retrieves the list of all unique available "KodPembelajaran"
+        /// </summary>
+        /// <returns>List<string></returns>
+        public async Task<List<string>> GetKodPembelajaranAsync()
+        {
+            _logger.LogInformation("GetKodPembelajaranAsync: Called in service");
+            try
+            {
+                var data = await _unitOfWork.Repository<ProgramPembelajaran>().GetAllAsync();
+
+                _logger.LogInformation("GetKodPembelajaranAsync: Retrieved {Count} records from database", data.Count());
+
+                var result = data
+            .Select(x => x.KodPembelajaran)
+            .ToList();
+
+                _logger.LogInformation("GetKodPembelajaranAsync: Successfully processed {Count} tahun records", result.Count);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetKodPembelajaranAsync: Failed to retrieve  data");
+                throw;
+            }
+        }
+        #endregion
     }
 }

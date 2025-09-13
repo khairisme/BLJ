@@ -20,8 +20,10 @@ namespace HR.BLJ.API.Controllers
             _logger = logger;
         }
 
+        #region GetTahun(Tahun dropdown for search screen)
         /// <summary>
         /// Retrieves the list of all unique available "tahun" (years).
+        /// Retrieves data for Tahun dropdown search screen
         /// </summary>
         /// <remarks>
         /// Returns A list of available years (tahun)
@@ -62,6 +64,7 @@ namespace HR.BLJ.API.Controllers
             }
         }
 
+        #endregion
 
         /// <summary>
         /// Retrieves the list of JadualPembelajaran records for a given ProgramPembelajaran Id.

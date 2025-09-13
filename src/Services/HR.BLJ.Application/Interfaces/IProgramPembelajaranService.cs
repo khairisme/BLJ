@@ -31,5 +31,7 @@ namespace HR.BLJ.Application.Interfaces
 
         Task<int> CheckDuplicateKodPembelajaranAsync(string kodPembelajaran);
 
+        Task<List<string>> GetKodPembelajaranAsync();
+
     }
 }
