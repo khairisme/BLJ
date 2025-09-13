@@ -39,24 +39,21 @@ namespace HR.BLJ.Core.Entities
         public string KodRujStrukturPembelajaran { get; set; }
 
         [StringLength(200)]
-        public string Keterangan { get; set; }
+        public string? Keterangan { get; set; }
 
-        public string Objektif { get; set; }
+        public string? Objektif { get; set; }
 
-        [Required]
-        public int IdAgensiPenganjur { get; set; }
+
+        public int? IdAgensiPenganjur { get; set; }
 
         [StringLength(150)]
-        public string NamaLainLainAgensi { get; set; }
+        public string? NamaLainLainAgensi { get; set; }
 
         public int? IdPengendaliPembelajaran { get; set; }
 
         [StringLength(150)]
-        public string NamaLainLainPengendali { get; set; }
-       
-       
-        [NotMapped]
-        public bool StatusAktif { get; set; }
+        public string? NamaLainLainPengendali { get; set; }
+
 
 
 

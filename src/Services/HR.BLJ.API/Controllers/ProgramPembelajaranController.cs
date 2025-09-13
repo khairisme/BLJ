@@ -636,14 +636,16 @@ namespace HR.BLJ.API.Controllers
         }
 
 
-     
 
+
+        #region ProgramPembelajaran Create 
 
         /// <summary>
         /// Create a new Program Pembelajaran record
         /// </summary>
         /// <param name="request">The data required to create Program Pembelajaran</param>
         /// <returns>Created record details</returns>
+        /// 
         [HttpPost("create")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -678,6 +680,7 @@ namespace HR.BLJ.API.Controllers
             }
         }
 
+        #endregion
 
         /// <summary>
         /// Update Program Pembelajaran Agensi Penganjur record

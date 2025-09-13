@@ -110,8 +110,8 @@ namespace HR.BLJ.Application.DTOs
 
         public string? Objektif { get; set; }
 
-        [Required]
-        public int IdAgensiPenganjur { get; set; }
+        
+        public int? IdAgensiPenganjur { get; set; }
 
         [StringLength(150)]
         public string? NamaLainLainAgensi { get; set; }

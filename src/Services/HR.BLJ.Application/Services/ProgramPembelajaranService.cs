@@ -780,7 +780,8 @@ namespace HR.BLJ.Application.Services
         }
 
 
-     
+
+        #region Create  ProgramPembelajaran Create 
 
         /// <summary>
         /// Creates a new ProgramPembelajaran record
@@ -840,6 +841,8 @@ namespace HR.BLJ.Application.Services
                 throw;
             }
         }
+
+        #endregion
         /// <summary>
         /// Updates Agensi Penganjur for a ProgramPembelajaran record
         /// </summary>
