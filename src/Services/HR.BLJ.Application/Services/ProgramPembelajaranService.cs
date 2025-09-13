@@ -293,13 +293,13 @@ namespace HR.BLJ.Application.Services
 
         private static readonly List<BidangPengkhususanResponseDto> _bidangPengkhususanData = new()
         {
-            new() { Kod = "BP01", Nama = "Bidang A", KodInduk = "01" },
-            new() { Kod = "BP02", Nama = "Bidang B", KodInduk = "01" },
-            new() { Kod = "BP03", Nama = "Bidang C", KodInduk = "02" },
+            new() { Kod = "5", Nama = "Perubatan Am", KodInduk = "5" },
+            new() { Kod = "6", Nama = "Ortopedik", KodInduk = "5" },
+           
             // 👉 Add more rows as per your table PDP_BidangPengkhususan
         };
 
-        #region External Module
+        #region External Module External Module will come from PDP_BidangPengkhususan(For Bidang Pengkhususan dropdown)
         /// <summary>
         /// Fetches BidangPengkhususan data from an external API
         /// </summary>
@@ -341,14 +341,14 @@ namespace HR.BLJ.Application.Services
 
         }
         #endregion
-        
-        #region  External Module
+
+        #region  External Module come from PDP_BidangPengkhususan(For Sub Bidang Pengkhususan dropdown)
         /// <summary>
         /// Fetches SubBidangPengkhususan data from an external API
         /// </summary>
         /// <param name="kod"></param>
         /// <returns></returns>
-        public async Task<List<ExternalResponseDto>> GetSubBidangPengkhususanAsync(string kod)
+        public async Task<List<ExternalResponseDto>> GetSubBidangPengkhususanAsync(string kodInduk)
         {
 
 
@@ -369,9 +369,9 @@ namespace HR.BLJ.Application.Services
 
                 //  For now return hardcoded static data
 
-                var result = string.IsNullOrEmpty(kod)
+                var result = string.IsNullOrEmpty(kodInduk)
                              ? _bidangPengkhususanData.Select(x => new ExternalResponseDto { Kod = x.Kod, Nama = x.Nama }).ToList()
-                             : _bidangPengkhususanData.Where(x => x.KodInduk == kod)
+                             : _bidangPengkhususanData.Where(x => x.KodInduk == kodInduk)
                                     .Select(x => new ExternalResponseDto { Kod = x.Kod, Nama = x.Nama })
                                     .ToList();
 

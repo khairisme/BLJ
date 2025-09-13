@@ -264,10 +264,11 @@ namespace HR.BLJ.API.Controllers
 
         #endregion
 
-        #region External Module
+        #region External Module will come from PDP_BidangPengkhususan(For Bidang Pengkhususan dropdown)
 
         /// <summary>
         /// Retrieves the list of all available "bidang Pengkhususan" (BidangPengkhususanResponseDto).
+        /// Retrieves data for Bidang Pengkhususan dropdown
         /// </summary>
         /// <remarks>
         /// Returns a list of available bidang Pengkhususan (BidangPengkhususanResponseDto).
@@ -309,10 +310,11 @@ namespace HR.BLJ.API.Controllers
         }
         #endregion
 
-        #region External Module
+        #region External Module come from PDP_BidangPengkhususan(For Sub Bidang Pengkhususan dropdown)
 
         /// <summary>
         /// Retrieves the list of all available "sub Bidang Pengkhususan" (kod, name).
+        /// Retrieves data for Sub Bidang Pengkhususan dropdown
         /// </summary>
         /// <remarks>
         /// Returns a list of available sub Bidang Pengkhususan (kod, name).
