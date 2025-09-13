@@ -109,20 +109,12 @@ namespace HR.BLJ.Application.DTOs
         public string? Keterangan { get; set; }
 
         public string? Objektif { get; set; }
+        [Required]
 
-        
-        public int? IdAgensiPenganjur { get; set; }
+     public Guid   IdPemilikKompetensi { get; set; }
 
-        [StringLength(150)]
-        public string? NamaLainLainAgensi { get; set; }
 
-        public int? IdPengendaliPembelajaran { get; set; }
 
-        [StringLength(150)]
-        public string? NamaLainLainPengendali { get; set; }
-
-        
-       
     }
 
     public class UpdateAgensiPenganjurDto

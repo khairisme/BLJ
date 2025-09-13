@@ -16,6 +16,7 @@ namespace HR.BLJ.Infrastructure.Services
         {
             var user = httpContextAccessor.HttpContext?.User;
             UserId = user?.FindFirst("user-id")?.Value;
+           
         }
     }
 }

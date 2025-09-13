@@ -229,7 +229,7 @@ namespace HR.BLJ.API.Controllers
         /// <returns>A list of available sub Kategori  Pembelajaran (kod, name).</returns>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("rujukan/subKategori-pembelajaran/{kodKategoriProgramPembelajaranInduk}")]
+        [HttpGet("rujukan/sub-kategori-pembelajaran/{kodKategoriProgramPembelajaranInduk}")]
         public async Task<IActionResult> GetSubKategoriPembelajaran(string kodKategoriProgramPembelajaranInduk)
         {
             _logger.LogInformation("Getting Sub KategoriPembelajaran list");

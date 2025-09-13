@@ -781,7 +781,7 @@ namespace HR.BLJ.Application.Services
 
 
 
-        #region Create  ProgramPembelajaran Create 
+        #region Create  ProgramPembelajaran  
 
         /// <summary>
         /// Creates a new ProgramPembelajaran record
@@ -790,7 +790,7 @@ namespace HR.BLJ.Application.Services
         /// <returns>int</returns>
         public async Task<int> CreateAsync(ProgramPembelajaranCreateDto request)
         {
-            _logger.LogInformation("CreateAsync: Creating new rogramPembelajaran record");
+            _logger.LogInformation("CreateAsync: Creating new ProgramPembelajaran record");
             await _unitOfWork.BeginTransactionAsync();
 
             try
@@ -808,11 +808,7 @@ namespace HR.BLJ.Application.Services
                     KodSubBidangPengkhususan = request.KodSubBidangPengkhususan,
                     KodRujStrukturPembelajaran = request.KodRujStrukturPembelajaran,
                     Keterangan = request.Keterangan,
-                    Objektif = request.Objektif,
-                    IdAgensiPenganjur = request.IdAgensiPenganjur,
-                    NamaLainLainAgensi = request.NamaLainLainAgensi,
-                    IdPengendaliPembelajaran=request.IdPengendaliPembelajaran,
-                    NamaLainLainPengendali = request.NamaLainLainPengendali,
+                    Objektif = request.Objektif
                   
                 };
 
@@ -822,7 +818,7 @@ namespace HR.BLJ.Application.Services
                 RekodPembelajaran obj = new RekodPembelajaran();
                 obj.IdProgramPembelajaran = entity.Id;
                 obj.KodRujStatus = "01";
-                obj.IdPemilikKompetensi= entity.IdCipta;
+                obj.IdPemilikKompetensi= request.IdPemilikKompetensi;
                 obj.Kehadiran = false;
                
 
@@ -843,6 +839,7 @@ namespace HR.BLJ.Application.Services
         }
 
         #endregion
+
         /// <summary>
         /// Updates Agensi Penganjur for a ProgramPembelajaran record
         /// </summary>
