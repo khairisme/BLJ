@@ -19,8 +19,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Services\HR.BLJ.API\HR.BLJ.API.csproj" />
-    <ProjectReference Include="..\..\src\Services\HR.BLJ.Application\HR.BLJ.Application.csproj" />
+    <ProjectReference Include="..\..\src\Services\HR.API\HR.API.csproj" />
+    <ProjectReference Include="..\..\src\Services\HR.Application\HR.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,3 +1,5 @@
+using HR.Application.Interfaces;
+using HR.Application.Services;
 using HR.BLJ.API.Middleware;
 using HR.BLJ.Application.Interfaces;
 
@@ -29,6 +31,8 @@ public static class DependencyInjection
         services.AddScoped<IKompetensiPembelajaranService, KompetensiPembelajaranService>();
         services.AddScoped<IDokumenSokonganService, DokumenSokonganService>();
         services.AddScoped<ICadangPembelajaranService, CadangPembelajaranService>();
+        services.AddScoped<ILogPembelajaranService, LogPembelajaranService>();
+        services.AddScoped<IRekodPeperiksaanService, RekodPeperiksaanService>();
         return services;
     }
 }

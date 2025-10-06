@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\HR.BLJ.Core\HR.BLJ.Core.csproj" />
+    <ProjectReference Include="..\HR.Core\HR.Core.csproj" />
   </ItemGroup>
 
 </Project>

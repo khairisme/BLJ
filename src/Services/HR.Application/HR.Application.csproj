@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\HR.BLJ.Core\HR.BLJ.Core.csproj" />
-    <ProjectReference Include="..\HR.BLJ.Infrastructure\HR.BLJ.Infrastructure.csproj" />
+    <ProjectReference Include="..\HR.Core\HR.Core.csproj" />
+    <ProjectReference Include="..\HR.Infrastructure\HR.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Shared\Shared.Contracts\Shared.Contracts.csproj" />
   </ItemGroup>
 
